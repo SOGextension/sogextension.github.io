@@ -1,5 +1,20 @@
 [
  {
+  "ref": "GEN.1.1",
+  "book": "GEN",
+  "ch": 1,
+  "v": 1,
+  "title": "The Creation of the World",
+  "artist": "Hieronymus Bosch",
+  "year": "c. 1500",
+  "caption_ref": "Genesis 1:1",
+  "note": "",
+  "file": "plates/GEN-1-1.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Hieronymus_Bosch_-_The_Garden_of_Earthly_Delights_-_The_exterior_(shutters).jpg",
+  "license": "Public domain",
+  "commons_file": "File:Hieronymus Bosch - The Garden of Earthly Delights - The exterior (shutters).jpg"
+ },
+ {
   "ref": "GEN.7.15",
   "book": "GEN",
   "ch": 7,
@@ -60,6 +75,21 @@
   "commons_file": "File:Sacrifice of Isaac-Caravaggio (Uffizi).jpg"
  },
  {
+  "ref": "GEN.24.17",
+  "book": "GEN",
+  "ch": 24,
+  "v": 17,
+  "title": "Rebecca and Eliezer",
+  "artist": "Bartolomé Esteban Murillo",
+  "year": "c. 1650",
+  "caption_ref": "Genesis 24:17",
+  "note": "",
+  "file": "plates/GEN-24-17.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Bartolom%C3%A9_Esteban_Perez_Murillo_022.jpg",
+  "license": "Public domain",
+  "commons_file": "File:Bartolomé Esteban Perez Murillo 022.jpg"
+ },
+ {
   "ref": "GEN.28.12",
   "book": "GEN",
   "ch": 28,
@@ -88,6 +118,36 @@
   "source": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Jacob_Wrestling_with_the_Angel_-_Google_Art_Project.jpg",
   "license": "Public domain",
   "commons_file": "File:Rembrandt - Jacob Wrestling with the Angel - Google Art Project.jpg"
+ },
+ {
+  "ref": "GEN.41.25",
+  "book": "GEN",
+  "ch": 41,
+  "v": 25,
+  "title": "Joseph Interpreting Pharaoh's Dreams",
+  "artist": "Peter von Cornelius",
+  "year": "1816",
+  "caption_ref": "Genesis 41:25",
+  "note": "",
+  "file": "plates/GEN-41-25.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Peter_von_Cornelius_-_Joseph_interpreting_Pharaoh%E2%80%99s_dreams_-_Google_Art_Project.jpg",
+  "license": "Public domain",
+  "commons_file": "File:Peter von Cornelius - Joseph interpreting Pharaoh’s dreams - Google Art Project.jpg"
+ },
+ {
+  "ref": "GEN.45.4",
+  "book": "GEN",
+  "ch": 45,
+  "v": 4,
+  "title": "Joseph Reveals Himself to His Brothers",
+  "artist": "Peter von Cornelius",
+  "year": "1817",
+  "caption_ref": "Genesis 45:4",
+  "note": "",
+  "file": "plates/GEN-45-4.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Peter_von_Cornelius_-_Joseph_gibt_sich_seinen_Br%C3%BCdern_zu_erkennen_-_Google_Art_Project.jpg",
+  "license": "Public domain",
+  "commons_file": "File:Peter von Cornelius - Joseph gibt sich seinen Brüdern zu erkennen - Google Art Project.jpg"
  },
  {
   "ref": "EXO.2.5",
@@ -120,6 +180,21 @@
   "commons_file": "File:Domenico Fetti - Moses before the burning bush - M.Ob.769 MNW - National Museum in Warsaw.jpg"
  },
  {
+  "ref": "EXO.12.11",
+  "book": "EXO",
+  "ch": 12,
+  "v": 11,
+  "title": "The Feast of the Passover",
+  "artist": "Dieric Bouts",
+  "year": "c. 1465",
+  "caption_ref": "Exodus 12:11",
+  "note": "",
+  "file": "plates/EXO-12-11.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Dieric_Bouts_-_The_Feast_of_the_Passover_-_WGA03013.jpg",
+  "license": "Public domain",
+  "commons_file": "File:Dieric Bouts - The Feast of the Passover - WGA03013.jpg"
+ },
+ {
   "ref": "EXO.14.22",
   "book": "EXO",
   "ch": 14,
@@ -135,6 +210,21 @@
   "commons_file": "File:Lucas Cranach d. Ä. 067.jpg"
  },
  {
+  "ref": "EXO.16.15",
+  "book": "EXO",
+  "ch": 16,
+  "v": 15,
+  "title": "The Gathering of the Manna",
+  "artist": "Dieric Bouts",
+  "year": "c. 1465",
+  "caption_ref": "Exodus 16:15",
+  "note": "",
+  "file": "plates/EXO-16-15.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Dieric_Bouts_008.jpg",
+  "license": "Public domain",
+  "commons_file": "File:Dieric Bouts 008.jpg"
+ },
+ {
   "ref": "EXO.32.19",
   "book": "EXO",
   "ch": 32,
@@ -148,6 +238,21 @@
   "source": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Moses_with_the_Ten_Commandments_-_Google_Art_Project.jpg",
   "license": "Public domain",
   "commons_file": "File:Rembrandt - Moses with the Ten Commandments - Google Art Project.jpg"
+ },
+ {
+  "ref": "NUM.22.28",
+  "book": "NUM",
+  "ch": 22,
+  "v": 28,
+  "title": "Balaam and the Ass",
+  "artist": "Rembrandt",
+  "year": "1626",
+  "caption_ref": "Numbers 22:28",
+  "note": "",
+  "file": "plates/NUM-22-28.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_L%27%C3%82nesse_du_proph%C3%A8te_Balaam_-_J_95_-_Mus%C3%A9e_Cognacq-Jay.jpg",
+  "license": "Public domain",
+  "commons_file": "File:Rembrandt - L'Ânesse du prophète Balaam - J 95 - Musée Cognacq-Jay.jpg"
  },
  {
   "ref": "JOS.6.20",
@@ -180,6 +285,21 @@
   "commons_file": "File:Nicolas Poussin - L'Été ou Ruth et Booz.jpg"
  },
  {
+  "ref": "1SA.3.10",
+  "book": "1SA",
+  "ch": 3,
+  "v": 10,
+  "title": "The Infant Samuel",
+  "artist": "Joshua Reynolds",
+  "year": "18th century",
+  "caption_ref": "1 Samuel 3:10",
+  "note": "",
+  "file": "plates/1SA-3-10.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Joshua_Reynolds_(1723-1792)_-_The_Infant_Samuel_-_N00162_-_National_Gallery.jpg",
+  "license": "Public domain",
+  "commons_file": "File:Joshua Reynolds (1723-1792) - The Infant Samuel - N00162 - National Gallery.jpg"
+ },
+ {
   "ref": "1SA.16.23",
   "book": "1SA",
   "ch": 16,
@@ -208,6 +328,21 @@
   "source": "https://commons.wikimedia.org/wiki/File:David_con_la_cabeza_de_Goliat_(Caravaggio).jpg",
   "license": "Public domain",
   "commons_file": "File:David con la cabeza de Goliat (Caravaggio).jpg"
+ },
+ {
+  "ref": "1KI.10.2",
+  "book": "1KI",
+  "ch": 10,
+  "v": 2,
+  "title": "Seaport with the Embarkation of the Queen of Sheba",
+  "artist": "Claude Lorrain",
+  "year": "1648",
+  "caption_ref": "1 Kings 10:2",
+  "note": "",
+  "file": "plates/1KI-10-2.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Claude_Lorrain_-_Seaport_with_the_Embarkation_of_the_Queen_of_Sheba_-_WGA05002.jpg",
+  "license": "Public domain",
+  "commons_file": "File:Claude Lorrain - Seaport with the Embarkation of the Queen of Sheba - WGA05002.jpg"
  },
  {
   "ref": "1KI.17.6",
@@ -420,6 +555,21 @@
   "commons_file": "File:Bloch-SermonOnTheMount.jpg"
  },
  {
+  "ref": "MAT.8.8",
+  "book": "MAT",
+  "ch": 8,
+  "v": 8,
+  "title": "Christ and the Centurion",
+  "artist": "Paolo Veronese",
+  "year": "16th century",
+  "caption_ref": "Matthew 8:8",
+  "note": "",
+  "file": "plates/MAT-8-8.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Jes%C3%BAs_y_el_centuri%C3%B3n_(El_Veron%C3%A9s).jpg",
+  "license": "Public domain",
+  "commons_file": "File:Jesús y el centurión (El Veronés).jpg"
+ },
+ {
   "ref": "MAT.9.9",
   "book": "MAT",
   "ch": 9,
@@ -450,6 +600,21 @@
   "commons_file": "File:Po vodam 1888.jpg"
  },
  {
+  "ref": "MAT.16.19",
+  "book": "MAT",
+  "ch": 16,
+  "v": 19,
+  "title": "The Delivery of the Keys",
+  "artist": "Pietro Perugino",
+  "year": "1482",
+  "caption_ref": "Matthew 16:19",
+  "note": "",
+  "file": "plates/MAT-16-19.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Entrega_de_las_llaves_a_San_Pedro_(Perugino).jpg",
+  "license": "Public domain",
+  "commons_file": "File:Entrega de las llaves a San Pedro (Perugino).jpg"
+ },
+ {
   "ref": "MAT.17.2",
   "book": "MAT",
   "ch": 17,
@@ -463,6 +628,21 @@
   "source": "https://commons.wikimedia.org/wiki/File:Transfiguration_Raphael.jpg",
   "license": "Public domain",
   "commons_file": "File:Transfiguration Raphael.jpg"
+ },
+ {
+  "ref": "MAT.19.21",
+  "book": "MAT",
+  "ch": 19,
+  "v": 21,
+  "title": "Christ and the Rich Young Ruler",
+  "artist": "Heinrich Hofmann",
+  "year": "1889",
+  "caption_ref": "Matthew 19:21",
+  "note": "",
+  "file": "plates/MAT-19-21.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Hoffman-ChristAndTheRichYoungRuler.jpg",
+  "license": "Public domain",
+  "commons_file": "File:Hoffman-ChristAndTheRichYoungRuler.jpg"
  },
  {
   "ref": "MAT.21.12",
@@ -553,6 +733,21 @@
   "source": "https://commons.wikimedia.org/wiki/File:Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg",
   "license": "Public domain",
   "commons_file": "File:Rembrandt Christ in the Storm on the Lake of Galilee.jpg"
+ },
+ {
+  "ref": "MRK.5.41",
+  "book": "MRK",
+  "ch": 5,
+  "v": 41,
+  "title": "The Raising of Jairus' Daughter",
+  "artist": "Ilya Repin",
+  "year": "1871",
+  "caption_ref": "Mark 5:41",
+  "note": "",
+  "file": "plates/MRK-5-41.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ilja_Jefimowitsch_Repin_013.jpg",
+  "license": "Public domain",
+  "commons_file": "File:Ilja Jefimowitsch Repin 013.jpg"
  },
  {
   "ref": "LUK.1.28",
@@ -705,6 +900,21 @@
   "commons_file": "File:Les Noces de Cana - Paolo Veronese - Musée du Louvre Peintures INV 142 ; MR 384.jpg"
  },
  {
+  "ref": "JHN.3.2",
+  "book": "JHN",
+  "ch": 3,
+  "v": 2,
+  "title": "Nicodemus Visiting Jesus",
+  "artist": "Henry Ossawa Tanner",
+  "year": "1899",
+  "caption_ref": "John 3:2",
+  "note": "",
+  "file": "plates/JHN-3-2.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Nicodemus_Visiting_Jesus,_by_Henry_Ossawa_Tanner.jpg",
+  "license": "Public domain",
+  "commons_file": "File:Nicodemus Visiting Jesus, by Henry Ossawa Tanner.jpg"
+ },
+ {
   "ref": "JHN.4.7",
   "book": "JHN",
   "ch": 4,
@@ -763,6 +973,21 @@
   "source": "https://commons.wikimedia.org/wiki/File:Jacopo_Tintoretto_-_Christ_Washing_the_Feet_of_His_Disciples_-_WGA22427.jpg",
   "license": "Public domain",
   "commons_file": "File:Jacopo Tintoretto - Christ Washing the Feet of His Disciples - WGA22427.jpg"
+ },
+ {
+  "ref": "JHN.18.38",
+  "book": "JHN",
+  "ch": 18,
+  "v": 38,
+  "title": "Christ before Pilate",
+  "artist": "Mihály Munkácsy",
+  "year": "1881",
+  "caption_ref": "John 18:38",
+  "note": "",
+  "file": "plates/JHN-18-38.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Munkacsy_Mihaly_Christ_before_Pilate.jpg",
+  "license": "Public domain",
+  "commons_file": "File:Munkacsy Mihaly Christ before Pilate.jpg"
  },
  {
   "ref": "JHN.19.38",
@@ -840,6 +1065,21 @@
   "commons_file": "File:Raphael - Christ's Charge to Peter c.1515-6.jpg"
  },
  {
+  "ref": "ACT.1.9",
+  "book": "ACT",
+  "ch": 1,
+  "v": 9,
+  "title": "The Ascension",
+  "artist": "Giotto",
+  "year": "c. 1305",
+  "caption_ref": "Acts 1:9",
+  "note": "",
+  "file": "plates/ACT-1-9.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Giotto_di_Bondone_-_No._38_Scenes_from_the_Life_of_Christ_-_22._Ascension_-_WGA09226.jpg",
+  "license": "Public domain",
+  "commons_file": "File:Giotto di Bondone - No. 38 Scenes from the Life of Christ - 22. Ascension - WGA09226.jpg"
+ },
+ {
   "ref": "ACT.2.1",
   "book": "ACT",
   "ch": 2,
@@ -883,6 +1123,21 @@
   "source": "https://commons.wikimedia.org/wiki/File:Raphael_-_Deliverance_of_Saint_Peter.jpg",
   "license": "Public domain",
   "commons_file": "File:Raphael - Deliverance of Saint Peter.jpg"
+ },
+ {
+  "ref": "ACT.17.22",
+  "book": "ACT",
+  "ch": 17,
+  "v": 22,
+  "title": "Saint Paul Preaching in Athens",
+  "artist": "Raphael",
+  "year": "c. 1515",
+  "caption_ref": "Acts 17:22",
+  "note": "",
+  "file": "plates/ACT-17-22.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Raphael_-_St_Paul_Preaching_at_Athens_c.1515-6.jpg",
+  "license": "Public domain",
+  "commons_file": "File:Raphael - St Paul Preaching at Athens c.1515-6.jpg"
  },
  {
   "ref": "REV.1.9",
