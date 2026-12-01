@@ -656,14 +656,15 @@ body.side-docked .vbar { left: calc(50% - 199px); }
   <div class="sheet-card plain">
     <div class="sheet-top"><h2 id="libTitle">Library</h2><button class="close" type="button" data-close>Close</button></div>
     <div class="lib-list">
-      <button type="button" data-lib="find"><b>Find</b><span>Topics, words, or ask a question</span></button>
+      <button type="button" data-lib="find"><b>Find</b><span>Topics and words</span></button>
       <button type="button" data-lib="marks"><b>Your marks</b><span>Bookmarks, notes and highlights</span></button>
-      <button type="button" data-lib="plan"><b>Reading plan</b><span>A plan you can track, synced privately</span></button>
+      <button type="button" data-lib="plan"><b>Reading plan</b><span>A plan you can track privately</span></button>
       <button type="button" data-lib="timeline"><b>Timeline</b><span>Events of Scripture in order</span></button>
       <button type="button" data-lib="map"><b>Map</b><span>Places of the Bible</span></button>
       <button type="button" data-lib="cards"><b>Word flashcards</b><span>Learn Greek and Hebrew words</span></button>
       <button type="button" data-lib="report"><b>Fidelity report</b><span>How the text is proven exact</span></button>
       <button type="button" data-lib="settings"><b>Settings</b><span>Translation, appearance, text size</span></button>
+      <button type="button" id="installBtn" hidden><b>Add to Home Screen</b><span>Open SOG like an app</span></button>
     </div>
     <button id="marksBtn" type="button" hidden></button><button id="setBtn" type="button" hidden></button>
   </div>
@@ -2406,5 +2407,50 @@ window.addEventListener('hashchange', route);
 })();
 </script>
 
+<div id="a2hs" hidden role="region" aria-label="Add SOG to your home screen">
+  <div class="a2hs-text"><b>Add SOG to your home screen</b><span id="a2hsHow">Open it like an app, even offline.</span></div>
+  <button type="button" id="a2hsGo">Install</button>
+  <button type="button" id="a2hsX" aria-label="Close">✕</button>
+</div>
+<style>
+#a2hs{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;
+ padding:12px 12px 12px 16px;background:var(--paper-2);color:var(--ink);border:1px solid var(--rule);border-radius:12px;
+ box-shadow:0 10px 30px rgba(0,0,0,.45);font:14px/1.35 system-ui,sans-serif;transform:translateY(140%);transition:transform .35s ease}
+#a2hs.show{transform:none}
+#a2hs .a2hs-text{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+#a2hs .a2hs-text span{color:var(--ink-soft);font-size:13px}
+#a2hsGo{background:var(--gilt);color:#141210;border:0;border-radius:8px;padding:8px 14px;font:600 14px system-ui,sans-serif;cursor:pointer}
+#a2hsX{background:none;border:0;color:var(--ink-soft);font-size:16px;padding:6px;cursor:pointer}
+</style>
+<script>
+(function () {
+  const bar = document.getElementById('a2hs'), go = document.getElementById('a2hsGo'), how = document.getElementById('a2hsHow'), menu = document.getElementById('installBtn');
+  const KEY = 'sog.a2hs.closed';
+  const store = { get: () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } }, set: () => { try { localStorage.setItem(KEY, '1'); } catch (e) {} } };
+  const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const ua = navigator.userAgent;
+  const iOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const phone = iOS || /Android|Mobi/i.test(ua);
+  if (!phone || installed()) return;
+  let deferred = null;
+  const iosSteps = 'Tap Share <svg width="13" height="15" viewBox="0 0 13 15" style="vertical-align:-2px" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6.5 1v9M3.5 4l3-3 3 3M2 7H1v7h11V7h-1"/></svg>, then “Add to Home Screen”.';
+  const otherSteps = 'Open the browser menu ⋮, then “Add to Home screen”.';
+  function showSteps() { how.innerHTML = iOS ? iosSteps : otherSteps; go.hidden = true; }
+  function open() { bar.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add('show'))); }
+  function close(remember) { bar.classList.remove('show'); setTimeout(() => bar.hidden = true, 400); if (remember) store.set(); }
+  async function install() {
+    if (deferred) { deferred.prompt(); const r = await deferred.userChoice; deferred = null; if (r.outcome === 'accepted') { close(true); menu.hidden = true; } }
+    else { showSteps(); open(); }
+  }
+  if (iOS) showSteps();
+  menu.hidden = false;
+  menu.addEventListener('click', () => { if (typeof closeSheets === 'function') closeSheets(); install(); });
+  go.addEventListener('click', install);
+  document.getElementById('a2hsX').addEventListener('click', () => close(true));
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; });
+  window.addEventListener('appinstalled', () => { close(true); menu.hidden = true; });
+  if (!store.get()) setTimeout(() => { if (!iOS && !deferred) showSteps(); open(); }, 4000);
+})();
+</script>
 </body>
 </html>
