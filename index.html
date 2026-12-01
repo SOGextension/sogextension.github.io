@@ -2124,7 +2124,7 @@ function artNode(i, h) {
   return f;
 }
 // choose the painting whose subject best matches the words on the page; none if nothing fits
-const STRONG = new Set('goliath babel bulrushes jericho ruth boaz esther ahasuerus belshazzar isaiah esaias jeremiah gethsemane emmaus cana lazarus patmos pentecost damascus transfigured samaritan prodigal caesar cæsar judas gabriel stephen zebedee manger swaddling elijah ravens juniper harp psaltery waterpots loaves manna shepherd shepherds tempter baptized moneychangers isaac moriah peniel penuel bethlehem herod magi frankincense myrrh siloam patmos thomas magdalene arimathaea mordecai haman goliath philistine sling glean gleaned reapers commandments nets draught tempest storm sepulchre risen crucified calvary golgotha'.split(' '));
+const STRONG = new Set('goliath babel bulrushes jericho ruth belshazzar isaiah esaias jeremiah gethsemane emmaus cana patmos pentecost damascus transfigured samaritan prodigal caesar cæsar judas gabriel stephen zebedee manger swaddling elijah ravens juniper harp psaltery waterpots loaves manna shepherd shepherds tempter baptized moneychangers isaac moriah peniel penuel bethlehem herod magi frankincense myrrh siloam patmos thomas magdalene arimathaea goliath philistine sling glean gleaned reapers commandments nets draught tempest storm sepulchre risen crucified calvary golgotha'.split(' '));
 function pickArt(text, used) {
   const t = ' ' + text.toLowerCase().replace(/[’']/g, "'").replace(/[^a-zæ' ]+/g, ' ').replace(/\s+/g, ' ') + ' ';
   let best = null, bestS = 0;
