@@ -1,6 +1,8 @@
 # SOG
 
-A Bible reading and study app built by Theo Buenaflor.
+A companion to help you read your Bible more, built by Theo Buenaflor.
+
+Open it at **https://sogextension.github.io/**
 
 The Bible text is reproduced exactly from published sources and checked word for word; see the Fidelity Report inside the app (Library → Fidelity report).
 
