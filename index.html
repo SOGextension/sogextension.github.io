@@ -2555,14 +2555,15 @@ function editEntry(id, addRefs) {
 </script>
 <button type="button" id="readerX" hidden aria-label="Leave reading mode"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
 <style>
-body.reader header.bar, body.reader .controls, body.reader .seal, body.reader #tabbar, body.reader #side, body.reader .expand { display: none !important; }
-body.reader { padding-bottom: 0 !important; }
+body.reader header.bar, body.reader .controls, body.reader .seal, body.reader .expand { display: none !important; }
+@media (min-width: 761px) { body.reader #side { display: none !important; } body.reader { padding-bottom: 0 !important; } }
 body.reader.side-docked main { padding-right: 0; }
 body.reader.side-docked .vbar { left: 50%; }
 body.reader .stage { padding-top: calc(.9rem + env(safe-area-inset-top, 0px)); }
 #readerX { position: fixed; z-index: 40; top: calc(10px + env(safe-area-inset-top, 0px)); right: calc(10px + env(safe-area-inset-right, 0px)); width: 40px; height: 40px; display: grid; place-items: center;
   border-radius: 50%; border: 1px solid var(--rule); background: color-mix(in srgb, var(--paper) 80%, transparent); color: var(--ink-soft); cursor: pointer; opacity: .55; transition: opacity .3s; }
 #readerX:hover, #readerX:focus-visible { opacity: 1; }
+body.reader #side.open ~ #readerX { display: none; }
 @media (max-width: 760px) { #readBtn { display: inline-grid !important; } }
 </style>
 <script>
