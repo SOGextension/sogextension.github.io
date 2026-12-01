@@ -534,6 +534,9 @@ body.side-docked .vbar { left: calc(50% - 199px); }
     <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
   <div class="bar-right">
+  <button class="icon-btn" id="readBtn" type="button" aria-label="Reading mode: Scripture only, full screen" title="Reading mode">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  </button>
   <button class="icon-btn" id="sideBtn" type="button" aria-label="Show or hide the sidebar">
     <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M14.5 4.5v15"/></svg>
   </button>
@@ -1001,7 +1004,7 @@ function computeLayout() {
   const root = document.documentElement, rcs = getComputedStyle(root), bcs = getComputedStyle(document.body);
   const vh = root.clientHeight - parseFloat(rcs.paddingTop) - parseFloat(rcs.paddingBottom);
   const vw = document.body.clientWidth - parseFloat(bcs.paddingLeft) - parseFloat(bcs.paddingRight) - 16 - sideW();  // room for gilt edges
-  const chrome = $('.bar').offsetHeight + 30 + 50 + 30;   // header, ribbon tail + controls, seal, breathing room
+  const chrome = document.body.classList.contains('reader') ? 28 : $('.bar').offsetHeight + 30 + 50 + 30;   // header, ribbon tail + controls, seal, breathing room
   const tabs = document.getElementById('tabbar'); const tabH = tabs && getComputedStyle(tabs).display !== 'none' ? tabs.offsetHeight : 0;
   const avH = Math.max(380, vh - chrome - tabH);
   const single = S.focus || vw < 760;
@@ -2187,7 +2190,7 @@ function placeArt(L) {
 const SIDEW = 380;
 S.sideOpen = store.get('sideOpen', true); S.sideTab = 'find';
 const docked = () => window.innerWidth >= 1100;
-function sideW() { return docked() && S.sideOpen ? SIDEW + 18 : 0; }
+function sideW() { return docked() && S.sideOpen && !document.body.classList.contains('reader') ? SIDEW + 18 : 0; }
 function setSideOpen(open) {
   S.sideOpen = open; store.set('sideOpen', open);
   const side = $('#side'); side.classList.toggle('open', open);
@@ -2550,6 +2553,45 @@ function editEntry(id, addRefs) {
   setTimeout(() => (id ? ta : title).focus(), 60);
 }
 </script>
+<button type="button" id="readerX" hidden aria-label="Leave reading mode"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+<style>
+body.reader header.bar, body.reader .controls, body.reader .seal, body.reader #tabbar, body.reader #side, body.reader .expand { display: none !important; }
+body.reader { padding-bottom: 0 !important; }
+body.reader.side-docked main { padding-right: 0; }
+body.reader.side-docked .vbar { left: 50%; }
+body.reader .stage { padding-top: calc(.9rem + env(safe-area-inset-top, 0px)); }
+#readerX { position: fixed; z-index: 40; top: calc(10px + env(safe-area-inset-top, 0px)); right: calc(10px + env(safe-area-inset-right, 0px)); width: 40px; height: 40px; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid var(--rule); background: color-mix(in srgb, var(--paper) 80%, transparent); color: var(--ink-soft); cursor: pointer; opacity: .55; transition: opacity .3s; }
+#readerX:hover, #readerX:focus-visible { opacity: 1; }
+@media (max-width: 760px) { #readBtn { display: inline-grid !important; } }
+</style>
+<script>
+/* ---- reading mode: Scripture only, full screen ---- */
+(function () {
+  const btn = $('#readBtn'), x = $('#readerX');
+  const on = () => document.body.classList.contains('reader');
+  function set(v) {
+    if (v === on()) return;
+    const verse = S.code ? anchorVerse() : null;
+    if (v && S.selSet && S.selSet.size && typeof closeVerseBar === 'function') closeVerseBar();
+    closeSheets();
+    document.body.classList.toggle('reader', v); x.hidden = !v;
+    const el = document.documentElement;
+    try {
+      if (v && el.requestFullscreen && !document.fullscreenElement) el.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+      else if (!v && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    } catch (e) {}
+    if (S.code && !$('#stage').hidden) relayout({ verse });
+    if (v) toast(innerWidth <= 760 ? 'Reading mode. Swipe to turn pages.' : 'Reading mode. Use ← and → to turn pages, Esc to leave.');
+  }
+  btn.addEventListener('click', () => set(true));
+  x.addEventListener('click', () => set(false));
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && on()) set(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && on() && !document.querySelector('.sheet:not([hidden])')) { e.stopImmediatePropagation(); set(false); } }, true);
+  addEventListener('resize', () => { if (on() && S.code) relayout({ verse: anchorVerse() }); });
+  window.SOG_reader = set;
+})();
+</script>
 <div id="hello" hidden role="dialog" aria-modal="true" aria-labelledby="helloT">
   <div id="helloCard">
     <div class="hello-dots"><i></i><i></i><i></i></div>
@@ -2644,6 +2686,7 @@ function editEntry(id, addRefs) {
   const firstVerse = () => [...document.querySelectorAll('#stage .v')].find(v => { const r = v.getBoundingClientRect(); return r.width && r.top > 60 && r.bottom < innerHeight - 40 && r.left >= 0 && r.right <= innerWidth; });
   const steps = () => [
     { t: 'Welcome, ' + (ls.get(NAME) || 'friend'), p: 'Here is a one-minute tour of SOG. Every word of Scripture is shown exactly as published, and checked word for word.' },
+    { el: '#readBtn', t: 'Reading mode', p: 'Tap here to hide everything but the Scripture, full screen, so you can focus. Tap the same corner icon to come back.' },
     { el: '#navBtn', t: 'Choose a book', p: 'Tap here to pick any book and chapter. Books are grouped by kind: law, history, wisdom, prophets, gospels and letters.' },
     { el: () => phone() ? '#nextBtn' : '#turnR', t: 'Turn the page', p: phone() ? 'Swipe the page, or use Next and Previous, to move through the chapter.' : 'Use the arrows on the page, or Next and Previous below.' },
     { el: firstVerse, t: 'Tap a verse', p: 'Tap up to 20 verses to highlight them, bookmark them or write a note.' },
