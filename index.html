@@ -1009,7 +1009,7 @@ function computeLayout() {
   const root = document.documentElement, rcs = getComputedStyle(root), bcs = getComputedStyle(document.body);
   const vh = root.clientHeight - parseFloat(rcs.paddingTop) - parseFloat(rcs.paddingBottom);
   const vw = document.body.clientWidth - parseFloat(bcs.paddingLeft) - parseFloat(bcs.paddingRight) - 16 - sideW();  // room for gilt edges
-  const chrome = document.body.classList.contains('reader') ? 28 : $('.bar').offsetHeight + 30 + 50 + 30;   // header, ribbon tail + controls, seal, breathing room
+  const chrome = document.body.classList.contains('reader') ? 28 : $('.bar').offsetHeight + 30 + 50 + 12;   // header, ribbon tail + controls, seal, breathing room
   const tabs = document.getElementById('tabbar'); const tabH = tabs && getComputedStyle(tabs).display !== 'none' ? tabs.offsetHeight : 0;
   const avH = Math.max(380, vh - chrome - tabH);
   const single = S.focus || vw < 760;
@@ -2583,6 +2583,7 @@ body.reader .stage { padding-top: calc(.9rem + env(safe-area-inset-top, 0px)); }
 #readerX { position: fixed; z-index: 40; top: calc(10px + env(safe-area-inset-top, 0px)); right: calc(10px + env(safe-area-inset-right, 0px)); width: 40px; height: 40px; display: grid; place-items: center;
   border-radius: 50%; border: 1px solid var(--rule); background: color-mix(in srgb, var(--paper) 80%, transparent); color: var(--ink-soft); cursor: pointer; opacity: .55; transition: opacity .3s; }
 #readerX:hover, #readerX:focus-visible { opacity: 1; }
+.seal { display: none !important; }
 body.reader #side.open ~ #readerX { display: none; }
 @media (max-width: 760px) { #readBtn { display: inline-grid !important; } }
 </style>
