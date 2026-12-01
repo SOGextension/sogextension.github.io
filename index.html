@@ -1049,7 +1049,9 @@ function relayout(opts = {}) {
   $('#turnLnext').hidden = !L.single;
   placeArt(L);
   let p = 0;
-  if (opts.verse && S.versePage[opts.verse] != null) p = S.versePage[opts.verse];
+  // a chapter opened at its start shows its first page, where the opening painting is
+  if (opts.verse && opts.verse > 1 && S.versePage[opts.verse] != null) p = S.versePage[opts.verse];
+  else if (opts.verse === 1 && opts.flash && S.versePage[1] != null) p = S.versePage[1];
   else if (opts.atEnd) p = S.pages - 1;
   show(p, opts.flash ? opts.verse : null);
 }
