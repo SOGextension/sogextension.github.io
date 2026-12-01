@@ -664,6 +664,7 @@ body.side-docked .vbar { left: calc(50% - 199px); }
       <button type="button" data-lib="cards"><b>Word flashcards</b><span>Learn Greek and Hebrew words</span></button>
       <button type="button" data-lib="report"><b>Fidelity report</b><span>How the text is proven exact</span></button>
       <button type="button" data-lib="settings"><b>Settings</b><span>Translation, appearance, text size</span></button>
+      <button type="button" id="tourBtn"><b>Take the tour</b><span>A one-minute guide to SOG</span></button>
       <button type="button" id="installBtn" hidden><b>Add to Home Screen</b><span>Open SOG like an app</span></button>
     </div>
     <button id="marksBtn" type="button" hidden></button><button id="setBtn" type="button" hidden></button>
@@ -2407,6 +2408,96 @@ window.addEventListener('hashchange', route);
 })();
 </script>
 
+<div id="hello" hidden role="dialog" aria-modal="true" aria-labelledby="helloT">
+  <form id="helloCard">
+    <div class="hello-brand">S<i>O</i>G</div>
+    <h2 id="helloT">Welcome</h2>
+    <p>What should we call you?</p>
+    <input id="helloName" type="text" maxlength="40" autocomplete="given-name" placeholder="Your name" required>
+    <button type="submit">Continue</button>
+    <small>Your name stays on this device. No email or password needed.</small>
+  </form>
+</div>
+<div id="tourRing" hidden></div>
+<div id="tourCard" hidden role="dialog" aria-live="polite">
+  <div id="tourStep"></div><h3 id="tourT"></h3><p id="tourP"></p>
+  <div class="tour-row"><button type="button" id="tourSkip">Skip</button><span></span><button type="button" id="tourBack">Back</button><button type="button" id="tourNext">Next</button></div>
+</div>
+<div id="hiToast" hidden></div>
+<style>
+#hello{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(8,7,6,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#helloCard{width:min(360px,100%);background:var(--paper-2);color:var(--ink);border:1px solid var(--rule);border-radius:16px;padding:28px 24px 20px;text-align:center;font:15px/1.45 system-ui,sans-serif}
+.hello-brand{font:28px var(--font-display, Georgia, serif);letter-spacing:.04em}.hello-brand i{color:var(--gilt)}
+#helloCard h2{font:500 26px var(--font-display, Georgia, serif);margin:10px 0 2px}#helloCard p{margin:0 0 16px;color:var(--ink-soft)}
+#helloName{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:16px system-ui,sans-serif;text-align:center}
+#helloName:focus{outline:2px solid var(--gilt);outline-offset:1px}
+#helloCard button{width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;background:var(--gilt);color:#141210;font:600 15px system-ui,sans-serif;cursor:pointer}
+#helloCard small{display:block;margin-top:12px;color:var(--ink-soft);font-size:12px}
+#tourRing{position:fixed;z-index:91;border-radius:10px;box-shadow:0 0 0 2px var(--gilt),0 0 0 9999px rgba(8,7,6,.72);transition:all .3s ease;pointer-events:none}
+#tourRing.none{box-shadow:0 0 0 9999px rgba(8,7,6,.72);width:0!important;height:0!important;left:50%!important;top:50%!important}
+#tourCard{position:fixed;z-index:92;width:min(340px,calc(100vw - 32px));box-sizing:border-box;background:var(--paper-2);color:var(--ink);border:1px solid var(--rule);border-radius:14px;padding:16px 18px 14px;
+ box-shadow:0 14px 40px rgba(0,0,0,.5);font:14px/1.5 system-ui,sans-serif;transition:top .3s ease,left .3s ease}
+#tourStep{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gilt)}
+#tourCard h3{margin:4px 0 4px;font:500 20px var(--font-display, Georgia, serif)}#tourCard p{margin:0 0 14px;color:var(--ink-soft)}
+.tour-row{display:flex;align-items:center;gap:8px}.tour-row span{flex:1}
+.tour-row button{border:0;border-radius:8px;padding:8px 14px;font:600 14px system-ui,sans-serif;cursor:pointer;background:none;color:var(--ink-soft)}
+#tourNext{background:var(--gilt);color:#141210}
+#hiToast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translateX(-50%);z-index:70;background:var(--paper-2);color:var(--ink);border:1px solid var(--rule);
+ border-radius:999px;padding:8px 18px;font:14px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:opacity .5s}
+</style>
+<script>
+(function () {
+  const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const NAME = 'sog.name', DONE = 'sog.tour.done';
+  const $ = s => document.querySelector(s);
+  const phone = () => innerWidth < 760;
+  const firstVerse = () => [...document.querySelectorAll('#stage .v')].find(v => { const r = v.getBoundingClientRect(); return r.width && r.top > 60 && r.bottom < innerHeight - 40 && r.left >= 0 && r.right <= innerWidth; });
+  const steps = () => [
+    { t: 'Welcome, ' + (ls.get(NAME) || 'friend'), p: 'Here is a one-minute tour of SOG. Every word of Scripture is shown exactly as published, and checked word for word.' },
+    { el: '#navBtn', t: 'Choose a book', p: 'Tap here to pick any book and chapter. Books are grouped by kind: law, history, wisdom, prophets, gospels and letters.' },
+    { el: () => phone() ? '#nextBtn' : '#turnR', t: 'Turn the page', p: phone() ? 'Use Next and Previous to move through the chapter.' : 'Use the arrows on the page, or Next and Previous below.' },
+    { el: firstVerse, t: 'Tap a verse', p: 'Tap up to 20 verses to highlight them, bookmark them or write a note.' },
+    { el: '#sideBtn', t: 'Your study panel', p: 'Find, Marks, Study and Notebook live here. Study shows Greek and Hebrew words, people and places for the chapter.' },
+    { el: '#findBtn', t: 'Find a topic', p: 'Search a topic or a question, such as “how to love your enemies”, to see verses that speak to it.' },
+    { el: '#libBtn', t: 'The menu', p: 'Reading plan, timeline, map, word flashcards, other translations, settings, and Add to Home Screen.' },
+    { t: 'You are all set', p: 'Your notes, highlights and bookmarks are saved privately on this device.' }
+  ];
+  let i = 0, list = [];
+  const ring = $('#tourRing'), card = $('#tourCard');
+  function target(st) { const sel = typeof st.el === 'function' ? st.el() : st.el; if (!sel) return null; const e = typeof sel === 'string' ? $(sel) : sel; if (!e) return null; const r = e.getBoundingClientRect(); return r.width && r.height ? r : null; }
+  function show() {
+    const st = list[i], r = target(st);
+    $('#tourStep').textContent = (i + 1) + ' of ' + list.length; $('#tourT').textContent = st.t; $('#tourP').textContent = st.p;
+    $('#tourBack').hidden = i === 0; $('#tourSkip').hidden = i === list.length - 1; $('#tourNext').textContent = i === list.length - 1 ? 'Start reading' : 'Next';
+    ring.hidden = false; card.hidden = false;
+    const cw = card.offsetWidth, ch = card.offsetHeight;
+    if (!r) { ring.classList.add('none'); card.style.left = (innerWidth - cw) / 2 + 'px'; card.style.top = (innerHeight - ch) / 2 + 'px'; return; }
+    ring.classList.remove('none'); const pad = 6;
+    Object.assign(ring.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px' });
+    const below = r.bottom + pad + 12 + ch < innerHeight;
+    card.style.top = (below ? r.bottom + pad + 12 : Math.max(12, r.top - pad - 12 - ch)) + 'px';
+    card.style.left = Math.min(innerWidth - cw - 16, Math.max(16, r.left + r.width / 2 - cw / 2)) + 'px';
+  }
+  function end() { ring.hidden = true; card.hidden = true; ls.set(DONE, '1'); window.SOG_TOUR_PENDING = false; window.dispatchEvent(new Event('sog:tourdone')); }
+  function startTour() { list = steps(); i = 0; show(); }
+  $('#tourNext').addEventListener('click', () => { if (i < list.length - 1) { i++; show(); } else end(); });
+  $('#tourBack').addEventListener('click', () => { if (i > 0) { i--; show(); } });
+  $('#tourSkip').addEventListener('click', end);
+  addEventListener('resize', () => { if (!card.hidden) show(); });
+  addEventListener('keydown', e => { if (card.hidden) return; if (e.key === 'Escape') end(); else if (e.key === 'ArrowRight' || e.key === 'Enter') $('#tourNext').click(); else if (e.key === 'ArrowLeft') $('#tourBack').click(); });
+  function whenReady(f, n = 0) { const st = $('#stage'); if ((st && !st.hidden && document.querySelector('#stage .v')) || n > 60) setTimeout(f, 400); else setTimeout(() => whenReady(f, n + 1), 250); }
+  function greet(name) { const t = $('#hiToast'); t.textContent = 'Welcome back, ' + name; t.hidden = false; setTimeout(() => { t.style.opacity = 0; setTimeout(() => t.hidden = true, 600); }, 2600); }
+  window.SOG_TOUR_PENDING = !ls.get(DONE);
+  const name = ls.get(NAME);
+  if (!name) {
+    $('#hello').hidden = false; setTimeout(() => $('#helloName').focus(), 200);
+    $('#helloCard').addEventListener('submit', e => { e.preventDefault(); const v = $('#helloName').value.trim().slice(0, 40); if (!v) return; ls.set(NAME, v); $('#hello').hidden = true; if (window.SOG_TOUR_PENDING) whenReady(startTour); });
+  } else if (window.SOG_TOUR_PENDING) whenReady(startTour);
+  else whenReady(() => greet(name));
+  window.SOG_startTour = () => whenReady(startTour);
+  $('#tourBtn').addEventListener('click', () => { if (typeof closeSheets === 'function') closeSheets(); window.SOG_startTour(); });
+})();
+</script>
 <div id="a2hs" hidden role="region" aria-label="Add SOG to your home screen">
   <div class="a2hs-text"><b>Add SOG to your home screen</b><span id="a2hsHow">Open it like an app, even offline.</span></div>
   <button type="button" id="a2hsGo">Install</button>
@@ -2449,7 +2540,8 @@ window.addEventListener('hashchange', route);
   document.getElementById('a2hsX').addEventListener('click', () => close(true));
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; });
   window.addEventListener('appinstalled', () => { close(true); menu.hidden = true; });
-  if (!store.get()) setTimeout(() => { if (!iOS && !deferred) showSteps(); open(); }, 4000);
+  const later = () => setTimeout(() => { if (!iOS && !deferred) showSteps(); open(); }, 4000);
+  if (!store.get()) { if (window.SOG_TOUR_PENDING) window.addEventListener('sog:tourdone', later, { once: true }); else later(); }
 })();
 </script>
 </body>
