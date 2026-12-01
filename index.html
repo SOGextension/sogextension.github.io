@@ -2701,50 +2701,126 @@ function editEntry(id, addRefs) {
   $('#tourBtn').addEventListener('click', () => { if (typeof closeSheets === 'function') closeSheets(); window.SOG_startTour(); });
 })();
 </script>
-<div id="a2hs" hidden role="region" aria-label="Add SOG to your home screen">
-  <div class="a2hs-text"><b>Add SOG to your home screen</b><span id="a2hsHow">Open it like an app, even offline.</span></div>
-  <button type="button" id="a2hsGo">Install</button>
-  <button type="button" id="a2hsX" aria-label="Close">✕</button>
+<div id="inapp" hidden role="dialog" aria-modal="true" aria-labelledby="inappT">
+  <div class="ia-card">
+    <div class="hello-brand">S<i>O</i>G</div>
+    <h2 id="inappT">Open SOG in your browser</h2>
+    <p>You opened this link inside another app. SOG works best, and can be added to your home screen, only in your phone’s own browser.</p>
+    <ol class="ia-steps" id="iaSteps"></ol>
+    <button type="button" id="iaOpen" class="ia-main">Open in browser</button>
+    <button type="button" id="iaCopy" class="ia-ghost">Copy link</button>
+    <small id="iaMsg"></small>
+  </div>
 </div>
+<div id="a2hs" hidden role="dialog" aria-modal="true" aria-labelledby="a2hsT">
+  <div class="a2-card">
+    <div class="a2-icon"><img src="icon-192.png" alt=""></div>
+    <h2 id="a2hsT">Add it as an app on your device!</h2>
+    <p class="a2-sub">Open SOG straight from your home screen: full screen, and ready even offline.</p>
+    <div class="a2-dots" id="a2Dots"></div>
+    <div class="a2-step"><div class="a2-num" id="a2Num"></div><div><b id="a2Title"></b><p id="a2Text"></p></div></div>
+    <div class="a2-row"><button type="button" id="a2Later" class="ghost">Maybe later</button><button type="button" id="a2Back" class="ghost">Back</button><button type="button" id="a2Next">Next</button></div>
+  </div>
+</div>
+<div id="a2Arrow" hidden aria-hidden="true"><svg viewBox="0 0 40 60" width="40" height="60"><path d="M20 4v48M6 38l14 16 14-16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="a2ArrowTxt"></span></div>
 <style>
-#a2hs{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;
- padding:12px 12px 12px 16px;background:var(--paper-2);color:var(--ink);border:1px solid var(--rule);border-radius:12px;
- box-shadow:0 10px 30px rgba(0,0,0,.45);font:14px/1.35 system-ui,sans-serif;transform:translateY(140%);transition:transform .35s ease}
-#a2hs.show{transform:none}
-#a2hs .a2hs-text{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
-#a2hs .a2hs-text span{color:var(--ink-soft);font-size:13px}
-#a2hsGo{background:var(--gilt);color:#141210;border:0;border-radius:8px;padding:8px 14px;font:600 14px system-ui,sans-serif;cursor:pointer}
-#a2hsX{background:none;border:0;color:var(--ink-soft);font-size:16px;padding:6px;cursor:pointer}
+#inapp{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:var(--paper-deep, #000)}
+.ia-card,.a2-card{width:min(400px,100%);box-sizing:border-box;background:var(--paper-2);color:var(--ink);border:1px solid var(--rule);border-radius:18px;padding:26px 22px 20px;text-align:center;font:15px/1.5 system-ui,sans-serif}
+.ia-card h2,.a2-card h2{font:500 24px var(--font-display, Georgia, serif);margin:8px 0 8px}
+.ia-card p{margin:0 0 14px;color:var(--ink-soft)}
+.ia-steps{text-align:left;margin:0 0 16px;padding-left:1.3rem;color:var(--ink)}.ia-steps li{margin:0 0 6px}.ia-steps b{color:var(--gilt)}
+.ia-main,.a2-row #a2Next{width:100%;padding:12px;border:0;border-radius:10px;background:var(--gilt);color:#141210;font:600 15px system-ui,sans-serif;cursor:pointer}
+.ia-ghost,.a2-row .ghost{width:100%;margin-top:10px;padding:11px;border:1px solid var(--rule);border-radius:10px;background:none;color:var(--ink-soft);font:500 14px system-ui,sans-serif;cursor:pointer}
+#iaMsg{display:block;margin-top:10px;color:var(--gilt);min-height:1em}
+#a2hs{position:fixed;inset:0;z-index:85;display:grid;place-items:center;padding:16px;background:rgba(8,7,6,.78);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;transition:opacity .3s}
+#a2hs.show{opacity:1}
+.a2-icon img{width:64px;height:64px;border-radius:15px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.a2-sub{margin:0 0 14px;color:var(--ink-soft);font-size:14px}
+.a2-dots{display:flex;gap:6px;justify-content:center;margin-bottom:12px}.a2-dots i{width:7px;height:7px;border-radius:50%;background:var(--rule)}.a2-dots i.on{background:var(--gilt)}
+.a2-step{display:flex;gap:14px;text-align:left;align-items:flex-start;background:var(--paper);border:1px solid var(--gilt);border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:0 0 0 4px color-mix(in srgb,var(--gilt) 18%,transparent)}
+.a2-num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gilt);color:#141210;display:grid;place-items:center;font:700 15px system-ui,sans-serif}
+.a2-step b{font-size:16px}.a2-step p{margin:4px 0 0;color:var(--ink-soft);font-size:14px}
+.a2-step .k{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border:1px solid var(--rule);border-radius:6px;color:var(--ink);background:var(--paper-2);white-space:nowrap}
+.a2-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.a2-row #a2Next{grid-column:1/-1;order:-1}.a2-row .ghost{margin:0}
+#a2Arrow{position:fixed;z-index:86;color:var(--gilt);display:flex;flex-direction:column;align-items:center;gap:4px;font:600 13px system-ui,sans-serif;pointer-events:none;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--gilt) 60%,transparent));animation:a2b 1.1s ease-in-out infinite}
+#a2Arrow.bottom{left:50%;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateX(-50%)}
+#a2Arrow.top{right:6px;top:calc(6px + env(safe-area-inset-top))}#a2Arrow.top svg{transform:rotate(180deg)}
+@keyframes a2b{0%,100%{translate:0 0}50%{translate:0 8px}}
+#a2Arrow.top{animation-name:a2t}@keyframes a2t{0%,100%{translate:0 0}50%{translate:0 -8px}}
 </style>
 <script>
 (function () {
-  const bar = document.getElementById('a2hs'), go = document.getElementById('a2hsGo'), how = document.getElementById('a2hsHow'), menu = document.getElementById('installBtn');
-  const KEY = 'sog.a2hs.closed';
-  const store = { get: () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } }, set: () => { try { localStorage.setItem(KEY, '1'); } catch (e) {} } };
-  const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const $ = s => document.querySelector(s);
   const ua = navigator.userAgent;
   const iOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const phone = iOS || /Android|Mobi/i.test(ua);
-  if (!phone || installed()) return;
-  let deferred = null;
-  const iosSteps = 'Tap Share <svg width="13" height="15" viewBox="0 0 13 15" style="vertical-align:-2px" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6.5 1v9M3.5 4l3-3 3 3M2 7H1v7h11V7h-1"/></svg>, then “Add to Home Screen”.';
-  const otherSteps = 'Open the browser menu ⋮, then “Add to Home screen”.';
-  function showSteps() { how.innerHTML = iOS ? iosSteps : otherSteps; go.hidden = true; }
-  function open() { bar.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add('show'))); }
-  function close(remember) { bar.classList.remove('show'); setTimeout(() => bar.hidden = true, 400); if (remember) store.set(); }
-  async function install() {
-    if (deferred) { deferred.prompt(); const r = await deferred.userChoice; deferred = null; if (r.outcome === 'accepted') { close(true); menu.hidden = true; } }
-    else { showSteps(); open(); }
+  const android = /Android/i.test(ua);
+  const phone = iOS || android || /Mobi/i.test(ua);
+  const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+  /* 1. links opened inside other apps (Instagram, Facebook, Messenger, TikTok, Snapchat and others) */
+  const inApp = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|Line\/|Snapchat|TikTok|musical_ly|Bytedance|Twitter|LinkedInApp|MicroMessenger|Pinterest|GSA\/|; wv\)/i.test(ua);
+  if (phone && inApp && !installed()) {
+    window.SOG_IN_APP = true;
+    $('#inapp').hidden = false; document.documentElement.style.overflow = 'hidden';
+    const url = location.href.split('#')[0];
+    const steps = iOS
+      ? ['Tap <b>•••</b> or the <b>share</b> button in this app (usually at the top or bottom).', 'Choose <b>Open in Safari</b> or <b>Open in browser</b>.', 'Or tap <b>Copy link</b> below and paste it into Safari.']
+      : ['Tap <b>⋮</b> in this app (usually at the top right).', 'Choose <b>Open in Chrome</b> or <b>Open in browser</b>.', 'Or tap <b>Copy link</b> below and paste it into Chrome.'];
+    $('#iaSteps').innerHTML = steps.map(t => '<li>' + t + '</li>').join('');
+    $('#iaOpen').addEventListener('click', () => {
+      if (android) location.href = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
+      else location.href = 'x-safari-' + url;
+      setTimeout(() => { $('#iaMsg').textContent = 'If nothing opened, follow the steps above.'; }, 1500);
+    });
+    $('#iaCopy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(url); $('#iaMsg').textContent = 'Link copied. Paste it into ' + (iOS ? 'Safari' : 'Chrome') + '.'; }
+      catch (e) { $('#iaMsg').textContent = url; }
+    });
   }
-  if (iOS) showSteps();
+
+  /* 2. Add to Home Screen: a guided, step-by-step card */
+  const box = $('#a2hs'), arrow = $('#a2Arrow'), menu = $('#installBtn'), KEY = 'sog.a2hs.closed';
+  if (!phone || installed() || window.SOG_IN_APP) return;
+  let deferred = null, i = 0;
+  const share = '<span class="k"><svg width="12" height="14" viewBox="0 0 13 15" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6.5 1v9M3.5 4l3-3 3 3M2 7H1v7h11V7h-1"/></svg> Share</span>';
+  const plus = '<span class="k">⊞ Add to Home Screen</span>';
+  const iosSteps = [
+    { t: 'Tap the Share button', p: 'In Safari’s toolbar, tap ' + share + '. On newer iPhones, tap <span class="k">•••</span> first, then Share.', a: 'bottom', at: 'Share is down here' },
+    { t: 'Tap “Add to Home Screen”', p: 'Scroll down the list that opens and tap ' + plus + '.', a: null },
+    { t: 'Tap “Add”', p: 'Tap <span class="k">Add</span> at the top right. SOG now sits on your home screen like an app.', a: null }
+  ];
+  const androidSteps = [
+    { t: 'Open the browser menu', p: 'Tap <span class="k">⋮</span> at the top right of Chrome.', a: 'top', at: 'Menu is up here' },
+    { t: 'Tap “Add to Home screen”', p: 'Choose <span class="k">Add to Home screen</span> or <span class="k">Install app</span>.', a: null },
+    { t: 'Tap “Install”', p: 'Confirm with <span class="k">Install</span> or <span class="k">Add</span>. SOG now sits on your home screen like an app.', a: null }
+  ];
+  const oneTap = [{ t: 'Tap “Install SOG”', p: 'Your phone will ask to confirm. Then SOG sits on your home screen like an app.', a: null }];
+  const list = () => deferred ? oneTap : iOS ? iosSteps : androidSteps;
+  function draw() {
+    const L = list(), st = L[i];
+    $('#a2Dots').innerHTML = L.length > 1 ? L.map((_, k) => '<i' + (k === i ? ' class="on"' : '') + '></i>').join('') : '';
+    $('#a2Num').textContent = i + 1; $('#a2Title').textContent = st.t; $('#a2Text').innerHTML = st.p;
+    $('#a2Back').hidden = i === 0; $('#a2Later').hidden = i > 0;
+    $('#a2Next').textContent = deferred ? 'Install SOG' : i < L.length - 1 ? 'Next step' : 'Done';
+    $('.a2-row').style.gridTemplateColumns = ($('#a2Back').hidden || $('#a2Later').hidden) ? '1fr' : '1fr 1fr';
+    arrow.hidden = !st.a; arrow.className = st.a || ''; $('#a2ArrowTxt').textContent = st.at || '';
+  }
+  function open() { i = 0; draw(); box.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('show'))); }
+  function close(remember) { box.classList.remove('show'); arrow.hidden = true; setTimeout(() => box.hidden = true, 300); if (remember) ls.set(KEY, '1'); }
+  $('#a2Next').addEventListener('click', async () => {
+    if (deferred) { deferred.prompt(); const r = await deferred.userChoice; deferred = null; if (r.outcome === 'accepted') { close(true); menu.hidden = true; } else draw(); return; }
+    if (i < list().length - 1) { i++; draw(); } else close(true);
+  });
+  $('#a2Back').addEventListener('click', () => { if (i > 0) { i--; draw(); } });
+  $('#a2Later').addEventListener('click', () => close(true));
+  box.addEventListener('click', e => { if (e.target === box) close(true); });
   menu.hidden = false;
-  menu.addEventListener('click', () => { if (typeof closeSheets === 'function') closeSheets(); install(); });
-  go.addEventListener('click', install);
-  document.getElementById('a2hsX').addEventListener('click', () => close(true));
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; });
+  menu.addEventListener('click', () => { if (typeof closeSheets === 'function') closeSheets(); open(); });
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; if (!box.hidden) { i = 0; draw(); } });
   window.addEventListener('appinstalled', () => { close(true); menu.hidden = true; });
-  const later = () => setTimeout(() => { if (!iOS && !deferred) showSteps(); open(); }, 4000);
-  if (!store.get()) { if (window.SOG_TOUR_PENDING) window.addEventListener('sog:tourdone', later, { once: true }); else later(); }
+  const later = () => setTimeout(open, 3000);
+  if (!ls.get(KEY)) { if (window.SOG_TOUR_PENDING) window.addEventListener('sog:tourdone', later, { once: true }); else later(); }
 })();
 </script>
 </body>
