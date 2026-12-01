@@ -576,9 +576,9 @@ body.side-docked .vbar { left: calc(50% - 199px); }
       <div class="ribbon" id="ribbon" title="Your place is kept here"></div>
     </div>
     <div class="controls">
-      <button type="button" id="prevBtn">‹ Previous</button>
+      <button type="button" id="prevBtn" aria-label="Previous page">‹</button>
       <div class="where" id="where"></div>
-      <button type="button" id="nextBtn">Next ›</button>
+      <button type="button" id="nextBtn" aria-label="Next page">›</button>
     </div>
     <p class="seal" id="seal"></p>
   </section>
@@ -1009,7 +1009,7 @@ function computeLayout() {
   const root = document.documentElement, rcs = getComputedStyle(root), bcs = getComputedStyle(document.body);
   const vh = root.clientHeight - parseFloat(rcs.paddingTop) - parseFloat(rcs.paddingBottom);
   const vw = document.body.clientWidth - parseFloat(bcs.paddingLeft) - parseFloat(bcs.paddingRight) - 16 - sideW();  // room for gilt edges
-  const chrome = document.body.classList.contains('reader') ? 28 : $('.bar').offsetHeight + 30 + 50 + 12;   // header, ribbon tail + controls, seal, breathing room
+  const chrome = document.body.classList.contains('reader') ? 28 : $('.bar').offsetHeight + 30 + 38 + 8;   // header, ribbon tail + controls, seal, breathing room
   const tabs = document.getElementById('tabbar'); const tabH = tabs && getComputedStyle(tabs).display !== 'none' ? tabs.offsetHeight : 0;
   const avH = Math.max(380, vh - chrome - tabH);
   const single = S.focus || vw < 760;
@@ -2584,6 +2584,13 @@ body.reader .stage { padding-top: calc(.9rem + env(safe-area-inset-top, 0px)); }
   border-radius: 50%; border: 1px solid var(--rule); background: color-mix(in srgb, var(--paper) 80%, transparent); color: var(--ink-soft); cursor: pointer; opacity: .55; transition: opacity .3s; }
 #readerX:hover, #readerX:focus-visible { opacity: 1; }
 .seal { display: none !important; }
+/* minimal page turning: faint arrows and a quiet page count */
+.controls { margin-top: .5rem; gap: .4rem; }
+.controls button { border: 0 !important; background: transparent; color: var(--desk-ink); opacity: .45; font-size: 1.6rem; line-height: 1; padding: .2rem .9rem; min-height: 40px; min-width: 48px; transition: opacity .2s; }
+.controls button:hover, .controls button:focus-visible { opacity: .9; }
+.controls button:disabled { opacity: .15; }
+.where { font-size: .74rem; opacity: .6; }
+.where b { font-weight: 400; }
 body.reader #side.open ~ #readerX { display: none; }
 @media (max-width: 760px) { #readBtn { display: inline-grid !important; } }
 </style>
