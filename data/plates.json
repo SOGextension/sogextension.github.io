@@ -1,5 +1,20 @@
 [
  {
+  "ref": "GEN.7.15",
+  "book": "GEN",
+  "ch": 7,
+  "v": 15,
+  "title": "Noah's Ark",
+  "artist": "Edward Hicks",
+  "year": "1846",
+  "caption_ref": "Genesis 7:15",
+  "note": "",
+  "file": "plates/GEN-7-15.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Edward_Hicks,_American_-_Noah%27s_Ark_-_Google_Art_Project.jpg",
+  "license": "Public domain",
+  "commons_file": "File:Edward Hicks, American - Noah's Ark - Google Art Project.jpg"
+ },
+ {
   "ref": "GEN.11.4",
   "book": "GEN",
   "ch": 11,
@@ -15,6 +30,21 @@
   "commons_file": "File:Pieter Bruegel the Elder - The Tower of Babel (Vienna) - Google Art Project - edited.jpg"
  },
  {
+  "ref": "GEN.18.2",
+  "book": "GEN",
+  "ch": 18,
+  "v": 2,
+  "title": "Abraham Receiving the Three Angels",
+  "artist": "Bartolomé Esteban Murillo",
+  "year": "c. 1670",
+  "caption_ref": "Genesis 18:2",
+  "note": "",
+  "file": "plates/GEN-18-2.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Murillo_Abraham.jpg",
+  "license": "Public domain",
+  "commons_file": "File:Murillo Abraham.jpg"
+ },
+ {
   "ref": "GEN.22.10",
   "book": "GEN",
   "ch": 22,
@@ -28,6 +58,21 @@
   "source": "https://commons.wikimedia.org/wiki/File:Sacrifice_of_Isaac-Caravaggio_(Uffizi).jpg",
   "license": "Public domain",
   "commons_file": "File:Sacrifice of Isaac-Caravaggio (Uffizi).jpg"
+ },
+ {
+  "ref": "GEN.28.12",
+  "book": "GEN",
+  "ch": 28,
+  "v": 12,
+  "title": "Jacob's Dream",
+  "artist": "Jusepe de Ribera",
+  "year": "1639",
+  "caption_ref": "Genesis 28:12",
+  "note": "",
+  "file": "plates/GEN-28-12.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_de_Ribera_-_Jacob%27s_Dream_-_WGA19383.jpg",
+  "license": "Public domain",
+  "commons_file": "File:José de Ribera - Jacob's Dream - WGA19383.jpg"
  },
  {
   "ref": "GEN.32.24",
@@ -58,6 +103,21 @@
   "source": "https://commons.wikimedia.org/wiki/File:Paolo_Veronese_-_Mos%C3%A8_salvato_dalle_acque_-_Museo_Prado_-_Madrid.jpg",
   "license": "Public domain",
   "commons_file": "File:Paolo Veronese - Mosè salvato dalle acque - Museo Prado - Madrid.jpg"
+ },
+ {
+  "ref": "EXO.3.2",
+  "book": "EXO",
+  "ch": 3,
+  "v": 2,
+  "title": "Moses before the Burning Bush",
+  "artist": "Domenico Fetti",
+  "year": "c. 1613",
+  "caption_ref": "Exodus 3:2",
+  "note": "",
+  "file": "plates/EXO-3-2.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Domenico_Fetti_-_Moses_before_the_burning_bush_-_M.Ob.769_MNW_-_National_Museum_in_Warsaw.jpg",
+  "license": "Public domain",
+  "commons_file": "File:Domenico Fetti - Moses before the burning bush - M.Ob.769 MNW - National Museum in Warsaw.jpg"
  },
  {
   "ref": "EXO.14.22",
@@ -270,6 +330,21 @@
   "commons_file": "File:Rembrandt-Belsazar.jpg"
  },
  {
+  "ref": "DAN.6.22",
+  "book": "DAN",
+  "ch": 6,
+  "v": 22,
+  "title": "Daniel's Answer to the King",
+  "artist": "Briton Rivière",
+  "year": "1890",
+  "caption_ref": "Daniel 6:22",
+  "note": "",
+  "file": "plates/DAN-6-22.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Briton_Riviere_-_Daniel%27s_Answer_to_the_King_(Manchester_Art_Gallery).jpg",
+  "license": "Public domain",
+  "commons_file": "File:Briton Riviere - Daniel's Answer to the King (Manchester Art Gallery).jpg"
+ },
+ {
   "ref": "MAT.2.11",
   "book": "MAT",
   "ch": 2,
@@ -330,6 +405,21 @@
   "commons_file": "File:Sandro Botticelli - Three Temptations of Christ - WGA2755.jpg"
  },
  {
+  "ref": "MAT.5.1",
+  "book": "MAT",
+  "ch": 5,
+  "v": 1,
+  "title": "The Sermon on the Mount",
+  "artist": "Carl Bloch",
+  "year": "1877",
+  "caption_ref": "Matthew 5:1",
+  "note": "",
+  "file": "plates/MAT-5-1.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Bloch-SermonOnTheMount.jpg",
+  "license": "Public domain",
+  "commons_file": "File:Bloch-SermonOnTheMount.jpg"
+ },
+ {
   "ref": "MAT.9.9",
   "book": "MAT",
   "ch": 9,
@@ -343,6 +433,21 @@
   "source": "https://commons.wikimedia.org/wiki/File:The_Calling_of_Saint_Matthew-Caravaggo_(1599-1600).jpg",
   "license": "Public domain",
   "commons_file": "File:The Calling of Saint Matthew-Caravaggo (1599-1600).jpg"
+ },
+ {
+  "ref": "MAT.14.29",
+  "book": "MAT",
+  "ch": 14,
+  "v": 29,
+  "title": "Walking on Water",
+  "artist": "Ivan Aivazovsky",
+  "year": "1888",
+  "caption_ref": "Matthew 14:29",
+  "note": "",
+  "file": "plates/MAT-14-29.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Po_vodam_1888.jpg",
+  "license": "Public domain",
+  "commons_file": "File:Po vodam 1888.jpg"
  },
  {
   "ref": "MAT.17.2",
@@ -600,6 +705,21 @@
   "commons_file": "File:Les Noces de Cana - Paolo Veronese - Musée du Louvre Peintures INV 142 ; MR 384.jpg"
  },
  {
+  "ref": "JHN.4.7",
+  "book": "JHN",
+  "ch": 4,
+  "v": 7,
+  "title": "Christ and the Woman of Samaria",
+  "artist": "Guercino",
+  "year": "17th century",
+  "caption_ref": "John 4:7",
+  "note": "",
+  "file": "plates/JHN-4-7.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Guercino_(Giovanni_Francesco_Barbieri)_-_Christ_and_the_Woman_of_Samaria_-_Google_Art_Project.jpg",
+  "license": "Public domain",
+  "commons_file": "File:Guercino (Giovanni Francesco Barbieri) - Christ and the Woman of Samaria - Google Art Project.jpg"
+ },
+ {
   "ref": "JHN.8.7",
   "book": "JHN",
   "ch": 8,
@@ -628,6 +748,21 @@
   "source": "https://commons.wikimedia.org/wiki/File:Sebastiano_del_Piombo,_The_Raising_of_Lazarus.jpg",
   "license": "Public domain",
   "commons_file": "File:Sebastiano del Piombo, The Raising of Lazarus.jpg"
+ },
+ {
+  "ref": "JHN.13.5",
+  "book": "JHN",
+  "ch": 13,
+  "v": 5,
+  "title": "Christ Washing the Feet of His Disciples",
+  "artist": "Jacopo Tintoretto",
+  "year": "c. 1548",
+  "caption_ref": "John 13:5",
+  "note": "",
+  "file": "plates/JHN-13-5.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Jacopo_Tintoretto_-_Christ_Washing_the_Feet_of_His_Disciples_-_WGA22427.jpg",
+  "license": "Public domain",
+  "commons_file": "File:Jacopo Tintoretto - Christ Washing the Feet of His Disciples - WGA22427.jpg"
  },
  {
   "ref": "JHN.19.38",
@@ -690,6 +825,21 @@
   "commons_file": "File:The Incredulity of Saint Thomas-Caravaggio (1601-2).jpg"
  },
  {
+  "ref": "JHN.21.17",
+  "book": "JHN",
+  "ch": 21,
+  "v": 17,
+  "title": "Christ's Charge to Peter",
+  "artist": "Raphael",
+  "year": "c. 1515",
+  "caption_ref": "John 21:17",
+  "note": "",
+  "file": "plates/JHN-21-17.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Raphael_-_Christ%27s_Charge_to_Peter_c.1515-6.jpg",
+  "license": "Public domain",
+  "commons_file": "File:Raphael - Christ's Charge to Peter c.1515-6.jpg"
+ },
+ {
   "ref": "ACT.2.1",
   "book": "ACT",
   "ch": 2,
@@ -718,6 +868,21 @@
   "source": "https://commons.wikimedia.org/wiki/File:Caravaggio-The_Conversion_on_the_Way_to_Damascus.jpg",
   "license": "Public domain",
   "commons_file": "File:Caravaggio-The Conversion on the Way to Damascus.jpg"
+ },
+ {
+  "ref": "ACT.12.7",
+  "book": "ACT",
+  "ch": 12,
+  "v": 7,
+  "title": "The Deliverance of Saint Peter",
+  "artist": "Raphael",
+  "year": "1514",
+  "caption_ref": "Acts 12:7",
+  "note": "",
+  "file": "plates/ACT-12-7.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Raphael_-_Deliverance_of_Saint_Peter.jpg",
+  "license": "Public domain",
+  "commons_file": "File:Raphael - Deliverance of Saint Peter.jpg"
  },
  {
   "ref": "REV.1.9",
