@@ -1,0 +1,2409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D0C0B">
+<meta name="description" content="SOG: a verified King James Bible and study app.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SOG">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>SOG</title>
+</head>
+<body>
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English:ital@0;1&family=Noto+Serif+Hebrew:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: an open book of charcoal leaves, minimal chrome, one ember accent glowing out of the dark (chiaroscuro).
+   Text flows through fixed-height CSS columns; each column is one page, shown two at a time like a spread. */
+:root {
+  --desk: #0D0C0B; --desk-2: #191715; --desk-ink: #E9E0CF; --desk-soft: #8F877A;
+  --paper: #181614; --paper-2: #211E1B; --paper-deep: #000000; --rule: #34302A;
+  --ink: #E9E0CF; --ink-soft: #9B9284; --gilt: #E3A246; --gilt-hi: #F4C774;
+  --rubric: #DE6E52; --ribbon: #B2452C; --veil: rgba(0, 0, 0, .7);
+  --glow: 0 0 22px rgba(227, 162, 70, .38);
+  --hl-gold: rgba(227, 162, 70, .26); --hl-rose: rgba(222, 110, 92, .24); --hl-sage: rgba(134, 176, 112, .22); --hl-sky: rgba(104, 154, 214, .24);
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .92  0 0 0 0 .88  0 0 0 0 .80  0 0 0 .045 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --fibre: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='5' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 .95'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  color-scheme: dark;
+  --font-text: "EB Garamond", Garamond, "Times New Roman", serif;
+  --font-display: "IM Fell English", "EB Garamond", Garamond, serif;
+  --font-ui: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --read-size: 1.2rem;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+  --desk: #CFC9BF; --desk-2: #DAD4CA; --desk-ink: #1F1C19; --desk-soft: #6A635A;
+  --paper: #EAE5DC; --paper-2: #E0DAD0; --paper-deep: #8F8577; --rule: #C9C1B4;
+  --ink: #1F1C19; --ink-soft: #675F55; --gilt: #A9621A; --gilt-hi: #C97A26;
+  --rubric: #A3321E; --ribbon: #9C3420; --veil: rgba(20, 18, 16, .5);
+  --glow: none;
+  --hl-gold: rgba(214, 150, 50, .32); --hl-rose: rgba(196, 96, 84, .26); --hl-sage: rgba(110, 152, 92, .28); --hl-sky: rgba(90, 140, 200, .26);
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .12  0 0 0 0 .11  0 0 0 0 .10  0 0 0 .10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --fibre: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='5' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .25  0 0 0 0 .23  0 0 0 0 .20  0 0 0 -1.4 .75'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --desk: #CFC9BF; --desk-2: #DAD4CA; --desk-ink: #1F1C19; --desk-soft: #6A635A;
+  --paper: #EAE5DC; --paper-2: #E0DAD0; --paper-deep: #8F8577; --rule: #C9C1B4;
+  --ink: #1F1C19; --ink-soft: #675F55; --gilt: #A9621A; --gilt-hi: #C97A26;
+  --rubric: #A3321E; --ribbon: #9C3420; --veil: rgba(20, 18, 16, .5);
+  --glow: none;
+  --hl-gold: rgba(214, 150, 50, .32); --hl-rose: rgba(196, 96, 84, .26); --hl-sage: rgba(110, 152, 92, .28); --hl-sky: rgba(90, 140, 200, .26);
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .12  0 0 0 0 .11  0 0 0 0 .10  0 0 0 .10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --fibre: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='5' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .25  0 0 0 0 .23  0 0 0 0 .20  0 0 0 -1.4 .75'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { background: var(--desk); color: var(--desk-ink); }
+body {
+  font-family: var(--font-text); font-size: 1rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 1rem;
+  -webkit-text-size-adjust: 100%;
+  background-image: var(--grain);
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--desk); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--gilt-hi); outline-offset: 2px; border-radius: 3px; }
+a { color: var(--gilt); }
+
+/* ---------- parchment (shared by leaves, sheets, notes and the report) ---------- */
+.parchment {
+  background-color: var(--paper);
+  background-image:
+    var(--grain);
+  color: var(--ink);
+}
+
+/* ---------- top bar ---------- */
+.bar {
+  background-image: var(--grain);
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .5rem;
+  padding-block: .65rem; max-width: 80rem; margin-inline: auto; background: var(--desk);
+}
+.brand { font-family: var(--font-display); font-size: 1.35rem; color: var(--desk-ink); text-decoration: none; white-space: nowrap; }
+.brand i { color: var(--gilt); text-shadow: var(--glow); }
+.ref-btn {
+  justify-self: center; display: inline-flex; align-items: center; gap: .45rem;
+  font-family: var(--font-ui); font-size: .92rem; font-weight: 500; color: var(--desk-ink);
+  background: transparent; border: 1px solid color-mix(in srgb, var(--desk-soft) 40%, transparent); border-radius: 999px;
+  padding: .45rem 1rem; cursor: pointer;
+}
+.ref-btn svg { width: .75rem; height: .75rem; }
+.icon-btn {
+  justify-self: end; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; cursor: pointer;
+  background: none; border: 1px solid transparent; border-radius: 50%; color: var(--desk-soft);
+}
+.icon-btn:hover { border-color: color-mix(in srgb, var(--desk-soft) 50%, transparent); color: var(--desk-ink); }
+.icon-btn svg { width: 1.25rem; height: 1.25rem; }
+
+/* ---------- the book ---------- */
+.stage { display: grid; justify-items: center; gap: 0; padding-top: .9rem; min-width: 0; }
+.book {
+  position: relative; isolation: isolate; max-width: 100%;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .4);
+  border-radius: 3px;
+}
+/* gilt page edges: stacked leaves seen at the head, tail and fore-edges */
+.book::before { display: none;
+  content: ""; position: absolute; inset: -4px -7px -7px -7px; z-index: -1; border-radius: 5px;
+  background:
+    repeating-linear-gradient(90deg, var(--gilt-hi) 0 1px, var(--gilt) 1px 2px) left / 7px 100% no-repeat,
+    repeating-linear-gradient(90deg, var(--gilt) 0 1px, var(--gilt-hi) 1px 2px) right / 7px 100% no-repeat,
+    repeating-linear-gradient(0deg, var(--gilt-hi) 0 1px, var(--gilt) 1px 2px);
+}
+.leaf { position: absolute; top: 0; height: 100%; overflow: hidden; }
+.leaf.left { left: 0; border-radius: 3px 0 0 3px; }
+.leaf.right { border-radius: 0 3px 3px 0; border-left: 1px solid color-mix(in srgb, var(--rule) 70%, transparent); }
+.leaf.left::after, .leaf.right::after { display: none; content: ""; position: absolute; top: 0; bottom: 0; width: 14%; pointer-events: none; }
+.leaf.left::after { right: 0; background: linear-gradient(to left, rgba(40, 24, 8, .38), rgba(40, 24, 8, .1) 30%, transparent); }
+.leaf.right::after { left: 0; background: linear-gradient(to right, rgba(40, 24, 8, .38), rgba(40, 24, 8, .1) 30%, transparent); }
+.book.single .leaf.right { display: none; }
+.book.single .leaf.left { border-radius: 3px; }
+.book.single .leaf.left::after { left: 0; right: auto; width: 5%; background: linear-gradient(to right, rgba(40, 24, 8, .25), transparent); }
+.rh {
+  display: none;
+  position: absolute; top: 0; left: 0; right: 0; height: var(--mt);
+  display: flex; align-items: center; justify-content: center;
+  font-variant-caps: all-small-caps; letter-spacing: .12em; font-size: 1rem; color: var(--ink-soft);
+}
+.rh::after { content: ""; position: absolute; left: var(--rule-l); right: var(--rule-r); bottom: 10px; border-bottom: 1px solid color-mix(in srgb, var(--rule) 80%, transparent); }
+.folio {
+  position: absolute; bottom: 0; left: 0; right: 0; height: var(--mb);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 1rem; color: var(--ink-soft); font-variant-numeric: lining-nums;
+}
+.expand {
+  position: absolute; top: 8px; width: 2rem; height: 2rem; z-index: 3; display: grid; place-items: center;
+  background: none; border: 1px solid transparent; border-radius: 6px; color: var(--ink-soft); cursor: pointer; opacity: .65;
+}
+.expand:hover, .expand:focus-visible { opacity: 1; border-color: var(--rule); }
+.expand svg { width: 1rem; height: 1rem; }
+.leaf.left .expand { left: 8px; }
+.leaf.right .expand { right: 8px; }
+.turn {
+  position: absolute; z-index: 2; top: var(--mt); bottom: var(--mb); width: var(--mo);
+  background: none; border: 0; cursor: pointer; color: transparent; display: grid; place-items: center; font-size: 1.4rem;
+}
+.turn:hover { color: color-mix(in srgb, var(--ink-soft) 70%, transparent); }
+.turn.prev { left: 0; } .turn.next { right: 0; }
+.viewport { position: absolute; z-index: 1; overflow: hidden; }
+.ribbon {
+  display: none;
+  position: absolute; z-index: 4; top: -6px; width: 12px; pointer-events: none;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ribbon) 80%, black), var(--ribbon) 30%, color-mix(in srgb, var(--ribbon) 75%, white) 55%, var(--ribbon) 75%, color-mix(in srgb, var(--ribbon) 80%, black));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 9px), 0 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .3);
+}
+
+/* ---------- the printed text ---------- */
+.flow {
+  column-fill: auto; overflow: visible;
+  font-size: var(--read-size); line-height: 1.6; color: var(--ink);
+  text-align: left; hyphens: manual; -webkit-hyphens: manual;
+}
+.flow p { margin: 0 0 .75em; orphans: 2; widows: 2; }
+.flow p.poetry { text-align: left; padding-left: 1.1em; text-indent: -1.1em; margin-bottom: .3em; }
+.flow p.poetry + p:not(.poetry) { margin-top: .75em; }
+.book-title {
+  font-family: var(--font-display); font-weight: 400; text-align: center; text-wrap: balance;
+  font-size: 1.9em; line-height: 1.15; letter-spacing: .02em; margin: .2em 0 .15em; break-after: avoid;
+}
+.book-sub {
+  text-align: center; text-wrap: balance; color: var(--ink-soft); font-size: .82em; line-height: 1.35;
+  font-variant-caps: all-small-caps; letter-spacing: .1em; margin: 0 0 .2em; break-after: avoid;
+}
+.book-rule { width: 3.5rem; height: 1px; border: 0; background: var(--gilt); box-shadow: var(--glow); margin: .6em auto 1em; }
+.ch-head {
+  text-align: center; font-variant-caps: all-small-caps; letter-spacing: .2em; color: var(--gilt);
+  font-size: .95em; margin: 0 0 .6em; break-after: avoid;
+}
+.ps-title { font-style: italic; text-align: center; color: var(--ink-soft); font-size: .92em; line-height: 1.45; margin: 0 0 1em; text-wrap: balance; break-after: avoid; }
+.acrostic { font-variant-caps: all-small-caps; letter-spacing: .14em; font-weight: 500; text-align: center; color: var(--gilt); margin: 1em 0 .4em; break-after: avoid; }
+.drop { float: left; font-family: var(--font-display); color: var(--gilt); font-size: 3.2em; line-height: .8; padding: .06em .12em 0 0; }
+.vn { font-family: var(--font-ui); font-size: .5em; font-weight: 500; color: var(--ink-soft); vertical-align: .6em; line-height: 0; margin-right: .16em; font-variant-numeric: tabular-nums; }
+.v { border-radius: 2px; transition: background-color .7s; }
+.v.flash { background: color-mix(in srgb, var(--gilt-hi) 40%, transparent); }
+.add { font-style: italic; }
+.hide-italics .add { font-style: normal; }
+.sc { font-size: .78em; letter-spacing: .05em; }
+.red .wj { color: var(--rubric); }
+.pilcrow { color: var(--ink-soft); }
+.nm, .flag {
+  font-family: var(--font-ui); font-size: .52em; font-weight: 600; font-style: italic; vertical-align: .62em; line-height: 0;
+  color: var(--gilt); background: none; border: 0; padding: .3em .2em; margin: -.3em 0; cursor: pointer;
+}
+.flag { font-style: normal; color: var(--rubric); }
+.no-notes .nm { display: none; }
+.colophon { font-style: italic; text-align: center; color: var(--ink-soft); text-wrap: balance; margin: 1.2em auto 0; font-size: .9em; }
+.endmark { text-align: center; color: var(--gilt); margin-top: .6em; font-size: 1.1em; }
+
+/* ---------- controls under the book ---------- */
+.controls {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .8rem;
+  width: 100%; max-width: 44rem; margin-top: 1.4rem; font-family: var(--font-ui);
+}
+.controls button {
+  border: 1px solid color-mix(in srgb, var(--desk-soft) 30%, transparent); background: transparent; color: var(--desk-ink);
+  border-radius: 999px; padding: .5rem .95rem; cursor: pointer; font-size: .85rem; white-space: nowrap;
+}
+.controls button:hover { border-color: var(--gilt-hi); }
+.where { text-align: center; font-size: .82rem; color: var(--desk-soft); min-width: 0; }
+.where b { color: var(--desk-ink); font-weight: 500; }
+.seal { display: flex; align-items: center; justify-content: center; gap: .45rem; flex-wrap: wrap; margin: .8rem 0 0; font-family: var(--font-ui); font-size: .72rem; color: var(--desk-soft); }
+.seal .ok { color: var(--gilt-hi); font-weight: 600; }
+.seal a { color: var(--gilt-hi); }
+.status { font-family: var(--font-ui); color: var(--desk-soft); padding: 4rem 0; text-align: center; }
+.fail {
+  font-family: var(--font-ui); border: 1px solid var(--rubric); border-radius: 10px; padding: 1.2rem; max-width: 36rem;
+  margin: 3rem auto; line-height: 1.55;
+}
+.fail strong { color: var(--rubric); }
+
+/* ---------- study note (margin card on wide screens, bottom sheet on phones) ---------- */
+.panel {
+  position: fixed; z-index: 20; font-family: var(--font-ui); font-size: .9rem; line-height: 1.55;
+  border: 1px solid var(--rule); border-radius: 12px; padding: 1.1rem 1.2rem 1.3rem; box-shadow: 0 18px 50px rgba(0, 0, 0, .45);
+  overflow: auto;
+}
+@media (min-width: 1000px) { .panel { right: max(16px, env(safe-area-inset-right, 0px)); top: calc(env(safe-area-inset-top, 0px) + 4.5rem); width: 21rem; max-height: calc(100vh - 7rem); } }
+@media (max-width: 999px) {
+  .panel { left: 0; right: 0; bottom: 0; max-height: 60vh; border-radius: 14px 14px 0 0; border-bottom: 0;
+    padding-left: max(1.2rem, env(safe-area-inset-left, 0px)); padding-right: max(1.2rem, env(safe-area-inset-right, 0px));
+    padding-bottom: calc(1.3rem + env(safe-area-inset-bottom, 0px)); }
+}
+.panel-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+.kicker { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gilt); font-weight: 600; }
+.panel h2 { font-family: var(--font-text); font-size: 1.3rem; font-weight: 500; margin: .2rem 0 .6rem; }
+.panel .close { background: none; border: 0; cursor: pointer; color: var(--ink-soft); font-size: 1.3rem; line-height: 1; padding: .2rem; }
+.panel .quote { font-family: var(--font-text); font-size: 1.08rem; }
+.panel .quote em { color: var(--gilt); }
+.panel .explain { color: var(--ink-soft); font-size: .8rem; border-top: 1px solid var(--rule); padding-top: .7rem; margin-top: 1rem; }
+.readings { display: grid; gap: .5rem; margin: .8rem 0; padding: 0; list-style: none; }
+.readings li { border: 1px solid var(--rule); border-radius: 8px; padding: .55rem .7rem; background: color-mix(in srgb, var(--paper-2) 60%, transparent); }
+.readings b { display: block; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.readings span { font-family: var(--font-text); font-size: 1.08rem; }
+
+/* ---------- sheets (navigator, settings) ---------- */
+.sheet { position: fixed; inset: 0; z-index: 30; background: var(--veil); display: grid; place-items: start center; overflow: auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 4rem) max(16px, env(safe-area-inset-right, 0px)) calc(2rem + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.sheet-card { width: 100%; max-width: 40rem; border: 1px solid var(--rule); border-radius: 14px; padding: 1.2rem; font-family: var(--font-ui); box-shadow: 0 20px 60px rgba(0, 0, 0, .4); }
+.sheet-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.sheet-top h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; margin: 0; }
+.sheet-top .close, .tabs button, .seg button { background: none; border: 1px solid var(--rule); border-radius: 999px; padding: .4rem .9rem; cursor: pointer; font-size: .85rem; }
+.tabs { display: flex; gap: .4rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.tabs button[aria-selected="true"], .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+/* book chooser: deliberately plain - flat sheet, small type, no boxes */
+.sheet-card.plain { color: var(--ink); background: var(--paper); background-image: none; max-width: 50rem; padding: 1.4rem 1.6rem 1.8rem; border-radius: 10px; }
+.plain .sheet-top { margin-bottom: 1.4rem; }
+.plain .sheet-top h2 { font-family: var(--font-ui); font-size: .95rem; font-weight: 500; letter-spacing: .01em; }
+.plain .sheet-top .close { border: 0; padding: .2rem 0; color: var(--ink-soft); font-size: .85rem; }
+.plain .sheet-top .close:hover { color: var(--ink); }
+.testaments { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; }
+@media (max-width: 640px) { .testaments { grid-template-columns: 1fr; gap: 1.6rem; } }
+.t-head { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 .6rem; font-weight: 500; }
+.testaments > section { display: grid; gap: 1.1rem; align-content: start; }
+.genre h3 { font-family: var(--font-ui); font-size: .84rem; font-weight: 600; margin: 0; color: var(--ink); }
+.genre p { font-size: .76rem; line-height: 1.45; color: var(--ink-soft); margin: .1rem 0 .35rem; max-width: 34rem; }
+.book-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.book-list button {
+  display: block; text-align: left; border: 0; background: none; cursor: pointer;
+  padding: .22rem 0; font-family: var(--font-ui); font-size: .88rem; color: var(--ink);
+}
+.genre-note { font-size: .72rem; color: var(--ink-soft); margin: 1.6rem 0 0; border-top: 1px solid var(--rule); padding-top: .7rem; }
+.book-list button:hover { color: var(--gilt); }
+.book-list button.current { color: var(--gilt); font-weight: 600; }
+.ch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.6rem, 1fr)); gap: .15rem; }
+.ch-grid button {
+  border: 0; background: none; border-radius: 4px; cursor: pointer; padding: .55rem 0;
+  font-family: var(--font-ui); font-variant-numeric: tabular-nums; font-size: .88rem; color: var(--ink);
+}
+.ch-grid button:hover { color: var(--gilt); }
+.ch-grid button.current { color: var(--gilt); font-weight: 600; }
+.back { background: none; border: 0; color: var(--ink-soft); cursor: pointer; padding: 0; font-size: .82rem; margin-bottom: 1rem; font-family: var(--font-ui); }
+.back:hover { color: var(--ink); }
+.settings { display: grid; gap: 1.1rem; }
+.setting { display: grid; gap: .45rem; }
+.setting > label, .setting > .label { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
+.seg { display: flex; gap: .4rem; flex-wrap: wrap; }
+.toggle { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-top: 1px solid var(--rule); font-size: .92rem; }
+.toggle small { display: block; color: var(--ink-soft); font-size: .78rem; }
+.toggle input { width: 1.2rem; height: 1.2rem; accent-color: var(--gilt); flex: none; }
+.setting select, .setting input[type="range"] { font: inherit; width: 100%; accent-color: var(--gilt); }
+.setting select { padding: .5rem; border-radius: 8px; border: 1px solid var(--rule); background: color-mix(in srgb, var(--paper-2) 70%, transparent); color: var(--ink); }
+.hint { font-size: .78rem; color: var(--ink-soft); margin: 0; }
+.sample { font-family: var(--font-text); font-size: var(--read-size); line-height: 1.5; margin: 0; }
+
+/* ---------- fidelity report ---------- */
+.report {
+  max-width: 46rem; margin: 1rem auto 2rem; font-family: var(--font-ui); font-size: .92rem; line-height: 1.6; min-width: 0;
+  border-radius: 6px; padding: clamp(1.2rem, 5vw, 3rem); box-shadow: 0 18px 45px rgba(0, 0, 0, .45);
+}
+.report h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.7rem, 5vw, 2.3rem); margin: 0 0 .2rem; text-wrap: balance; }
+.report h2 { font-family: var(--font-text); font-weight: 500; font-size: 1.35rem; margin: 2.2rem 0 .6rem; border-bottom: 1px solid var(--rule); padding-bottom: .35rem; }
+.report .lede { color: var(--ink-soft); margin: 0 0 1.5rem; }
+.report .backlink { display: inline-block; margin-bottom: 1rem; font-size: .85rem; }
+.verdict { display: flex; gap: 1rem; align-items: center; border: 1px solid var(--gilt); border-radius: 12px; padding: 1rem 1.2rem; }
+.verdict .big { font-family: var(--font-display); font-size: 2.4rem; color: var(--gilt); line-height: 1; }
+.tally { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .6rem; margin-top: 1rem; }
+.tally div { border: 1px solid var(--rule); border-radius: 10px; padding: .7rem .8rem; }
+.tally b { display: block; font-size: 1.3rem; font-variant-numeric: tabular-nums; font-weight: 600; }
+.tally span { font-size: .76rem; color: var(--ink-soft); }
+.tally .zero b { color: var(--gilt); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+th, td { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; background: color-mix(in srgb, var(--paper-2) 70%, transparent); }
+tr:last-child td { border-bottom: 0; }
+td code, .report code { font-size: .78rem; word-break: break-all; font-variant-numeric: tabular-nums; }
+.pill { display: inline-block; font-size: .7rem; font-weight: 600; padding: .1rem .5rem; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.pill.ok { color: var(--gilt); } .pill.bad { color: var(--rubric); } .pill.wait { color: var(--ink-soft); }
+details { border: 1px solid var(--rule); border-radius: 10px; padding: .6rem .9rem; margin-top: .6rem; }
+summary { cursor: pointer; font-weight: 500; }
+.verify-row { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; margin: .5rem 0 1rem; }
+.btn { font-family: var(--font-ui); font-size: .85rem; font-weight: 500; cursor: pointer; border-radius: 999px; padding: .5rem 1rem; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); }
+.btn[disabled] { opacity: .5; cursor: default; }
+.src { display: grid; gap: .6rem; padding: 0; list-style: none; }
+.src li { border: 1px solid var(--rule); border-radius: 10px; padding: .7rem .9rem; }
+.src li b { display: block; } .src li span { color: var(--ink-soft); font-size: .84rem; }
+
+/* ---------- other translations: headings, poetry lines, omitted verses ---------- */
+.sec-head { font-family: var(--font-ui); font-size: .62em; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); margin: 1.1em 0 .45em; break-after: avoid; }
+.sec-head.ms { font-size: .7em; color: var(--gilt); }
+.sec-ref { font-family: var(--font-ui); font-size: .58em; color: var(--ink-soft); margin: -.3em 0 .6em; break-after: avoid; }
+.speaker { font-style: italic; color: var(--ink-soft); font-size: .85em; margin: .6em 0 .2em; break-after: avoid; }
+.ln { display: inline-block; width: 0; }
+.ind2 { padding-left: 1.2em; } .ind3 { padding-left: 2.4em; }
+.selah { font-style: italic; color: var(--ink-soft); }
+.omitted { font-family: var(--font-ui); font-size: .62em; color: var(--ink-soft); font-style: italic; }
+.vlinks { display: flex; gap: .9rem; align-items: center; margin-top: .55rem; font-size: .76rem; color: var(--ink-soft); flex-wrap: wrap; }
+.vlinks a { color: var(--gilt); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--gilt) 40%, transparent); }
+
+/* ---------- illustrated plates ---------- */
+.plate {
+  break-before: column; break-after: column; -webkit-column-break-before: always; -webkit-column-break-after: always;
+  break-inside: avoid; height: calc(var(--colh) - 2px); margin: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: .7em; text-align: center; cursor: zoom-in;
+}
+.plate-frame { padding: 0; border: 1px solid color-mix(in srgb, var(--gilt) 60%, transparent);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .55);
+  max-width: 100%; line-height: 0; }
+.plate img { display: block; max-width: 100%; max-height: calc(var(--colh) - 8.5em); width: auto; height: auto; object-fit: contain; }
+.plate figcaption { display: grid; gap: .15em; }
+.pl-title { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .08em; font-size: .9em; line-height: 1.25; text-wrap: balance; }
+.pl-ref { font-style: italic; color: var(--ink-soft); font-size: .82em; }
+.pl-art { font-family: var(--font-ui); font-size: .58em; letter-spacing: .06em; color: var(--ink-soft); text-transform: uppercase; }
+.no-plates .plate { display: none; }
+.viewer { position: fixed; inset: 0; z-index: 35; background: rgba(10, 7, 4, .92); display: grid; grid-template-rows: 1fr auto; gap: .8rem; color: #EADFC8;
+  padding: calc(env(safe-area-inset-top, 0px) + 1rem) max(16px, env(safe-area-inset-right, 0px)) calc(1rem + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.viewer img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+.viewer-cap { font-family: var(--font-ui); font-size: .85rem; text-align: center; display: grid; gap: .2rem; }
+.viewer-cap b { font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; letter-spacing: .06em; text-transform: uppercase; }
+.viewer-cap a { color: #DDB965; }
+.viewer-x { position: absolute; top: calc(env(safe-area-inset-top, 0px) + .8rem); right: max(16px, env(safe-area-inset-right, 0px)); background: rgba(0,0,0,.4); color: #EADFC8; border: 1px solid rgba(234,223,200,.4); border-radius: 999px; padding: .35rem .9rem; cursor: pointer; font-family: var(--font-ui); }
+
+/* ---------- your marks ---------- */
+.bar-right { justify-self: end; display: flex; gap: .15rem; }
+.v { cursor: pointer; -webkit-tap-highlight-color: transparent; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.v.sel { text-decoration: underline dotted var(--gilt); text-decoration-thickness: 1.5px; text-underline-offset: .22em; }
+.v.hl-gold { background: var(--hl-gold); } .v.hl-rose { background: var(--hl-rose); }
+.v.hl-sage { background: var(--hl-sage); } .v.hl-sky { background: var(--hl-sky); }
+.bmk { display: inline-block; width: .42em; height: .72em; margin-right: .22em; vertical-align: .05em; background: var(--ribbon);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
+.qn { background: none; border: 0; padding: .1em .15em; margin-left: .05em; cursor: pointer; color: var(--gilt); vertical-align: .1em; line-height: 0; }
+.qn svg { width: .8em; height: .8em; }
+.vbar {
+  position: fixed; z-index: 25; left: 50%; transform: translateX(-50%);
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); width: min(30rem, calc(100% - 2rem));
+  border: 1px solid var(--rule); border-radius: 14px; padding: .7rem .9rem .8rem; box-shadow: 0 16px 40px rgba(0, 0, 0, .45);
+  font-family: var(--font-ui); font-size: .85rem;
+}
+.vbar-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: .5rem; }
+.vbar-top span { font-family: var(--font-text); font-size: 1.05rem; font-weight: 500; }
+.vbar-x { background: none; border: 0; font-size: 1.3rem; line-height: 1; cursor: pointer; color: var(--ink-soft); padding: .1rem .3rem; }
+.vbar-row { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
+.swatches { display: flex; gap: .35rem; align-items: center; }
+.sw { width: 1.8rem; height: 1.8rem; border-radius: 50%; border: 1px solid var(--rule); cursor: pointer; padding: 0; display: grid; place-items: center; color: var(--ink-soft); background: transparent; }
+.sw-gold { background: var(--hl-gold); } .sw-rose { background: var(--hl-rose); } .sw-sage { background: var(--hl-sage); } .sw-sky { background: var(--hl-sky); }
+.sw[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sw-none svg { width: .9rem; height: .9rem; }
+.vtools { display: flex; gap: .35rem; }
+.vbtn { display: inline-flex; align-items: center; gap: .35rem; border: 1px solid var(--rule); background: none; border-radius: 999px; padding: .35rem .75rem; cursor: pointer; font-size: .82rem; color: var(--ink); }
+.vbtn svg { width: .95rem; height: .95rem; }
+.vbtn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.vbar button[disabled] { opacity: .45; cursor: default; }
+.vbar-msg { margin: .5rem 0 0; font-size: .76rem; color: var(--ink-soft); }
+.note-ta { width: 100%; min-height: 8rem; resize: vertical; font: 1.05rem/1.5 var(--font-text); color: var(--ink); background: color-mix(in srgb, var(--paper-2) 55%, transparent); border: 1px solid var(--rule); border-radius: 8px; padding: .6rem .7rem; }
+.note-row { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin-top: .6rem; }
+.link-btn { background: none; border: 0; padding: 0; color: var(--rubric); cursor: pointer; font-size: .82rem; }
+.marks-tabs { display: flex; gap: 1.2rem; border-bottom: 1px solid var(--rule); margin-bottom: .9rem; }
+.marks-tabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: .3rem 0 .5rem; margin-bottom: -1px; cursor: pointer; font-size: .86rem; color: var(--ink-soft); }
+.marks-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--gilt); font-weight: 500; }
+.marks-search { width: 100%; font: inherit; font-size: .88rem; padding: .5rem .7rem; border-radius: 8px; border: 1px solid var(--rule); background: color-mix(in srgb, var(--paper-2) 55%, transparent); color: var(--ink); margin-bottom: .7rem; }
+.mark-list { list-style: none; margin: 0; padding: 0; max-height: 50vh; overflow: auto; }
+.mark-list li + li { border-top: 1px solid color-mix(in srgb, var(--rule) 60%, transparent); }
+.mark-item { display: grid; gap: .15rem; width: 100%; text-align: left; background: none; border: 0; padding: .55rem .2rem; cursor: pointer; color: var(--ink); }
+.mark-item:hover b { color: var(--gilt); }
+.mark-item b { font-weight: 500; font-size: .9rem; display: flex; align-items: center; gap: .45rem; }
+.mark-item span { font-family: var(--font-text); font-size: 1rem; color: var(--ink-soft); }
+.dot { width: .7rem; height: .7rem; border-radius: 50%; border: 1px solid var(--rule); flex: none; }
+.marks-empty { color: var(--ink-soft); font-size: .86rem; padding: .8rem 0; margin: 0; }
+.marks-foot { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 1rem; padding-top: .8rem; border-top: 1px solid var(--rule); }
+.marks-foot .vbtn { font-size: .8rem; }
+.marks-status { flex-basis: 100%; font-size: .76rem; color: var(--ink-soft); margin: 0; }
+.toast {
+  position: fixed; z-index: 40; left: 50%; transform: translateX(-50%); top: calc(env(safe-area-inset-top, 0px) + 4.2rem);
+  width: max-content; max-width: calc(100% - 2rem); display: flex; gap: .8rem; align-items: center;
+  background: var(--ink); color: var(--paper); border-radius: 999px; padding: .55rem 1rem; font-family: var(--font-ui); font-size: .84rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+.toast button { background: none; border: 1px solid currentColor; color: inherit; border-radius: 999px; padding: .2rem .7rem; cursor: pointer; font-size: .8rem; white-space: nowrap; }
+@media (max-width: 999px) { .vbar { bottom: calc(.6rem + env(safe-area-inset-bottom, 0px)); } }
+
+/* minimal chrome: no running heads; the bar shares the desk's grain */
+.rh { display: none !important; }
+.bar { background-color: var(--desk); background-image: var(--grain); }
+
+/* ---------- study views ---------- */
+.lib-list { display: grid; gap: .1rem; }
+.lib-list button { display: grid; gap: .1rem; text-align: left; background: none; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--rule) 60%, transparent); padding: .75rem .2rem; cursor: pointer; color: var(--ink); }
+.lib-list button:hover b { color: var(--gilt); }
+.lib-list b { font-weight: 500; font-size: .95rem; } .lib-list span { font-size: .8rem; color: var(--ink-soft); }
+.st-back { background: none; border: 0; color: var(--ink-soft); cursor: pointer; padding: 0; font-size: .8rem; margin-bottom: .4rem; }
+.st-sec { margin-top: 1rem; } .st-sec h3 { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gilt); margin: 0 0 .45rem; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; margin: .3rem 0; }
+.chip { display: inline-grid; text-align: left; gap: 0; border: 1px solid var(--rule); background: none; color: var(--ink); border-radius: 8px; padding: .3rem .55rem; cursor: pointer; font-size: .85rem; }
+.chip small { font-size: .7rem; color: var(--ink-soft); }
+.chip:hover { border-color: var(--gilt); }
+.reflink { background: none; border: 0; padding: 0 .1em; color: var(--gilt); cursor: pointer; font: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--gilt) 40%, transparent); text-underline-offset: .15em; }
+.reflist { display: flex; flex-wrap: wrap; gap: .2rem .6rem; font-size: .85rem; }
+.more { background: none; border: 1px solid var(--rule); color: var(--ink-soft); border-radius: 999px; padding: .1rem .6rem; cursor: pointer; font-size: .75rem; }
+.xr-row { font-size: .86rem; margin: .25rem 0; display: flex; flex-wrap: wrap; gap: .15rem .55rem; align-items: baseline; }
+.xr-row b { font-weight: 500; color: var(--ink); margin-right: .2rem; }
+.lemma { display: grid; gap: .1rem; margin: .2rem 0 .4rem; }
+.orig { font-family: var(--font-text); font-size: 2rem; line-height: 1.2; color: var(--ink); }
+.orig.heb { font-family: "Noto Serif Hebrew", "SBL Hebrew", "Times New Roman", serif; direction: rtl; text-align: left; }
+.translit { color: var(--ink-soft); font-size: .9rem; font-style: italic; }
+.meaning { font-family: var(--font-text); font-size: 1.1rem; font-style: italic; margin: .2rem 0; }
+.lineage { display: flex; flex-wrap: wrap; gap: .25rem; align-items: center; margin-bottom: .5rem; }
+.lineage .arrow { color: var(--ink-soft); } .lineage .me { color: var(--gilt); font-weight: 600; font-size: .9rem; }
+.fam-row { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; margin: .2rem 0; }
+.fam-l { font-size: .74rem; color: var(--ink-soft); min-width: 4.4rem; }
+.ev { margin: .15rem 0; font-size: .88rem; }
+details.dict { margin-top: .7rem; } .dict-p { font-family: var(--font-text); font-size: 1rem; line-height: 1.5; margin: .4rem 0; }
+.map { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); display: block; margin: .4rem 0; }
+.map .sea { fill: color-mix(in srgb, #2b4656 38%, var(--paper)); } .map .land { fill: color-mix(in srgb, var(--ink) 12%, var(--paper)); stroke: color-mix(in srgb, var(--ink) 25%, var(--paper)); stroke-width: .6; }
+.map .pin { fill: var(--gilt); opacity: .75; cursor: pointer; } .map .pin.focus { opacity: 1; stroke: var(--ink); stroke-width: 1; }
+.map .pin-l { fill: var(--ink); font: 600 11px var(--font-ui); }
+.tv { display: grid; gap: .1rem; padding: .45rem 0; border-top: 1px solid color-mix(in srgb, var(--rule) 55%, transparent); }
+.tv .reflink { justify-self: start; font-size: .82rem; } .tv-t { font-family: var(--font-text); font-size: 1.02rem; line-height: 1.45; }
+.why { font-size: .78rem; color: var(--ink-soft); font-style: italic; }
+.find-row { display: flex; gap: .5rem; align-items: center; } .find-row .marks-search { margin: 0; }
+.plan-pick { display: grid; gap: .15rem; width: 100%; text-align: left; border: 1px solid var(--rule); background: none; color: var(--ink); border-radius: 10px; padding: .7rem .8rem; margin: .4rem 0; cursor: pointer; }
+.plan-pick span { font-size: .8rem; color: var(--ink-soft); } .plan-pick[disabled] { opacity: .5; cursor: default; }
+.plan-name { font-family: var(--font-text); font-size: 1.2rem; margin: 0 0 .5rem; }
+.bar-track { height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--rule) 70%, transparent); overflow: hidden; }
+.bar-fill { height: 100%; background: var(--gilt); }
+.plan-h { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gilt); margin: 1rem 0 .2rem; }
+.timeline { display: grid; max-height: 60vh; overflow: auto; }
+.tl-era { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gilt); margin: .9rem 0 .2rem; }
+.tl-item { display: grid; grid-template-columns: 6.5rem 1fr; gap: .6rem; text-align: left; background: none; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--rule) 50%, transparent); padding: .4rem 0; color: var(--ink); cursor: pointer; font-size: .88rem; }
+.tl-y { color: var(--ink-soft); font-variant-numeric: tabular-nums; font-size: .78rem; }
+.card { border: 1px solid var(--rule); border-radius: 14px; padding: 1.6rem 1rem; text-align: center; margin: .6rem 0; display: grid; gap: .3rem; }
+.card .orig { font-size: 2.6rem; text-align: center; } .card-back { text-align: left; font-size: .9rem; border-top: 1px solid var(--rule); padding-top: .6rem; margin-top: .4rem; }
+
+/* ---------- sidebar, notebook, line art ---------- */
+.side { position: fixed; z-index: 15; display: none; flex-direction: column; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 12px; font-family: var(--font-ui); font-size: .9rem; line-height: 1.5; overflow: hidden;
+  top: calc(env(safe-area-inset-top, 0px) + 3.9rem); bottom: 1rem; right: max(16px, env(safe-area-inset-right, 0px)); width: 380px; }
+.side.open { display: flex; }
+@media (max-width: 1099px) { .side { top: 0; bottom: 0; right: 0; width: min(420px, 92vw); border-radius: 0; z-index: 26; box-shadow: -14px 0 40px rgba(0,0,0,.5); padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); } }
+body.side-docked main { padding-right: 398px; }
+body.side-docked .vbar { left: calc(50% - 199px); }
+.side-tabs { display: flex; gap: .2rem; padding: .5rem .6rem 0; border-bottom: 1px solid var(--rule); align-items: end; }
+.side-tabs button[data-tab] { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--ink-soft); padding: .45rem .55rem .55rem; cursor: pointer; font-size: .85rem; margin-bottom: -1px; }
+.side-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--gilt); font-weight: 500; }
+.side-x { margin-left: auto; background: none; border: 0; color: var(--ink-soft); font-size: 1.3rem; cursor: pointer; padding: .2rem .4rem; align-self: center; }
+.side-body { flex: 1; overflow: auto; padding: .9rem 1.1rem 1.4rem; min-width: 0; }
+.side-h { font-family: var(--font-text); font-weight: 500; font-size: 1.3rem; margin: .1rem 0 .7rem; }
+.side-empty { margin-top: 1rem; }
+.side-body .mark-list, .side-body .timeline { max-height: none; }
+.nb-top { display: flex; gap: .5rem; margin-bottom: .6rem; }
+.nb-list { display: grid; margin-bottom: .6rem; }
+.nb-item { display: grid; gap: .1rem; text-align: left; background: none; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--rule) 60%, transparent); padding: .6rem .1rem; color: var(--ink); cursor: pointer; }
+.nb-item b { font-weight: 500; } .nb-item span { font-size: .82rem; color: var(--ink-soft); } .nb-date { font-size: .72rem !important; }
+.nb-title { width: 100%; font: 500 1.15rem var(--font-text); color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--rule); padding: .4rem 0; margin-bottom: .6rem; }
+.nb-body { min-height: 14rem; }
+.lineart { fill: none; stroke: var(--gilt); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
+.vign { display: flex; justify-content: center; margin: .4em 0 .9em; break-inside: avoid; }
+.fill-art { display: flex; flex-direction: column; align-items: center; gap: .35em; margin: 0; cursor: zoom-in; max-width: 100%; }
+.fill-art img { display: block; max-width: 78%; width: auto; height: auto; object-fit: contain; border: 1px solid color-mix(in srgb, var(--gilt) 45%, transparent); box-shadow: 0 8px 22px rgba(0, 0, 0, .45); }
+.leaf-art .fill-art img { max-width: 72%; }
+.fill-cap { font-family: var(--font-ui); font-size: .55em; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); text-align: center; }
+.leaf-art .fill-cap { font-size: .7rem; }
+.illus-bw .fill-art img { filter: grayscale(1); }
+.endart { display: flex; align-items: center; justify-content: center; break-inside: avoid; }
+.endart .lineart { opacity: .55; }
+.leaf-art { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.leaf-art .lineart { opacity: .45; }
+.illus-bw .lineart { stroke: var(--ink); opacity: .45; }
+.illus-bw .plate img, .illus-bw .viewer img { filter: grayscale(1); }
+.illus-none .plate, .illus-none .vign, .illus-none .endart, .illus-none .leaf-art { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) { .v { transition: none; } }
+@media (max-width: 420px) { .brand { font-size: 1.1rem; } .ref-btn { padding: .4rem .75rem; font-size: .86rem; } .controls button { padding: .5rem .75rem; } }
+</style>
+
+<header class="bar">
+  <a class="brand" href="#" id="brand">S<i>O</i>G</a>
+  <button class="ref-btn" id="navBtn" type="button" aria-haspopup="dialog">
+    <span id="refLabel">Genesis 1</span>
+    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="bar-right">
+  <button class="icon-btn" id="sideBtn" type="button" aria-label="Show or hide the sidebar">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M14.5 4.5v15"/></svg>
+  </button>
+  <button class="icon-btn" id="findBtn" type="button" aria-label="Find" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+  </button>
+  <button class="icon-btn" id="libBtn" type="button" aria-label="Library" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  </div>
+</header>
+
+<main id="main">
+  <p class="status" id="status">Opening the Scriptures…</p>
+
+  <section class="stage" id="stage" hidden aria-label="Open Bible">
+    <div class="book" id="book">
+      <div class="leaf left parchment" id="leafL">
+        <div class="rh" id="rhL"></div>
+        <button class="expand" id="expL" type="button"></button>
+        <button class="turn prev" id="turnL" type="button" aria-label="Previous page">‹</button>
+        <button class="turn next" id="turnLnext" type="button" aria-label="Next page" hidden>›</button>
+        <div class="folio" id="folL"></div>
+      </div>
+      <div class="leaf right parchment" id="leafR">
+        <div class="rh" id="rhR"></div>
+        <button class="expand" id="expR" type="button"></button>
+        <button class="turn next" id="turnR" type="button" aria-label="Next page">›</button>
+        <div class="folio" id="folR"></div>
+      </div>
+      <div class="viewport" id="viewport"><div class="flow" id="flow"></div></div>
+      <div class="ribbon" id="ribbon" title="Your place is kept here"></div>
+    </div>
+    <div class="controls">
+      <button type="button" id="prevBtn">‹ Previous</button>
+      <div class="where" id="where"></div>
+      <button type="button" id="nextBtn">Next ›</button>
+    </div>
+    <p class="seal" id="seal"></p>
+  </section>
+
+  <article class="report parchment" id="report" hidden></article>
+</main>
+
+<aside class="panel parchment" id="panel" hidden aria-label="Study note"></aside>
+<aside class="side" id="side" aria-label="Sidebar">
+  <div class="side-tabs" role="tablist">
+    <button type="button" role="tab" data-tab="find">Find</button><button type="button" role="tab" data-tab="marks">Marks</button><button type="button" role="tab" data-tab="study">Study</button><button type="button" role="tab" data-tab="notebook">Notebook</button>
+    <button class="side-x" id="sideClose" type="button" aria-label="Hide the sidebar">×</button>
+  </div>
+  <div class="side-body" id="sideBody"></div>
+</aside>
+
+<div class="sheet" id="navSheet" hidden role="dialog" aria-modal="true" aria-labelledby="navTitle">
+  <div class="sheet-card plain">
+    <div class="sheet-top"><h2 id="navTitle">Books</h2><button class="close" type="button" data-close>Close</button></div>
+    <div id="navBody"></div>
+  </div>
+</div>
+
+<div class="sheet" id="setSheet" hidden role="dialog" aria-modal="true" aria-labelledby="setTitle">
+  <div class="sheet-card parchment">
+    <div class="sheet-top"><h2 id="setTitle">Settings</h2><button class="close" type="button" data-close>Done</button></div>
+    <div class="settings">
+      <div class="setting">
+        <label for="transSel">Translation</label>
+        <select id="transSel">
+          <option value="kjv">King James Version (1769 Oxford)</option>
+          <option value="bsb">Berean Standard Bible (BSB)</option>
+          <option value="web">World English Bible (WEB)</option>
+          <option value="asv">American Standard Version (1901)</option>
+          <option value="ylt">Young’s Literal Translation (1898)</option>
+        </select>
+        <p class="hint">A translation is added only after it passes the same word-for-word verification as the KJV.</p>
+      </div>
+      <div class="setting">
+        <span class="label">Appearance</span>
+        <div class="seg" id="themeSeg">
+          <button type="button" data-theme-choice="dark">Charcoal</button>
+          <button type="button" data-theme-choice="light">Ash</button>
+        </div>
+      </div>
+      <div class="setting">
+        <label for="sizeRange">Text size</label>
+        <input type="range" id="sizeRange" min="0.95" max="1.7" step="0.05">
+        <p class="sample">In the beginning was the Word.</p>
+      </div>
+      <div class="setting">
+        <label class="toggle" for="optRed"><span>Words of Jesus in red<small>As in red-letter editions</small></span><input type="checkbox" id="optRed"></label>
+        <label class="toggle" for="optItal"><span>Translators’ italics<small>Words the translators added for sense</small></span><input type="checkbox" id="optItal"></label>
+        <div class="toggle"><span>Illustrations<small>Paintings and line drawings</small></span></div>
+        <div class="seg" id="illusSeg"><button type="button" data-illus="color">Colour</button><button type="button" data-illus="bw">Black &amp; white</button><button type="button" data-illus="none">Scripture only</button></div>
+        <label class="toggle" for="optNotes"><span>Margin note markers<small>The 1769 notes, such as “Heb. expansion”</small></span><input type="checkbox" id="optNotes"></label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="vbar parchment" id="vbar" hidden role="toolbar" aria-label="Mark this verse">
+  <div class="vbar-top"><span id="vbarRef"></span><button class="vbar-x" id="vbarClose" type="button" aria-label="Close">×</button></div>
+  <div class="vbar-row">
+    <div class="swatches" role="group" aria-label="Highlight colour">
+      <button class="sw sw-gold" type="button" data-hl="gold" aria-label="Gold highlight"></button>
+      <button class="sw sw-rose" type="button" data-hl="rose" aria-label="Rose highlight"></button>
+      <button class="sw sw-sage" type="button" data-hl="sage" aria-label="Sage highlight"></button>
+      <button class="sw sw-sky" type="button" data-hl="sky" aria-label="Sky highlight"></button>
+      <button class="sw sw-none" type="button" data-hl="" aria-label="No highlight"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="5.5"/><path d="M4.2 11.8l7.6-7.6"/></svg></button>
+    </div>
+    <div class="vtools">
+      <button class="vbtn" id="vbarBm" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M4 2h8v12l-4-3-4 3z"/></svg><span id="vbarBmLabel">Bookmark</span></button>
+      <button class="vbtn" id="vbarStudy" type="button"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><span>Study</span></button>
+      <button class="vbtn" id="vbarNote" type="button"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2C8 3 5 7 4 12"/><path d="M14 2c-1 4-4 7-8 8"/><path d="M4 12l-2 2"/></svg><span id="vbarNoteLabel">Note</span></button>
+    </div>
+  </div>
+  <div class="vlinks" id="vlinks"></div>
+  <p class="vbar-msg" id="vbarMsg" hidden></p>
+</div>
+
+<div class="sheet" id="libSheet" hidden role="dialog" aria-modal="true" aria-labelledby="libTitle">
+  <div class="sheet-card plain">
+    <div class="sheet-top"><h2 id="libTitle">Library</h2><button class="close" type="button" data-close>Close</button></div>
+    <div class="lib-list">
+      <button type="button" data-lib="find"><b>Find</b><span>Topics, words, or ask a question</span></button>
+      <button type="button" data-lib="marks"><b>Your marks</b><span>Bookmarks, notes and highlights</span></button>
+      <button type="button" data-lib="plan"><b>Reading plan</b><span>A plan you can track, synced privately</span></button>
+      <button type="button" data-lib="timeline"><b>Timeline</b><span>Events of Scripture in order</span></button>
+      <button type="button" data-lib="map"><b>Map</b><span>Places of the Bible</span></button>
+      <button type="button" data-lib="cards"><b>Word flashcards</b><span>Learn Greek and Hebrew words</span></button>
+      <button type="button" data-lib="report"><b>Fidelity report</b><span>How the text is proven exact</span></button>
+      <button type="button" data-lib="settings"><b>Settings</b><span>Translation, appearance, text size</span></button>
+    </div>
+    <button id="marksBtn" type="button" hidden></button><button id="setBtn" type="button" hidden></button>
+  </div>
+</div>
+
+<div class="sheet" id="pageSheet" hidden role="dialog" aria-modal="true" aria-labelledby="pageTitle">
+  <div class="sheet-card plain">
+    <div class="sheet-top"><h2 id="pageTitle"></h2><button class="close" type="button" data-close>Close</button></div>
+    <div id="pageBody"></div>
+  </div>
+</div>
+
+<div class="sheet" id="marksSheet" hidden role="dialog" aria-modal="true" aria-labelledby="marksTitle">
+  <div class="sheet-card plain">
+    <div class="sheet-top"><h2 id="marksTitle">Your marks</h2><button class="close" type="button" data-close>Close</button></div>
+    <div id="marksContent"><div class="marks-tabs" role="tablist" id="marksTabs"></div>
+    <input class="marks-search" id="marksSearch" type="search" placeholder="Search your notes and verses" aria-label="Search your marks">
+    <ul class="mark-list" id="markList"></ul>
+    <div class="marks-foot">
+      <button class="vbtn" id="backupJson" type="button">Save backup (.json)</button>
+      <button class="vbtn" id="backupMd" type="button">Save readable copy (.md)</button>
+      <p class="marks-status" id="marksStatus"></p>
+    </div></div>
+  </div>
+</div>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Plate">
+  <img id="viewerImg" alt="">
+  <div class="viewer-cap" id="viewerCap"></div>
+  <button class="viewer-x" id="viewerX" type="button">Close</button>
+</div>
+
+<div class="toast" id="toast" hidden role="status"><span id="toastText"></span><button id="toastAct" type="button" hidden></button></div>
+
+<script>
+// SOG standalone: on-device storage in place of Claude's synced store; files save through the browser
+window.SOG_STANDALONE = true;
+(function () {
+  const KEY = 'sog.db.v1';
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } };
+  const save = d => { try { localStorage.setItem(KEY, JSON.stringify(d)); return true; } catch (e) { return false; } };
+  const subs = {};
+  const snap = path => { const all = load()[path] || {}; const docs = Object.entries(all).map(([id, d]) => ({ id, exists: true, data: () => Object.freeze(Object.assign({}, d)) }));
+    return { docs, size: docs.length, empty: !docs.length, metadata: { fromCache: false, hasPendingWrites: false } }; };
+  const emit = path => (subs[path] || []).forEach(f => setTimeout(() => f(snap(path)), 0));
+  const db = { collection: path => ({
+    doc: id => ({ id,
+      get: async () => { const d = (load()[path] || {})[id]; return { id, exists: !!d, data: () => d }; },
+      set: async data => { const all = load(); all[path] = all[path] || {}; all[path][id] = JSON.parse(JSON.stringify(data)); if (!save(all)) throw { code: 'quota_exceeded' }; emit(path); },
+      delete: async () => { const all = load(); if (all[path]) delete all[path][id]; save(all); emit(path); } }),
+    onSnapshot: f => { (subs[path] = subs[path] || []).push(f); setTimeout(() => f(snap(path)), 0); return () => {}; } }) };
+  const downloads = { save: async ({ filename, data }) => { const blob = data instanceof Blob ? data : new Blob([data]); const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); return { status: 'saved' }; } };
+  window.claude = { use: async n => n === 'db' ? db : n === 'user' ? { id: async () => 'device', isOwner: async () => true } : n === 'downloads' ? downloads : null };
+  if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+})();
+</script>
+<script>
+/* ---------- SHA-256 (fallback when crypto.subtle is unavailable) ---------- */
+function sha256Fallback(bytes) {
+  const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const len = bytes.length, total = ((len + 9 + 63) >> 6) << 6;
+  const m = new Uint8Array(total); m.set(bytes); m[len] = 0x80;
+  const dv = new DataView(m.buffer);
+  dv.setUint32(total - 8, Math.floor(len / 0x20000000)); dv.setUint32(total - 4, (len * 8) >>> 0);
+  const w = new Uint32Array(64);
+  const r = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let o = 0; o < total; o += 64) {
+    for (let i = 0; i < 16; i++) w[i] = dv.getUint32(o + i * 4);
+    for (let i = 16; i < 64; i++) {
+      const s0 = r(w[i-15], 7) ^ r(w[i-15], 18) ^ (w[i-15] >>> 3);
+      const s1 = r(w[i-2], 17) ^ r(w[i-2], 19) ^ (w[i-2] >>> 10);
+      w[i] = (w[i-16] + s0 + w[i-7] + s1) >>> 0;
+    }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      const t1 = (h + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) >>> 0;
+      const t2 = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+    H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+  }
+  return H.map(x => x.toString(16).padStart(8, '0')).join('');
+}
+async function sha256Hex(buf) {
+  try {
+    if (window.crypto && crypto.subtle) {
+      const d = await crypto.subtle.digest('SHA-256', buf);
+      return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+  } catch (e) { /* fall through */ }
+  return sha256Fallback(new Uint8Array(buf));
+}
+
+/* ---------- helpers and state ---------- */
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('dc.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('dc.' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const DEFAULTS = { tr: 'kjv', theme: 'dark', size: 1.2, red: true, italics: true, notes: false, plates: true, illus: 'color', art: true };
+const settings = Object.assign({}, DEFAULTS, store.get('settings', {}));
+if (settings.theme !== 'light') settings.theme = 'dark';   // Charcoal is the default look
+if (!settings.calm) { settings.notes = false; settings.calm = 1; }   // quieter page: margin-note letters off unless turned back on
+let manifest = null, fidelity = null, plates = [], fills = [], ART_TAGS = {};
+const books = {}, verified = {};
+const S = { code: null, ch: null, meta: null, page: 0, pages: 1, single: false, focus: false, L: null, first: [], last: [], versePage: {} };
+let pendingAtEnd = false;
+const ICON_EXPAND = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v4M6 14H2v-4M14 2 9.5 6.5M2 14l4.5-4.5"/></svg>';
+const ICON_SHRINK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7H9V3M3 9h4v4M9 7l5-5M7 9l-5 5"/></svg>';
+
+/* ---------- settings ---------- */
+function applySettings(relayoutToo) {
+  const root = document.documentElement;
+  root.setAttribute('data-theme', settings.theme);
+  root.style.setProperty('--read-size', settings.size + 'rem');
+  document.body.classList.toggle('red', !!settings.red);
+  document.body.classList.toggle('hide-italics', !settings.italics);
+  document.body.classList.toggle('no-notes', !settings.notes);
+  document.body.classList.toggle('illus-bw', settings.illus === 'bw');
+  document.body.classList.toggle('illus-none', settings.illus === 'none');
+  document.querySelectorAll('[data-illus]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.illus === settings.illus)));
+  document.querySelectorAll('[data-theme-choice]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeChoice === settings.theme)));
+  $('#sizeRange').value = settings.size; $('#transSel').value = settings.tr; $('#optRed').checked = settings.red;
+  $('#optItal').checked = settings.italics; $('#optNotes').checked = settings.notes;
+  store.set('settings', settings);
+  if (relayoutToo && S.code && !$('#stage').hidden) relayout({ verse: anchorVerse() });
+}
+document.querySelectorAll('[data-theme-choice]').forEach(b => b.addEventListener('click', () => { settings.theme = b.dataset.themeChoice; applySettings(); }));
+$('#sizeRange').addEventListener('input', e => { settings.size = +e.target.value; applySettings(true); });
+$('#optRed').addEventListener('change', e => { settings.red = e.target.checked; applySettings(); });
+$('#optItal').addEventListener('change', e => { settings.italics = e.target.checked; applySettings(true); });
+$('#optNotes').addEventListener('change', e => { settings.notes = e.target.checked; applySettings(true); });
+$('#transSel').addEventListener('change', e => {
+  settings.tr = e.target.value; applySettings();
+  if (S.code) renderChapter(S.code, S.ch, { verse: anchorVerse() });
+});
+document.querySelectorAll('[data-illus]').forEach(b => b.addEventListener('click', () => { settings.illus = b.dataset.illus; applySettings(true); }));
+
+/* ---------- loading with fidelity check ---------- */
+class FidelityError extends Error {}
+const TR = {
+  kjv: { abbr: 'KJV', name: 'King James Version (1769)', base: 'data/' },
+  bsb: { abbr: 'BSB', name: 'Berean Standard Bible', base: 'data/tr/bsb/' },
+  web: { abbr: 'WEB', name: 'World English Bible', base: 'data/tr/web/' },
+  asv: { abbr: 'ASV', name: 'American Standard Version (1901)', base: 'data/tr/asv/' },
+  ylt: { abbr: 'YLT', name: 'Young’s Literal Translation (1898)', base: 'data/tr/ylt/' }
+};
+const trManifests = {};
+async function trManifest(tr) {
+  if (tr === 'kjv') return manifest;
+  if (!trManifests[tr]) trManifests[tr] = await (await fetch(TR[tr].base + 'manifest.json')).json();
+  return trManifests[tr];
+}
+async function loadBook(code, tr) {
+  tr = tr || settings.tr || 'kjv';
+  const key = tr + ':' + code;
+  if (books[key]) return books[key];
+  const man = await trManifest(tr);
+  const meta = man.books.find(b => b.code === code);
+  let res; try { res = await fetch(TR[tr].base + 'books/' + code + '.json'); } catch (e) { await new Promise(r => setTimeout(r, 700)); res = await fetch(TR[tr].base + 'books/' + code + '.json', { cache: 'reload' }); }
+  if (!res.ok) throw new Error('The file for ' + meta.name + ' could not be loaded. Check your connection and try again.');
+  const buf = await res.arrayBuffer();
+  const hash = await sha256Hex(buf);
+  if (hash !== meta.sha256) throw new FidelityError(hash);
+  verified[key] = hash;
+  books[key] = JSON.parse(new TextDecoder('utf-8').decode(buf));
+  return books[key];
+}
+
+/* ---------- rendering the verified text ---------- */
+function addText(parent, text) {
+  text.split('¶').forEach((p, i) => {
+    if (i > 0) parent.appendChild(el('span', 'pilcrow', '¶'));
+    if (p) parent.appendChild(document.createTextNode(p));
+  });
+}
+function renderSeg(seg) {
+  if (typeof seg === 'string') { const f = document.createDocumentFragment(); addText(f, seg); return f; }
+  const [text, flags, strongs] = seg;
+  if (flags & 16) {                      // a poetry line break inside a verse
+    const f = document.createDocumentFragment(); f.appendChild(el('br'));
+    const lvl = (strongs && strongs[0]) || 1; if (lvl > 1) f.appendChild(el('span', 'ln ind' + Math.min(lvl, 3)));
+    return f;
+  }
+  const node = el('span');
+  if (flags & 32) node.classList.add('selah');
+  if (flags & 2) {                       // divine name: LORD in small capitals; the letters themselves are unchanged
+    const m = /^(.)([A-Z]+)([\s\S]*)$/.exec(text);
+    if (m) { node.append(m[1]); node.appendChild(el('span', 'sc', m[2])); if (m[3]) node.append(m[3]); }
+    else node.textContent = text;
+  } else addText(node, text);
+  if (flags & 1) node.classList.add('add');
+  if (flags & 4) node.classList.add('wj');
+  if (flags & 8) node.classList.add('tl');
+  if (strongs && strongs.length) node.dataset.s = strongs.join(' ');
+  return node;
+}
+const LETTERS = 'abcdefghijklmnopqrstuvwxyz';
+
+function buildFlow(book, meta, ch) {
+  const chap = book.chapters[ch - 1];
+  const flow = $('#flow'); flow.replaceChildren();
+  if (ch === 1) {
+    flow.appendChild(el('h1', 'book-title', meta.name));
+    // the KJV's own heading, complete and unaltered, set smaller beneath the short name
+    if (book.title.trim().toLowerCase() !== meta.name.trim().toLowerCase()) flow.appendChild(el('p', 'book-sub', book.title));
+    flow.appendChild(el('hr', 'book-rule'));
+  }
+  flow.appendChild(el('p', 'ch-head', (meta.code === 'PSA' ? 'Psalm ' : 'Chapter ') + ch));
+  const addHeads = heads => heads.forEach(([kind, text]) => {
+    if (kind === 'ref') flow.appendChild(el('p', 'sec-ref', text));
+    else if (kind === 'sp') flow.appendChild(el('p', 'speaker', text));
+    else if (kind === 'qa') flow.appendChild(el('p', 'acrostic', text));
+    else { const h = el('p', 'sec-head' + (kind.startsWith('ms') ? ' ms' : ''), text); h.title = 'Section heading added by the publisher; not part of the Bible text'; flow.appendChild(h); }
+  });
+  const first = chap.verses[0];
+  if (chap.title && first && first.heads) addHeads(first.heads);     // the publisher's heading comes before the psalm's title
+  if (chap.title) { const t = el('p', 'ps-title'); if (typeof chap.title === 'string') t.textContent = chap.title; else chap.title.forEach(s => t.appendChild(renderSeg(s))); flow.appendChild(t); }
+  let para = null, noteIx = 0, prevV = 0;
+  chap.verses.forEach((v, i) => {
+    if (v.heads && !(i === 0 && chap.title)) {
+      addHeads(v.heads); para = null;
+    }
+    if (false) {
+      [].forEach(([kind, text]) => {
+        if (kind === 'ref') flow.appendChild(el('p', 'sec-ref', text));
+        else if (kind === 'sp') flow.appendChild(el('p', 'speaker', text));
+        else if (kind === 'qa') flow.appendChild(el('p', 'acrostic', text));
+        else { const h = el('p', 'sec-head' + (kind.startsWith('ms') ? ' ms' : ''), text); h.title = 'Section heading added by the publisher; not part of the Bible text'; flow.appendChild(h); }
+      });
+      para = null;
+    }
+    if (v.heading) { const h = el('p', 'acrostic'); v.heading.forEach(s => h.appendChild(renderSeg(s))); flow.appendChild(h); para = null; }
+    if (!para || v.p || v.q || (para.classList.contains('poetry') && !v.q)) { para = el('p', v.q ? 'poetry' : null); flow.appendChild(para); }
+    for (let gap = prevV + 1; gap < v.v; gap++) {      // a verse this translation leaves out of its main text
+      const o = el('span', 'omitted'); o.append(el('sup', 'vn', String(gap)), 'Verse ' + gap + ' is not in this translation’s main text. ');
+      para.appendChild(o);
+    }
+    prevV = v.v;
+    const span = el('span', 'v'); span.id = 'v' + v.v; span.dataset.v = v.v;
+    if (i === 0) para.appendChild(el('span', 'drop', String(ch)));
+    else span.appendChild(el('sup', 'vn', String(v.v)));
+    v.t.forEach(s => span.appendChild(renderSeg(s)));
+    if (!v.t.length) span.appendChild(el('span', 'omitted', 'This verse is not in this translation’s main text; see the note.'));
+    if (v.notes) {
+      const b = el('button', 'nm', LETTERS[noteIx++ % 26]); b.type = 'button';
+      b.setAttribute('aria-label', 'Margin note for verse ' + v.v);
+      b.addEventListener('click', () => showNotes(meta, ch, v));
+      span.appendChild(b);
+    }
+    if (v.disputed) {
+      const f = el('button', 'flag', '⚑'); f.type = 'button';
+      f.setAttribute('aria-label', 'Disputed reading in verse ' + v.v);
+      f.addEventListener('click', () => showDisputed(meta, ch, v));
+      span.appendChild(f);
+    }
+    para.appendChild(span); para.append(' ');
+  });
+  if (ch === book.chapters.length && book.colophon) {
+    const c = el('p', 'colophon'); book.colophon.forEach(s => c.appendChild(renderSeg(s))); flow.appendChild(c);
+  }
+  flow.appendChild(el('p', 'endmark', ch === book.chapters.length ? '❧' : '·'));
+  // illustrated plates: each on its own page, opening the chapter like a frontispiece
+  plates.filter(pl => pl.book === meta.code && pl.ch === ch).forEach(pl => {
+    const fig = el('figure', 'plate'); fig.dataset.ref = pl.ref;
+    const frame = el('div', 'plate-frame'), img = el('img');
+    img.src = pl.file; img.alt = pl.title + ', by ' + pl.artist; img.loading = 'lazy'; img.decoding = 'async';
+    frame.appendChild(img);
+    const cap = el('figcaption');
+    cap.append(el('span', 'pl-title', pl.title), el('span', 'pl-ref', pl.caption_ref), el('span', 'pl-art', pl.artist + ' · ' + pl.year));
+    fig.append(frame, cap);
+    fig.addEventListener('click', () => openViewer(pl));
+    flow.insertBefore(fig, flow.firstChild);   // frontispiece: the plate faces the chapter's first page of text
+  });
+}
+function openViewer(pl) {
+  $('#viewerImg').src = pl.file; $('#viewerImg').alt = pl.title + ', by ' + pl.artist;
+  const cap = $('#viewerCap'); cap.replaceChildren();
+  const src = el('a', null, 'Source and licence'); src.href = pl.source; src.target = '_blank'; src.rel = 'noopener';
+  cap.append(el('b', null, pl.title), el('span', null, (pl.caption_ref ? pl.caption_ref + ' · ' : '') + pl.artist + (pl.year ? ', ' + pl.year : '')),
+    el('span', null, (pl.note ? pl.note + ' ' : '') + 'Public domain painting, via Wikimedia Commons. '), src);
+  $('#viewer').hidden = false; $('#viewerX').focus();
+}
+$('#viewerX').addEventListener('click', () => { $('#viewer').hidden = true; });
+$('#viewer').addEventListener('click', e => { if (e.target.id === 'viewer' || e.target.id === 'viewerImg') $('#viewer').hidden = true; });
+
+async function renderChapter(code, ch, opts = {}) {
+  const meta = manifest.books.find(b => b.code === code);
+  closePanel();
+  $('#report').hidden = true;
+  $('#refLabel').textContent = meta.name + ' ' + ch;
+  document.title = meta.name + ' ' + ch + ' · SOG';
+  let book;
+  try {
+    if (!books[(settings.tr || 'kjv') + ':' + code]) { showStatus('Opening ' + meta.name + '…'); }
+    book = await loadBook(code);
+  } catch (e) {
+    const box = el('div', 'fail');
+    if (e instanceof FidelityError) box.append(el('strong', null, 'This book failed its fidelity check, so it is not shown. '),
+      'The file for ' + meta.name + ' does not match its verified fingerprint. Not one word is displayed from an unverified file.');
+    else box.append(el('strong', null, 'Could not open ' + meta.name + '. '), e.message);
+    $('#stage').hidden = true; $('#status').hidden = false; $('#status').replaceChildren(box);
+    return;
+  }
+  Object.assign(S, { code, ch, meta });
+  store.set('last', code + '-' + ch);
+  buildFlow(book, meta, ch);
+  closeVerseBar();
+  applyMarks(false);
+  notePlace(code, ch);
+  $('#status').hidden = true; $('#stage').hidden = false;
+  const seal = $('#seal'); seal.replaceChildren();
+  const link = el('a', null, 'Fidelity report'); link.href = '#fidelity';
+  seal.append(el('span', 'ok', '✓ ' + TR[settings.tr || 'kjv'].abbr + ' text verified'), el('span', null, '·'), el('code', null, verified[(settings.tr || 'kjv') + ':' + code].slice(0, 12) + '…'), el('span', null, '·'), link);
+  relayout(opts);
+}
+function showStatus(t) { $('#stage').hidden = true; $('#status').hidden = false; $('#status').textContent = t; }
+
+/* ---------- the book: sizing, pagination, page turns ---------- */
+function computeLayout() {
+  const root = document.documentElement, rcs = getComputedStyle(root), bcs = getComputedStyle(document.body);
+  const vh = root.clientHeight - parseFloat(rcs.paddingTop) - parseFloat(rcs.paddingBottom);
+  const vw = document.body.clientWidth - parseFloat(bcs.paddingLeft) - parseFloat(bcs.paddingRight) - 16 - sideW();  // room for gilt edges
+  const chrome = $('.bar').offsetHeight + 30 + 50 + 30;   // header, ribbon tail + controls, seal, breathing room
+  const avH = Math.max(400, vh - chrome);
+  const single = S.focus || vw < 760;
+  let pw, ph;
+  if (single) { pw = Math.min(vw, S.focus ? 760 : vw); ph = Math.min(avH, Math.max(460, pw * 1.9)); }
+  else { ph = Math.min(avH, 1000); pw = Math.min(vw / 2, ph * 0.74, 620); ph = Math.min(ph, pw * 1.8); }
+  pw = Math.floor(pw); ph = Math.floor(ph);
+  const mo = Math.round(Math.min(56, Math.max(18, pw * 0.085)));
+  const mi = single ? mo : Math.round(Math.min(44, Math.max(16, pw * 0.065)));
+  const mt = 34, mb = 40;
+  const colw = pw - mo - mi, gap = single ? 2 * mo : 2 * mi;
+  return { single, pw, ph, mo, mi, mt, mb, colw, gap, step: colw + gap };
+}
+function relayout(opts = {}) {
+  const L = S.L = computeLayout(); S.single = L.single;
+  const book = $('#book'), vp = $('#viewport'), flow = $('#flow');
+  book.classList.toggle('single', L.single);
+  book.style.width = (L.single ? L.pw : 2 * L.pw) + 'px';
+  book.style.height = L.ph + 'px';
+  book.style.setProperty('--mt', L.mt + 'px'); book.style.setProperty('--mb', L.mb + 'px'); book.style.setProperty('--mo', L.mo + 'px');
+  const lL = $('#leafL'), lR = $('#leafR');
+  lL.style.width = L.pw + 'px'; lR.style.width = L.pw + 'px'; lR.style.left = L.pw + 'px';
+  lL.style.setProperty('--rule-l', L.mo + 'px'); lL.style.setProperty('--rule-r', L.mi + 'px');
+  lR.style.setProperty('--rule-l', L.mi + 'px'); lR.style.setProperty('--rule-r', L.mo + 'px');
+  vp.style.left = L.mo + 'px'; vp.style.top = L.mt + 'px';
+  vp.style.width = (L.single ? L.colw : 2 * L.colw + L.gap) + 'px';
+  vp.style.height = (L.ph - L.mt - L.mb) + 'px';
+  flow.style.setProperty('--colh', (L.ph - L.mt - L.mb) + 'px');
+  Object.assign(flow.style, { width: L.colw + 'px', height: (L.ph - L.mt - L.mb) + 'px', columnWidth: L.colw + 'px', columnGap: L.gap + 'px', columnCount: '1', transform: 'none' });
+  // focus controls: expand a leaf to full screen, or return to the open book
+  const eL = $('#expL'), eR = $('#expR');
+  const narrow = L.single && !S.focus;
+  eL.hidden = narrow; eR.hidden = L.single;
+  eL.innerHTML = S.focus ? ICON_SHRINK : ICON_EXPAND;
+  eL.setAttribute('aria-label', S.focus ? 'Show both pages' : 'Show the left page full screen');
+  eR.innerHTML = ICON_EXPAND; eR.setAttribute('aria-label', 'Show the right page full screen');
+  $('#turnLnext').hidden = !L.single;
+  placeArt(L);
+  let p = 0;
+  if (opts.verse && S.versePage[opts.verse] != null) p = S.versePage[opts.verse];
+  else if (opts.atEnd) p = S.pages - 1;
+  show(p, opts.flash ? opts.verse : null);
+}
+function measure() {
+  const flow = $('#flow'), L = S.L, fr = flow.getBoundingClientRect();
+  const first = [], last = [], vp = {};
+  let maxCol = 0;
+  const colOf = x => Math.max(0, Math.floor((x - fr.left + 2) / L.step));
+  flow.querySelectorAll('.v').forEach(span => {
+    const v = +span.dataset.v;
+    for (const r of span.getClientRects()) {
+      if (!r.width) continue;
+      const c = colOf(r.left);
+      if (first[c] == null || v < first[c]) first[c] = v;
+      if (last[c] == null || v > last[c]) last[c] = v;
+      if (vp[v] == null || c < vp[v]) vp[v] = c;
+      if (c > maxCol) maxCol = c;
+    }
+  });
+  const plateOn = {};
+  flow.querySelectorAll('.plate').forEach(n => { for (const r of n.getClientRects()) if (r.width) { const c = colOf(r.left); plateOn[c] = n.dataset.ref; maxCol = Math.max(maxCol, c); } });
+  S.plateOn = plateOn;
+  flow.querySelectorAll('.colophon, .endmark').forEach(n => { for (const r of n.getClientRects()) if (r.width) maxCol = Math.max(maxCol, colOf(r.left)); });
+  S.first = first; S.last = last; S.versePage = vp; S.pages = maxCol + 1;
+}
+function show(p, flashVerse) {
+  const L = S.L, per = L.single ? 1 : 2;
+  p = Math.max(0, Math.min(S.pages - 1, p));
+  if (!L.single) p -= p % 2;
+  S.page = p;
+  $('#flow').style.transform = 'translateX(' + (-p * L.step) + 'px)';
+  const name = S.meta.name;
+  const ref = i => {
+    if (i >= S.pages) return '';
+    if (S.plateOn && S.plateOn[i]) { const pl = plates.find(x => x.ref === S.plateOn[i]); return pl ? 'Plate · ' + pl.caption_ref : 'Plate'; }
+    const f = firstOn(i), l = lastOn(i);
+    if (L.single) return f === l || l == null ? name + ' ' + S.ch + ':' + f : name + ' ' + S.ch + ':' + f + '–' + l;
+    return name + ' ' + S.ch + ':' + (i % 2 === 0 ? f : l);
+  };
+  $('#rhL').textContent = ref(p);
+  $('#folL').textContent = p < S.pages ? String(p + 1) : '';
+  { const lr = $('#leafR'); let la = lr.querySelector('.leaf-art'); const blank = !L.single && p + 1 >= S.pages && settings.illus !== 'none';
+    if (blank && !la) { la = el('div', 'leaf-art'); lr.appendChild(la); }
+    if (la) { la.hidden = !blank; if (blank) { const pl = pickArt(S.endText || '', S.artUsed || new Set()); if (pl) { const n = artFor(pl, '62%'); n.style.pointerEvents = 'auto'; la.replaceChildren(n); } else la.replaceChildren(); } } }
+  if (!L.single) { $('#rhR').textContent = ref(p + 1); $('#folR').textContent = p + 1 < S.pages ? String(p + 2) : ''; }
+  const shown = L.single ? 'page ' + (p + 1) : 'pages ' + (p + 1) + (p + 2 <= S.pages ? '–' + (p + 2) : '');
+  const where = $('#where'); where.replaceChildren(el('b', null, name + ' ' + S.ch), ' · ' + shown + ' of ' + S.pages);
+  // ribbon marks the page where your place is kept
+  const rb = $('#ribbon');
+  // lies in the spine (two pages) or the outer margin (one page), never over the text
+  rb.style.left = (L.single ? L.pw - L.mo / 2 - 6 : L.pw - 6) + 'px';
+  rb.style.height = (L.ph + 44) + 'px';
+  store.set('lastVerse', startOn(p) || 1);
+  if (flashVerse) {
+    const t = document.getElementById('v' + flashVerse);
+    if (t) { t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1800); }
+  }
+}
+// first/last verse whose text is on page i (a page may hold only the continuation of a long verse)
+function firstOn(i) { for (let k = i; k >= 0; k--) if (S.first[k] != null) return k === i ? S.first[k] : S.last[k]; return 1; }
+function lastOn(i) { for (let k = i; k >= 0; k--) if (S.last[k] != null) return S.last[k]; return firstOn(i); }
+// first verse that begins on page i (falls back to the verse continuing onto it)
+function startOn(i) { let best = null; for (const v in S.versePage) if (S.versePage[v] === i && (best == null || +v < best)) best = +v; return best != null ? best : firstOn(i); }
+function anchorVerse() { return startOn(S.page); }
+function turn(dir) {
+  const per = S.L.single ? 1 : 2;
+  const target = S.page + dir * per;
+  if (target >= 0 && target < S.pages) return show(target);
+  const n = neighbour(S.code, S.ch, dir);
+  if (!n) return;
+  if (dir < 0) pendingAtEnd = true;
+  go(n.code, n.ch);
+}
+function neighbour(code, ch, dir) {
+  const i = manifest.books.findIndex(b => b.code === code), b = manifest.books[i];
+  if (dir > 0) {
+    if (ch < b.chapters.length) return { code, ch: ch + 1 };
+    const n = manifest.books[i + 1]; return n ? { code: n.code, ch: 1 } : null;
+  }
+  if (ch > 1) return { code, ch: ch - 1 };
+  const p = manifest.books[i - 1]; return p ? { code: p.code, ch: p.chapters.length } : null;
+}
+function go(code, ch, v) {
+  const h = '#' + code + '-' + ch + (v ? '-' + v : '');
+  if (location.hash === h) route(); else location.hash = h;
+}
+$('#prevBtn').addEventListener('click', () => turn(-1));
+$('#nextBtn').addEventListener('click', () => turn(1));
+$('#turnL').addEventListener('click', () => turn(-1));
+$('#turnR').addEventListener('click', () => turn(1));
+$('#turnLnext').addEventListener('click', () => turn(1));
+$('#expL').addEventListener('click', () => {
+  if (S.focus) { const v = anchorVerse(); S.focus = false; relayout({ verse: v }); }
+  else { const v = startOn(S.page); S.focus = true; relayout({ verse: v }); }
+});
+$('#expR').addEventListener('click', () => { const v = startOn(S.page + 1); S.focus = true; relayout({ verse: v }); });
+let touch = null;
+$('#book').addEventListener('touchstart', e => { const t = e.changedTouches[0]; touch = { x: t.clientX, y: t.clientY }; }, { passive: true });
+$('#book').addEventListener('touchend', e => {
+  if (!touch) return; const t = e.changedTouches[0]; const dx = t.clientX - touch.x, dy = t.clientY - touch.y; touch = null;
+  if (Math.abs(dx) > 50 && Math.abs(dy) < 60) turn(dx < 0 ? 1 : -1);
+}, { passive: true });
+let resizeT;
+window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (S.code && !$('#stage').hidden) relayout({ verse: anchorVerse() }); }, 150); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (S.code && !$('#stage').hidden) relayout({ verse: anchorVerse() }); });
+
+/* ---------- study note ---------- */
+function openPanel(kicker, title, build) {
+  const p = $('#panel'); p.replaceChildren();
+  const head = el('div', 'panel-head'), t = el('div');
+  t.append(el('div', 'kicker', kicker), el('h2', null, title));
+  const x = el('button', 'close', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close note'); x.addEventListener('click', closePanel);
+  head.append(t, x); p.appendChild(head); build(p); p.hidden = false;
+}
+function closePanel() { $('#panel').hidden = true; if (typeof PST !== 'undefined') PST.length = 0; }
+function showNotes(meta, ch, v) {
+  const kjv = (settings.tr || 'kjv') === 'kjv';
+  openPanel(kjv ? '1769 margin note' : TR[settings.tr].abbr + ' footnote', meta.name + ' ' + ch + ':' + v.v, p => {
+    v.notes.forEach(n => {
+      const q = el('p', 'quote'), i = n.indexOf(': ');
+      if (i > 0) q.append(el('em', null, n.slice(0, i)), ' — ' + n.slice(i + 2)); else q.textContent = n;
+      p.appendChild(q);
+    });
+    p.appendChild(el('p', 'explain', kjv ? 'Printed in the margin of the King James Bible by its translators and later editors. "Heb." means the Hebrew reads literally; "Gr." the Greek; "or" gives another possible rendering. These notes are not part of the verse.'
+      : 'A footnote published with the ' + TR[settings.tr].name + '. Footnotes are not part of the verse.'));
+  });
+}
+function showDisputed(meta, ch, v) {
+  openPanel('Disputed reading', meta.name + ' ' + ch + ':' + v.v, p => {
+    p.appendChild(el('p', null, v.disputed.note || 'The verified sources disagree on this verse.'));
+    const ul = el('ul', 'readings');
+    Object.entries(v.disputed.readings).forEach(([src, r]) => { const li = el('li'); li.append(el('b', null, src), el('span', null, r)); ul.appendChild(li); });
+    p.appendChild(ul);
+    const a = el('a', null, 'See the fidelity report'); a.href = '#fidelity'; p.appendChild(a);
+  });
+}
+
+/* ---------- navigator and settings sheets ---------- */
+function openSheet(id) { const s = $(id); s.hidden = false; const c = s.querySelector('button'); if (c) c.focus(); }
+function closeSheets() { document.querySelectorAll('.sheet').forEach(s => s.hidden = true); }
+document.querySelectorAll('.sheet').forEach(s => s.addEventListener('click', e => { if (e.target === s || e.target.closest('[data-close]')) closeSheets(); }));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (!$('#viewer').hidden) $('#viewer').hidden = true; else if (document.querySelector('.sheet:not([hidden])')) closeSheets(); else if (!$('#panel').hidden) closePanel(); else if (!$('#vbar').hidden) closeVerseBar(); else if (!$('#panel').hidden) closePanel(); else if (S.focus) $('#expL').click(); return; }
+  if (e.target.closest('input, select, textarea') || !S.code || $('#stage').hidden || document.querySelector('.sheet:not([hidden])')) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); turn(1); }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); turn(-1); }
+});
+// Traditional groupings used by Bible scholars (a reading aid, not part of the Bible text)
+const GENRES = {
+  OT: [
+    ['Law', 'The five books of Moses, also called the Pentateuch: creation, the patriarchs, the Exodus, and the giving of the Law.', ['GEN','EXO','LEV','NUM','DEU']],
+    ['History', 'Israel’s story from entering Canaan, through the kings, to the return from exile.', ['JOS','JDG','RUT','1SA','2SA','1KI','2KI','1CH','2CH','EZR','NEH','EST']],
+    ['Wisdom and Poetry', 'Songs, prayers, and sayings on suffering, worship, and how to live wisely before God.', ['JOB','PSA','PRO','ECC','SNG']],
+    ['Major Prophets', 'The longer prophetic books. “Major” refers to their length, not their importance.', ['ISA','JER','LAM','EZK','DAN']],
+    ['Minor Prophets', 'Twelve shorter prophetic books, anciently copied on one scroll called “The Twelve”.', ['HOS','JOL','AMO','OBA','JON','MIC','NAM','HAB','ZEP','HAG','ZEC','MAL']]
+  ],
+  NT: [
+    ['Gospels', 'Four accounts of the life, teaching, death, and resurrection of Jesus.', ['MAT','MRK','LUK','JHN']],
+    ['History', 'The birth and spread of the early church after Jesus ascended.', ['ACT']],
+    ['Letters of Paul', 'Letters from the apostle Paul to churches and to individuals, named after the people who received them.', ['ROM','1CO','2CO','GAL','EPH','PHP','COL','1TH','2TH','1TI','2TI','TIT','PHM']],
+    ['General Letters', 'Letters to the wider church, mostly named after their writers. Hebrews names no author in its text; the KJV title credits Paul.', ['HEB','JAS','1PE','2PE','1JN','2JN','3JN','JUD']],
+    ['Prophecy', 'A vision given to John of Christ’s victory and the end of the age.', ['REV']]
+  ]
+};
+function showBooks() {
+  $('#navTitle').textContent = 'Books';
+  const body = $('#navBody'); body.replaceChildren();
+  const wrap = el('div', 'testaments');
+  [['OT', 'Old Testament'], ['NT', 'New Testament']].forEach(([k, label]) => {
+    const col = el('section'); col.setAttribute('aria-label', label);
+    col.appendChild(el('p', 't-head', label));
+    GENRES[k].forEach(([name, desc, codes]) => {
+      const g = el('div', 'genre'), list = el('ul', 'book-list');
+      codes.forEach(code => {
+        const b = manifest.books.find(x => x.code === code);
+        const li = el('li'), btn = el('button', S.code === b.code ? 'current' : null, b.name); btn.type = 'button';
+        btn.addEventListener('click', () => b.chapters.length === 1 ? (closeSheets(), go(b.code, 1)) : showChapters(b));
+        li.appendChild(btn); list.appendChild(li);
+      });
+      g.append(el('h3', null, name), el('p', null, desc), list); col.appendChild(g);
+    });
+    wrap.appendChild(col);
+  });
+  body.append(wrap, el('p', 'genre-note', 'These groupings are a traditional study aid used by Bible scholars. They are not part of the Bible text.'));
+}
+function showChapters(b) {
+  $('#navTitle').textContent = b.name;
+  const body = $('#navBody'); body.replaceChildren();
+  const back = el('button', 'back', '← Books'); back.type = 'button'; back.addEventListener('click', showBooks);
+  const grid = el('div', 'ch-grid');
+  b.chapters.forEach((_, i) => {
+    const n = i + 1, btn = el('button', S.code === b.code && S.ch === n ? 'current' : null, String(n));
+    btn.type = 'button'; btn.setAttribute('aria-label', b.name + ' chapter ' + n);
+    btn.addEventListener('click', () => { closeSheets(); go(b.code, n); }); grid.appendChild(btn);
+  });
+  body.append(back, grid);
+}
+$('#navBtn').addEventListener('click', () => {
+  const b = S.code && manifest.books.find(x => x.code === S.code);
+  if (b) showChapters(b); else showBooks();
+  openSheet('#navSheet');
+});
+$('#setBtn').addEventListener('click', () => openSheet('#setSheet'));
+
+/* ---------- fidelity report ---------- */
+async function renderFidelity() {
+  closePanel();
+  $('#refLabel').textContent = 'Fidelity report';
+  document.title = 'Fidelity report · SOG';
+  $('#stage').hidden = true;
+  const r = $('#report');
+  if (!fidelity) {
+    showStatus('Loading the report…');
+    try { fidelity = await (await fetch('data/fidelity.json')).json(); }
+    catch (e) { showStatus('The report could not be loaded. Check your connection and try again.'); return; }
+  }
+  $('#status').hidden = true;
+  const F = fidelity; r.replaceChildren();
+  const back = el('a', 'backlink', '← Back to reading'); back.href = '#' + (S.code ? S.code + '-' + S.ch : 'GEN-1');
+  r.append(back, el('h1', null, 'Fidelity report'),
+    el('p', 'lede', 'How the King James text in SOG was obtained and proven exact. No verse was typed or written by hand: every word comes from published source files, compared word for word.'));
+  const v = el('div', 'verdict'), vt = el('div');
+  vt.append(el('strong', null, 'failures across ' + F.verses.toLocaleString() + ' verses'), el('div', null, F.disputed.length ? F.disputed.length + ' verse(s) marked disputed, showing every reading.' : 'No KJV verse is disputed: every difference was settled by majority or checked against a printed KJV.'));
+  v.append(el('div', 'big', '0'), vt); r.appendChild(v);
+  const t = F.tally, tally = el('div', 'tally');
+  [['unanimous', 'All three sources agree'], ['majority', 'Two of three agree'], ['theo_decisions', 'Decided by Theo with evidence'],
+   ['ae_choice', 'Settled by the æ spelling choice'], ['disputed', 'Disputed, awaiting check'], ['failures', 'Failures']].forEach(([k, label]) => {
+    const d = el('div', k === 'failures' ? 'zero' : null); d.append(el('b', null, t[k].toLocaleString()), el('span', null, label)); tally.appendChild(d);
+  });
+  r.append(tally, el('p', 'hint', F.vote_note));
+  r.appendChild(el('h2', null, 'Sources'));
+  const src = el('ul', 'src');
+  F.sources.forEach(s => { const li = el('li'); li.append(el('b', null, s.name), el('span', null, s.check)); src.appendChild(li); });
+  r.appendChild(src);
+  r.appendChild(el('h2', null, 'Disputed'));
+  F.disputed.forEach(d => {
+    const p = el('p'), a = el('a', null, d.ref); a.href = '#JOS-19-2'; p.append(a, ' · ' + d.status);
+    const ul = el('ul', 'readings');
+    Object.entries(d.readings).forEach(([s, x]) => { const li = el('li'); li.append(el('b', null, s), el('span', null, x)); ul.appendChild(li); });
+    r.append(p, ul);
+  });
+  r.appendChild(el('h2', null, 'Decisions'));
+  r.appendChild(table(['Where', 'Reading chosen', 'Decided by', 'Reason'], F.decisions.map(d => [d.ref, d.chosen, d.by, d.why])));
+  r.appendChild(el('h2', null, 'Corrections to the base text'));
+  r.appendChild(el('p', 'hint', 'Places where eBible stood alone and the other two sources agreed. The majority reading is used.'));
+  r.appendChild(table(['Verse', 'eBible', 'Majority reading'], F.corrections_to_base.map(c => [c.ref, c.from, c.to])));
+  r.appendChild(el('h2', null, 'Italics'));
+  const I = F.italics_note;
+  r.appendChild(el('p', null, I.punctuation_only + ' verses differ only in whether punctuation sits inside the italic type. In ' + I.styling_differs.length + ' verses the sources print different words in italics. ' + I.resolution));
+  const det = el('details'); det.appendChild(el('summary', null, 'Show the ' + I.styling_differs.length + ' verses'));
+  det.appendChild(table(['Verse', 'CrossWire italics', 'eBible italics (used)'], I.styling_differs.map(x => [x[0], x[1].join(' · '), x[2].join(' · ')])));
+  r.appendChild(det);
+  try {
+    const trf = await (await fetch('data/tr_fidelity.json')).json();
+    r.appendChild(el('h2', null, 'Other translations'));
+    r.appendChild(el('p', 'hint', 'Each translation was checked the same way: signed sources where available, every verse compared, and only changes backed by two agreeing sources. Every book file is fingerprint-checked before it is shown.'));
+    trf.forEach(t => {
+      const d = el('details'); d.appendChild(el('summary', null, t.name + ' · ' + t.edition + ' · ' + t.verses.toLocaleString() + ' verses'));
+      const src = el('ul', 'src'); t.sources.forEach(x => { const li = el('li'); li.appendChild(el('span', null, x)); src.appendChild(li); });
+      d.append(src, el('p', null, t.result));
+      t.notes.forEach(n => d.appendChild(el('p', 'hint', n)));
+      if (t.disputed.length) d.appendChild(table(['Disputed verse', 'Readings'], t.disputed));
+      r.appendChild(d);
+    });
+  } catch (e) { /* the KJV report stands on its own */ }
+  if (F.plates && F.plates.length) {
+    r.appendChild(el('h2', null, 'Illustrated plates'));
+    r.appendChild(el('p', 'hint', 'Paintings by Old Masters, all in the public domain, from Wikimedia Commons. Each was checked by eye against its title and artist, and paintings showing nudity were left out. Captions name the verse each painting illustrates.'));
+    const det = el('details'); det.appendChild(el('summary', null, 'Show all ' + F.plates.length + ' paintings and their sources'));
+    const rows = F.plates.map(pl => [pl.ref, pl.title, pl.artist + ', ' + pl.year, pl.license]);
+    const tw = table(['Verse', 'Painting', 'Artist', 'Licence'], rows); det.appendChild(tw);
+    tw.querySelectorAll('tbody tr').forEach((tr, i) => { const a = el('a', null, ' source'); a.href = F.plates[i].source; a.target = '_blank'; a.rel = 'noopener'; tr.children[1].append(' ·', a); });
+    r.appendChild(det);
+  }
+  r.appendChild(el('h2', null, 'Fingerprints'));
+  r.appendChild(el('p', 'hint', 'Each book file has a SHA-256 fingerprint. SOG recomputes it every time a book opens and refuses to show a book whose fingerprint does not match.'));
+  const row = el('div', 'verify-row'), btn = el('button', 'btn', 'Verify all 66 books now'), prog = el('span', 'hint', 'Downloads about 12.5 MB.');
+  btn.type = 'button'; row.append(btn, prog); r.appendChild(row);
+  const tbl = table(['Book', 'Fingerprint', 'Status'], manifest.books.map(b => [b.name, b.sha256.slice(0, 16) + '…', verified['kjv:' + b.code] ? 'ok' : 'wait']), true);
+  r.appendChild(tbl);
+  const pm = el('p', 'hint'); pm.append('Master fingerprint of the complete verified text: ', el('code', null, F.master_sha256)); r.appendChild(pm);
+  btn.addEventListener('click', async () => {
+    btn.disabled = true; let ok = 0, bad = 0;
+    for (const [i, b] of manifest.books.entries()) {
+      prog.textContent = 'Checking ' + b.name + '…';
+      const cell = tbl.querySelectorAll('tbody tr')[i].lastChild;
+      try { await loadBook(b.code, 'kjv'); ok++; cell.replaceChildren(pill('ok')); } catch (e) { bad++; cell.replaceChildren(pill('bad')); }
+    }
+    prog.textContent = ok + ' of 66 books match their fingerprints' + (bad ? '; ' + bad + ' failed.' : '.');
+    btn.disabled = false;
+  });
+  r.hidden = false; window.scrollTo(0, 0);
+}
+function pill(state) { return el('span', 'pill ' + state, state === 'ok' ? 'Verified' : state === 'bad' ? 'Mismatch' : 'Not yet checked'); }
+function table(heads, rows, statusCol) {
+  const wrap = el('div', 'table-wrap'), t = el('table'), th = el('thead'), tr = el('tr'), tb = el('tbody');
+  heads.forEach(h => tr.appendChild(el('th', null, h))); th.appendChild(tr);
+  rows.forEach(r => {
+    const row = el('tr');
+    r.forEach((c, i) => {
+      const td = el('td');
+      if (statusCol && i === r.length - 1) td.appendChild(pill(c));
+      else if (statusCol && i === 1) td.appendChild(el('code', null, c));
+      else td.textContent = c;
+      row.appendChild(td);
+    });
+    tb.appendChild(row);
+  });
+  t.append(th, tb); wrap.appendChild(t); return wrap;
+}
+
+/* ---------- your marks: highlights, bookmarks, notes (private, synced) ---------- */
+// Marks are stored apart from the Bible text and only point to a verse ("JHN.3.16"); the text itself is never touched.
+const HL = ['gold', 'rose', 'sage', 'sky'];
+const QUILL = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2C8 3 5 7 4 12"/><path d="M14 2c-1 4-4 7-8 8"/><path d="M4 12l-2 2"/></svg>';
+const M = { col: null, map: new Map(), journal: new Map(), state: 'loading', queue: new Map(), place: null, placeChecked: false, placeTimer: null, savedPlace: '' };
+let startedWithHash = false, marksTab = 'bm', toastT;
+const refOf = (code, ch, v) => code + '.' + ch + '.' + v;
+function refLabel(ref) { const [c, ch, v] = ref.split('.'); const b = manifest.books.find(x => x.code === c); return (b ? b.name : c) + ' ' + ch + ':' + v; }
+function marksStatusText() {
+  if (M.state === 'ready') return window.SOG_STANDALONE ? 'Saved privately on this device. Use the backup buttons to keep a copy.' : 'Kept privately and synced across your devices. Only you can read them.';
+  if (M.state === 'loading') return 'Connecting to your private notes…';
+  if (M.state === 'slow') return 'Your notes cannot be reached right now. Check your connection; they will appear when it returns.';
+  return 'Saving marks needs you signed in to claude.ai, viewing SOG there. Reading works as usual.';
+}
+function toast(text, actionLabel, action) {
+  const t = $('#toast'), a = $('#toastAct');
+  $('#toastText').textContent = text; t.hidden = false;
+  a.hidden = !actionLabel; if (actionLabel) { a.textContent = actionLabel; a.onclick = () => { t.hidden = true; action(); }; }
+  clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, actionLabel ? 12000 : 5000);
+}
+async function initMarks() {
+  let db = null, user = null, uid = null;
+  try {
+    const c = window.claude;
+    if (c && c.use) [db, user] = await Promise.all([c.use('db'), c.use('user')]);
+    if (user) uid = await user.id();
+  } catch (e) { db = null; }
+  if (!db || !uid) { M.state = 'off'; refreshMarksUI(); return; }
+  M.col = db.collection('data/users/' + uid);
+  const timer = setTimeout(() => { if (M.state === 'loading') { M.state = 'slow'; refreshMarksUI(); } }, 10000);
+  M.col.onSnapshot(snap => {
+    const map = new Map();
+    const jr = new Map();
+    snap.docs.forEach(d => { if (d.id === 'place') M.place = d.data(); else if (d.id.startsWith('j_')) jr.set(d.id, Object.assign({}, d.data())); else if (d.id.includes('.')) map.set(d.id, Object.assign({}, d.data())); });
+    M.map = map; M.journal = jr;
+    if (!snap.metadata.fromCache) { clearTimeout(timer); M.state = 'ready'; maybeResumePlace(); }
+    applyMarks(true); refreshMarksUI();
+  }, err => {
+    clearTimeout(timer); M.state = err && err.code === 'revoked' ? 'off' : 'slow'; refreshMarksUI();
+  });
+}
+function saveMark(ref, patch, defer) {
+  if (!M.col) { toast(marksStatusText()); return; }
+  const cur = Object.assign({}, M.map.get(ref) || {}, patch);
+  const [book, ch, v] = ref.split('.');
+  Object.assign(cur, { book, ch: +ch, v: +v, updated: new Date().toISOString() });
+  if (!cur.hl) delete cur.hl;
+  if (!cur.bm) delete cur.bm;
+  if (!cur.note || !String(cur.note).trim()) delete cur.note;
+  const empty = !cur.hl && !cur.bm && !cur.note;
+  if (empty) M.map.delete(ref); else M.map.set(ref, cur);
+  if (!defer) { applyMarks(true); refreshMarksUI(); }
+  const doc = M.col.doc(ref);
+  const write = () => empty ? doc.delete() : doc.set(cur);
+  const next = (M.queue.get(ref) || Promise.resolve())   // one write at a time per verse
+    .then(write)
+    .catch(e => {
+      if (e && e.code === 'unavailable') return new Promise(r => setTimeout(r, 400 + Math.random() * 600)).then(write);
+      throw e;
+    })
+    .catch(e => toast(e && e.code === 'quota_exceeded' ? 'Your notes storage is full. Delete some old marks to save new ones.'
+      : 'That change could not be saved. Check your connection and try again.'));
+  M.queue.set(ref, next);
+}
+function applyMarks(mayRelayout) {
+  if (!S.code) return;
+  let structural = false;
+  $('#flow').querySelectorAll('.v').forEach(span => {
+    const ref = refOf(S.code, S.ch, span.dataset.v), m = M.map.get(ref);
+    HL.forEach(h => span.classList.toggle('hl-' + h, !!m && m.hl === h));
+    const bm = span.querySelector(':scope > .bmk');
+    if (!!(m && m.bm) !== !!bm) {
+      structural = true;
+      if (bm) bm.remove(); else { const b = el('span', 'bmk'); b.title = 'Bookmarked'; b.setAttribute('aria-label', 'Bookmarked'); span.prepend(b); }
+    }
+    const qn = span.querySelector(':scope > .qn');
+    if (!!(m && m.note) !== !!qn) {
+      structural = true;
+      if (qn) qn.remove();
+      else { const q = el('button', 'qn'); q.type = 'button'; q.innerHTML = QUILL; q.setAttribute('aria-label', 'Your note on verse ' + span.dataset.v); q.addEventListener('click', () => openNote(ref)); span.appendChild(q); }
+    }
+  });
+  if (structural && mayRelayout && S.L && !$('#stage').hidden) relayout({ verse: anchorVerse() });
+  if (S.sel) updateVerseBar();
+}
+/* verse bar */
+$('#flow').addEventListener('click', e => {
+  if (e.target.closest('button')) return;
+  const span = e.target.closest('.v'); if (!span) return;
+  const sel = window.getSelection && String(window.getSelection()); if (sel && sel.trim()) return;
+  if (S.sel === +span.dataset.v && !$('#vbar').hidden) closeVerseBar(); else selectVerse(+span.dataset.v);
+});
+function selectVerse(v) {
+  $('#flow').querySelectorAll('.v.sel').forEach(s => s.classList.remove('sel'));
+  S.sel = v; const span = document.getElementById('v' + v); if (span) span.classList.add('sel');
+  $('#vbar').hidden = false; updateVerseBar();
+}
+function closeVerseBar() {
+  S.sel = null; $('#flow').querySelectorAll('.v.sel').forEach(s => s.classList.remove('sel')); $('#vbar').hidden = true;
+}
+function updateVerseBar() {
+  if (!S.sel) return;
+  const ref = refOf(S.code, S.ch, S.sel), m = M.map.get(ref) || {};
+  $('#vbarRef').textContent = S.meta.name + ' ' + S.ch + ':' + S.sel;
+  const links = $('#vlinks'); links.replaceChildren(el('span', null, 'Read on YouVersion:'));
+  [['NIV', 111], ['NLT', 116]].forEach(([abbr, id]) => {
+    const a = el('a', null, abbr); a.href = 'https://www.bible.com/bible/' + id + '/' + S.code + '.' + S.ch + '.' + S.sel + '.' + abbr;
+    a.target = '_blank'; a.rel = 'noopener'; links.appendChild(a);
+  });
+  document.querySelectorAll('#vbar [data-hl]').forEach(b => b.setAttribute('aria-pressed', String((m.hl || '') === b.dataset.hl)));
+  $('#vbarBm').setAttribute('aria-pressed', String(!!m.bm));
+  $('#vbarBmLabel').textContent = m.bm ? 'Bookmarked' : 'Bookmark';
+  $('#vbarNoteLabel').textContent = m.note ? 'Edit note' : 'Note';
+  const off = !M.col;
+  document.querySelectorAll('#vbar .sw, #vbarBm').forEach(b => b.disabled = off);
+  const msg = $('#vbarMsg'); msg.hidden = !off; msg.textContent = off ? marksStatusText() : '';
+}
+document.querySelectorAll('#vbar [data-hl]').forEach(b => b.addEventListener('click', () => saveMark(refOf(S.code, S.ch, S.sel), { hl: b.dataset.hl || null })));
+$('#vbarBm').addEventListener('click', () => { const ref = refOf(S.code, S.ch, S.sel); saveMark(ref, { bm: !(M.map.get(ref) || {}).bm }); });
+$('#vbarNote').addEventListener('click', () => openNote(refOf(S.code, S.ch, S.sel)));
+$('#vbarClose').addEventListener('click', closeVerseBar);
+$('#vbarStudy').addEventListener('click', () => { const v = S.sel; closeVerseBar(); openStudy(S.code, S.ch, v); });
+function openNote(ref) {
+  openPanel('Your note', refLabel(ref), p => {
+    const m = M.map.get(ref) || {};
+    const ta = el('textarea', 'note-ta'); ta.id = 'noteText'; ta.value = m.note || ''; ta.placeholder = 'Write what this verse says to you…';
+    ta.setAttribute('aria-label', 'Your note');
+    const row = el('div', 'note-row'), save = el('button', 'btn', 'Save note'), del = el('button', 'link-btn', 'Delete note'), st = el('span', 'hint');
+    save.type = 'button'; del.type = 'button'; del.hidden = !m.note;
+    save.addEventListener('click', () => { const t = ta.value.trim(); saveMark(ref, { note: t }); st.textContent = t ? 'Saved.' : 'Note removed.'; del.hidden = !t; });
+    del.addEventListener('click', () => { saveMark(ref, { note: '' }); closePanel(); });
+    if (!M.col) { save.disabled = true; st.textContent = marksStatusText(); }
+    row.append(save, del, st);
+    p.append(ta, row, el('p', 'explain', 'Your notes are kept apart from the Bible text and never change it.'));
+    setTimeout(() => ta.focus(), 60);
+  });
+}
+/* your marks list */
+function sortedMarks() {
+  const idx = c => manifest.books.findIndex(b => b.code === c);
+  return [...M.map.entries()].sort((a, b) => idx(a[1].book) - idx(b[1].book) || a[1].ch - b[1].ch || a[1].v - b[1].v);
+}
+function renderMarksTabs() {
+  const all = sortedMarks(), tabs = $('#marksTabs'); tabs.replaceChildren();
+  [['bm', 'Bookmarks', m => m.bm], ['note', 'Notes', m => m.note], ['hl', 'Highlights', m => m.hl]].forEach(([k, label, f]) => {
+    const n = all.filter(([, m]) => f(m)).length;
+    const b = el('button', null, label + ' · ' + n); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(marksTab === k));
+    b.addEventListener('click', () => { marksTab = k; renderMarksTabs(); renderMarkList(); }); tabs.appendChild(b);
+  });
+}
+function renderMarkList() {
+  const list = $('#markList'); list.replaceChildren();
+  const q = $('#marksSearch').value.trim().toLowerCase();
+  const items = sortedMarks().filter(([ref, m]) => (marksTab === 'bm' ? m.bm : marksTab === 'note' ? m.note : m.hl)
+    && (!q || refLabel(ref).toLowerCase().includes(q) || (m.note || '').toLowerCase().includes(q)));
+  if (!items.length) {
+    const empty = { bm: 'No bookmarks yet. Tap any verse, then Bookmark.', note: 'No notes yet. Tap any verse, then Note.', hl: 'No highlights yet. Tap any verse, then pick a colour.' }[marksTab];
+    list.appendChild(el('p', 'marks-empty', q ? 'Nothing matches that search.' : empty)); return;
+  }
+  items.forEach(([ref, m]) => {
+    const li = el('li'), b = el('button', 'mark-item'); b.type = 'button';
+    const head = el('b');
+    if (m.hl) { const d = el('span', 'dot sw-' + m.hl); head.appendChild(d); }
+    head.append(refLabel(ref)); b.appendChild(head);
+    if (m.note) b.appendChild(el('span', null, m.note.length > 160 ? m.note.slice(0, 160) + '…' : m.note));
+    b.addEventListener('click', () => { closeSheets(); go(m.book, m.ch, m.v); });
+    li.appendChild(b); list.appendChild(li);
+  });
+}
+function refreshMarksUI() {
+  if (!$('#marksSheet').hidden) { renderMarksTabs(); renderMarkList(); }
+  $('#marksStatus').textContent = marksStatusText();
+  if (S.sel) updateVerseBar();
+}
+$('#marksBtn').addEventListener('click', () => { renderMarksTabs(); renderMarkList(); $('#marksStatus').textContent = marksStatusText(); openSheet('#marksSheet'); });
+$('#marksSearch').addEventListener('input', renderMarkList);
+async function saveBackup(kind) {
+  let dl = null;
+  try { dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (e) {}
+  if (!dl) { toast('Saving files is not available here. Open SOG in claude.ai in a browser.'); return; }
+  const items = sortedMarks(), date = new Date().toISOString().slice(0, 10);
+  let data, filename;
+  if (kind === 'json') {
+    filename = 'sog-marks-' + date + '.json';
+    data = JSON.stringify({ app: 'SOG', translation: 'kjv1769', exported: new Date().toISOString(), marks: items.map(([ref, m]) => Object.assign({ ref }, m)) }, null, 2);
+  } else {
+    filename = 'sog-marks-' + date + '.md';
+    const out = ['# SOG: my marks', '', 'Exported ' + date + '. King James Version (1769).', ''];
+    items.forEach(([ref, m]) => {
+      out.push('## ' + refLabel(ref));
+      const tags = []; if (m.bm) tags.push('Bookmarked'); if (m.hl) tags.push('Highlight: ' + m.hl);
+      if (tags.length) out.push('*' + tags.join(' · ') + '*', '');
+      if (m.note) out.push(m.note, '');
+    });
+    data = out.join('\n');
+  }
+  if (!items.length) { toast('You have no marks to save yet.'); return; }
+  try { await dl.save({ filename, data }); toast('Backup saved.'); }
+  catch (e) {
+    if (e && e.code === 'declined') return;
+    toast(e && e.code === 'host_unavailable' ? 'This app cannot save files. Open SOG in a browser to save a backup.' : 'The backup could not be saved. Try again in a moment.');
+  }
+}
+$('#backupJson').addEventListener('click', () => saveBackup('json'));
+$('#backupMd').addEventListener('click', () => saveBackup('md'));
+/* continue where you left off, across devices */
+function notePlace(code, ch) {
+  store.set('placeTime', Date.now());
+  const key = code + '-' + ch;
+  if (!M.col || key === M.savedPlace) return;
+  clearTimeout(M.placeTimer);
+  M.placeTimer = setTimeout(() => { M.savedPlace = key; M.col.doc('place').set({ code, ch, updated: Date.now() }).catch(() => {}); }, 4000);
+}
+function maybeResumePlace() {
+  if (M.placeChecked) return; M.placeChecked = true;
+  const p = M.place; if (!p || !p.code) return;
+  M.savedPlace = p.code + '-' + p.ch;
+  const b = manifest.books.find(x => x.code === p.code);
+  if (!b || startedWithHash || (S.code === p.code && S.ch === p.ch)) return;
+  if ((p.updated || 0) > store.get('placeTime', 0)) toast('You were last reading ' + b.name + ' ' + p.ch + ' on another device.', 'Continue there', () => go(p.code, p.ch));
+}
+
+/* ---------- study: words, people, places, cross-references, dictionary ---------- */
+// Everything here is a reading aid. Bible text shown in study views is always loaded from the verified files.
+const JC = {};
+function getJSON(path) {
+  if (!JC[path]) JC[path] = fetch(path).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).catch(e => { delete JC[path]; throw e; });
+  return JC[path];
+}
+const SD = 'data/study/';
+const bookOf = code => manifest.books.find(b => b.code === code);
+function refText(ref) {                     // "ROM.5.8-10" -> "Romans 5:8–10"
+  const [c, ch, v] = ref.split('.'); const b = bookOf(c);
+  return (b ? b.name : c) + ' ' + ch + ':' + (v || '').replace('-', '–');
+}
+function refLink(ref) {
+  const a = el('button', 'reflink', refText(ref)); a.type = 'button';
+  a.addEventListener('click', () => { const [c, ch, v] = ref.split('.'); closePanel(); closeSheets(); go(c, +ch, parseInt(v, 10)); });
+  return a;
+}
+function segPlain(t) { return t.map(x => typeof x === 'string' ? x : (x[1] & 16 ? ' ' : x[0])).join('').replace(/\s+/g, ' ').trim(); }
+async function verseText(ref) {
+  const [c, ch, vs] = ref.split('.'); const [a, b] = vs.split('-').map(Number);
+  const bk = await loadBook(c); const chap = bk.chapters[+ch - 1]; if (!chap) return '';
+  return chap.verses.filter(v => v.v >= a && v.v <= (b || a)).map(v => segPlain(v.t)).join(' ');
+}
+function richText(parent, text) {          // dictionary text with ⟦REF|label⟧ links; never HTML
+  text.split('\n').forEach(par => {
+    if (!par.trim()) return;
+    const p = el('p', 'dict-p');
+    par.split(/(⟦[^⟧]*⟧)/).forEach(part => {
+      const m = /^⟦([^|]*)\|([^⟧]*)⟧$/.exec(part);
+      if (m && m[1]) { const b = refLink(m[1]); b.textContent = m[2]; p.appendChild(b); } else if (part) p.append(part.replace(/⟦|⟧/g, ''));
+    });
+    parent.appendChild(p);
+  });
+}
+function chip(label, sub, onClick) {
+  const b = el('button', 'chip'); b.type = 'button'; b.append(el('span', null, label)); if (sub) b.append(el('small', null, sub));
+  b.addEventListener('click', onClick); return b;
+}
+function section(parent, title) { const s = el('section', 'st-sec'); s.appendChild(el('h3', null, title)); parent.appendChild(s); return s; }
+function loading(parent) { const p = el('p', 'hint', 'Loading…'); parent.appendChild(p); return p; }
+const yr = y => { y = +y; return y < 0 ? 'c. ' + (-y) + ' BC' : 'AD ' + y; };
+
+// panel history so study views can go back
+const PST = [];
+function studyView(kicker, title, build, fresh) {
+  if (fresh) PST.length = 0;
+  PST.push([kicker, title, build]);
+  renderStudy();
+}
+function renderStudy() {
+  const [kicker, title, build] = PST[PST.length - 1];
+  openPanel(kicker, title, p => {
+    if (PST.length > 1) {
+      const back = el('button', 'st-back', '← Back'); back.type = 'button';
+      back.addEventListener('click', () => { PST.pop(); renderStudy(); });
+      p.insertBefore(back, p.firstChild);
+    }
+    Promise.resolve(build(p)).catch(() => p.appendChild(el('p', 'hint', 'This study information could not be loaded. Check your connection and try again.')));
+  });
+}
+
+async function openStudy(code, ch, v) {
+  const ref = code + '.' + ch + '.' + v;
+  studyView('Study', refText(ref), async p => {
+    const bk = await loadBook(code); const verse = bk.chapters[ch - 1].verses.find(x => x.v === v);
+    // original words
+    const tagged = verse ? verse.t.filter(x => typeof x !== 'string' && x[2] && x[2].length && !(x[1] & 16)) : [];
+    if (tagged.length) {
+      const s = section(p, 'Original words'); const wrap = el('div', 'chips'); s.appendChild(wrap);
+      const [lg, lh] = await Promise.all([getJSON(SD + 'lex_g.json'), getJSON(SD + 'lex_h.json')]);
+      const seen = new Set();
+      tagged.forEach(x => x[2].forEach(st => {
+        const n = st[0] + parseInt(st.slice(1), 10); if (seen.has(n)) return; seen.add(n);
+        const e = (n[0] === 'G' ? lg : lh)[n]; if (!e) return;
+        wrap.appendChild(chip(x[0].trim(), e[0] + ' · ' + n, () => openWord(n)));
+      }));
+      s.appendChild(el('p', 'hint', 'Tap a word for its meaning, its history, and every verse where it appears.'));
+    } else if ((settings.tr || 'kjv') !== 'kjv') {
+      section(p, 'Original words').appendChild(el('p', 'hint', 'Original-word links come with the KJV. Switch to the KJV in Settings to study the Hebrew and Greek.'));
+    }
+    // people, places, event
+    try {
+      const vx = (await getJSON(SD + 'vx.json'))[code] || {}; const hit = vx[ch + ':' + v];
+      if (hit) {
+        const [pp, pl, ev] = hit; const [people, places] = await Promise.all([getJSON(SD + 'people.json'), getJSON(SD + 'places.json')]);
+        if (pp.length || pl.length) {
+          const s = section(p, 'People and places'); const wrap = el('div', 'chips'); s.appendChild(wrap);
+          pp.forEach(id => people[id] && wrap.appendChild(chip(people[id].n, 'person', () => openPerson(id))));
+          pl.forEach(id => places[id] && wrap.appendChild(chip(places[id].n, 'place', () => openPlace(id))));
+        }
+        if (ev) section(p, 'Event').appendChild(el('p', null, ev));
+      }
+    } catch (e) {}
+    // cross-references
+    try {
+      const xi = manifest.books.findIndex(b => b.code === code);
+      const xr = (await getJSON(SD + 'xref/x' + Math.floor(xi / 7) + '.json'))[code] || {}; const groups = xr[ch + ':' + v];
+      if (groups) {
+        const s = section(p, 'Cross-references');
+        groups.forEach(([kw, refs]) => {
+          const row = el('div', 'xr-row'); if (kw) row.appendChild(el('b', null, kw)); refs.forEach(r => row.appendChild(refLink(r))); s.appendChild(row);
+        });
+        s.appendChild(el('p', 'hint', 'From the Treasury of Scripture Knowledge (c. 1830).'));
+      }
+    } catch (e) {}
+    // dictionary words in this verse
+    try {
+      const idx = new Set(await getJSON(SD + 'dict_index.json'));
+      const words = [...new Set(segPlain(verse ? verse.t : []).split(/[^A-Za-z’'-]+/).filter(w => w.length > 3))];
+      const found = words.filter(w => idx.has(w.toUpperCase()) && !/^(THAT|THIS|WITH|FROM|UNTO|THEY|THEM|THEIR|THERE|WHICH|WERE|HAVE|SHALL|WILL|WHEN|THEN|ALSO|INTO|UPON)$/i.test(w));
+      if (found.length) {
+        const s = section(p, 'In the dictionary'); const wrap = el('div', 'chips'); s.appendChild(wrap);
+        found.slice(0, 14).forEach(w => wrap.appendChild(chip(w, null, () => openDict(w.toUpperCase()))));
+      }
+    } catch (e) {}
+  }, true);
+}
+
+async function openWord(n) {
+  studyView(n[0] === 'G' ? 'Greek word' : 'Hebrew word', n, async p => {
+    const lex = await getJSON(SD + (n[0] === 'G' ? 'lex_g.json' : 'lex_h.json')); const e = lex[n];
+    if (!e) { p.appendChild(el('p', null, 'No entry found.')); return; }
+    const [lemma, tr, pron, deriv, def, kjv, full] = e;
+    const head = el('div', 'lemma'); head.append(el('span', n[0] === 'H' ? 'orig heb' : 'orig', lemma), el('span', 'translit', tr + (pron ? '  ·  ' + pron : '')));
+    p.appendChild(head);
+    if (def) section(p, 'Meaning').appendChild(el('p', null, def.trim()));
+    const hist = section(p, 'Where the word comes from');
+    const linkify = (text, lang) => {
+      const para = el('p');
+      text.split(/((?:[GH])?\d{1,5}\b)/).forEach(part => {
+        const m = /^([GH])?(\d{1,5})$/.exec(part);
+        const num = m ? (m[1] || lang) + parseInt(m[2], 10) : null;
+        if (num && lex[num] && num !== n && parseInt(m[2], 10) > 0) { const b = el('button', 'reflink', lex[num][0] + ' (' + num + ')'); b.type = 'button'; b.addEventListener('click', () => openWord(num)); para.appendChild(b); }
+        else para.append(part);
+      });
+      return para;
+    };
+    if (deriv) hist.appendChild(linkify(deriv, n[0]));
+    if (full) { hist.appendChild(el('p', 'hint', 'Strong’s own entry (1890):')); hist.appendChild(linkify(full.replace(/^\s*\d+\s+/, ''), n[0])); }
+    if (kjv) section(p, 'Translated in the KJV as').appendChild(el('p', null, kjv.trim()));
+    try {
+      const shard = await getJSON(SD + 'occ/' + n[0] + Math.floor(parseInt(n.slice(1), 10) / 1000) + '.json'); const o = shard[n];
+      if (o) {
+        const s = section(p, 'Appears in ' + o.r.length.toLocaleString() + ' verse' + (o.r.length === 1 ? '' : 's'));
+        s.appendChild(el('p', 'hint', o.k.map(([w, c]) => w + ' ×' + c).join(' · ')));
+        const list = el('div', 'reflist'); s.appendChild(list);
+        const show = k => { list.replaceChildren(); o.r.slice(0, k).forEach(r => list.appendChild(refLink(r))); if (o.r.length > k) { const more = el('button', 'more', 'Show all ' + o.r.length); more.type = 'button'; more.addEventListener('click', () => show(o.r.length)); list.appendChild(more); } };
+        show(40);
+      }
+    } catch (e2) {}
+    p.appendChild(el('p', 'explain', 'From Strong’s Exhaustive Concordance (1890), via Open Scriptures and CrossWire. A study aid, not part of the Bible text.'));
+  });
+}
+
+function familyChips(parent, label, ids, people) {
+  ids = (Array.isArray(ids) ? ids : [ids]).filter(id => id && people[id]);
+  if (!ids.length) return;
+  const row = el('div', 'fam-row'); row.appendChild(el('span', 'fam-l', label));
+  ids.forEach(id => row.appendChild(chip(people[id].n, null, () => openPerson(id)))); parent.appendChild(row);
+}
+async function openPerson(id) {
+  const people = await getJSON(SD + 'people.json'); const pe = people[id]; if (!pe) return;
+  studyView('Person', pe.n, async p => {
+    const dict = pe.e ? await dictEntry(pe.e.toUpperCase().replace(/\s+\d+$/, '')) : null;
+    const hName = dict && dict.h ? dict.h : null;
+    if (hName) p.appendChild(el('p', 'meaning', 'The name means “' + hName + '”'));
+    if (pe.a) p.appendChild(el('p', 'hint', 'Also called ' + pe.a));
+    if (pe.b || pe.d) p.appendChild(el('p', 'hint', (pe.b ? 'Born ' + yr(pe.b) : '') + (pe.b && pe.d ? ' · ' : '') + (pe.d ? 'died ' + yr(pe.d) : '') + ' (traditional dating; scholars differ)'));
+    // family tree: ancestors up the father's line, then this person, then children
+    const fam = section(p, 'Family');
+    const line = []; let cur = pe.f, guard = 0;
+    while (cur && people[cur] && guard++ < 40) { line.unshift(cur); cur = people[cur].f; }
+    if (line.length) {
+      const tree = el('div', 'lineage');
+      line.forEach(a => { tree.appendChild(chip(people[a].n, null, () => openPerson(a))); tree.appendChild(el('span', 'arrow', '›')); });
+      tree.appendChild(el('span', 'me', pe.n)); fam.appendChild(tree);
+    }
+    familyChips(fam, 'Father', pe.f, people); familyChips(fam, 'Mother', pe.m, people);
+    familyChips(fam, 'Spouse', pe.p || [], people); familyChips(fam, 'Children', pe.c || [], people); familyChips(fam, 'Siblings', pe.s || [], people);
+    if (!fam.querySelector('.fam-row, .lineage')) fam.appendChild(el('p', 'hint', 'No family recorded.'));
+    if (pe.ev && pe.ev.length) { const s = section(p, 'Events'); pe.ev.forEach(t => s.appendChild(el('p', 'ev', t))); }
+    if (pe.v && pe.v.length) { const s = section(p, 'Mentioned in ' + pe.v.length + ' verse' + (pe.v.length === 1 ? '' : 's')); const l = el('div', 'reflist'); pe.v.slice(0, 80).forEach(r => l.appendChild(refLink(r))); s.appendChild(l); if (pe.v.length > 80) s.appendChild(el('p', 'hint', 'Showing the first 80.')); }
+    if (dict) dictSections(p, dict);
+    p.appendChild(el('p', 'explain', 'People data: Theographic Bible Metadata (CC BY-SA 4.0). Dictionary text is 19th-century commentary, not Scripture.'));
+  });
+}
+async function openPlace(id) {
+  const places = await getJSON(SD + 'places.json'); const pl = places[id]; if (!pl) return;
+  studyView('Place', pl.n, async p => {
+    if (pl.lat != null) { const m = await mapSVG([{ id, lat: pl.lat, lon: pl.lon, n: pl.n }], id); p.appendChild(m); }
+    if (pl.t) p.appendChild(el('p', 'hint', pl.t + (pl.lat != null ? ' · ' + pl.lat.toFixed(2) + '° N, ' + pl.lon.toFixed(2) + '° E' : '')));
+    const dict = pl.e ? await dictEntry(pl.e.toUpperCase().replace(/\s+\d+$/, '')) : await dictEntry((pl.k || pl.n).toUpperCase());
+    if (dict && dict.h) p.appendChild(el('p', 'meaning', 'The name means “' + dict.h + '”'));
+    if (pl.v && pl.v.length) { const s = section(p, 'Mentioned in ' + pl.v.length + ' verse' + (pl.v.length === 1 ? '' : 's')); const l = el('div', 'reflist'); pl.v.slice(0, 80).forEach(r => l.appendChild(refLink(r))); s.appendChild(l); }
+    if (dict) dictSections(p, dict);
+    p.appendChild(el('p', 'explain', 'Locations: Theographic Bible Metadata and OpenBible.info (CC BY-SA 4.0). Many ancient sites are uncertain.'));
+  });
+}
+async function dictEntry(key) {
+  if (!key) return null;
+  const g = ['ABCDE', 'FGHIJ', 'KLMNO', 'PQRST', 'UVWXYZ'].findIndex(x => x.includes(key[0]));
+  try { const d = await getJSON(SD + 'dict/d' + g + '.json'); return d[key] || null; } catch (e) { return null; }
+}
+function dictSections(p, d) {
+  [['e', 'Easton’s Bible Dictionary (1897)'], ['s', 'Smith’s Bible Dictionary (1863)']].forEach(([k, label]) => {
+    if (!d[k]) return;
+    const det = el('details', 'dict'); det.appendChild(el('summary', null, label)); richText(det, d[k]); p.appendChild(det);
+  });
+}
+async function openDict(key) {
+  const d = await dictEntry(key);
+  studyView('Dictionary', key.charAt(0) + key.slice(1).toLowerCase(), p => {
+    if (!d) { p.appendChild(el('p', null, 'No entry found.')); return; }
+    if (d.h) p.appendChild(el('p', 'meaning', 'The name means “' + d.h + '”'));
+    dictSections(p, d); const first = p.querySelector('details.dict'); if (first) first.open = true;
+    p.appendChild(el('p', 'explain', 'Dictionary entries are 19th-century commentary, not Scripture.'));
+  });
+}
+
+/* ---------- map ---------- */
+async function mapSVG(points, focus) {
+  const land = await getJSON(SD + 'geo_land.json'); const [x0, y0, x1, y1] = land.box;
+  let bx = [x0, y0, x1, y1];
+  if (focus && points.length === 1) { const p = points[0]; bx = [p.lon - 4, p.lat - 3, p.lon + 4, p.lat + 3]; }
+  const k = Math.cos((bx[1] + bx[3]) / 2 * Math.PI / 180), W = 360, H = Math.round(W * (bx[3] - bx[1]) / ((bx[2] - bx[0]) * k));
+  const X = lon => ((lon - bx[0]) / (bx[2] - bx[0]) * W).toFixed(1), Y = lat => ((bx[3] - lat) / (bx[3] - bx[1]) * H).toFixed(1);
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('class', 'map'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Map');
+  const sea = document.createElementNS(NS, 'rect'); sea.setAttribute('width', W); sea.setAttribute('height', H); sea.setAttribute('class', 'sea'); svg.appendChild(sea);
+  land.paths.forEach(path => { const e = document.createElementNS(NS, 'path'); e.setAttribute('d', 'M' + path.map(q => X(q[0]) + ',' + Y(q[1])).join('L') + 'Z'); e.setAttribute('class', 'land'); svg.appendChild(e); });
+  points.forEach(pt => {
+    if (pt.lat == null) return;
+    const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', X(pt.lon)); c.setAttribute('cy', Y(pt.lat)); c.setAttribute('r', focus ? 5 : 2.6);
+    c.setAttribute('class', pt.id === focus ? 'pin focus' : 'pin'); const t = document.createElementNS(NS, 'title'); t.textContent = pt.n; c.appendChild(t);
+    if (!focus) c.addEventListener('click', () => openPlace(pt.id));
+    svg.appendChild(c);
+    if (focus) { const lb = document.createElementNS(NS, 'text'); lb.setAttribute('x', +X(pt.lon) + 9); lb.setAttribute('y', +Y(pt.lat) + 4); lb.setAttribute('class', 'pin-l'); lb.textContent = pt.n; svg.appendChild(lb); }
+  });
+  return svg;
+}
+
+/* ---------- library menu and its sheets ---------- */
+function openLibrary() { openSheet('#libSheet'); }
+document.querySelectorAll('[data-lib]').forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.lib; closeSheets();
+  if (k === 'marks') $('#marksBtn').click(); else if (k === 'settings') $('#setBtn').click();
+  else if (k === 'report') location.hash = 'fidelity';
+  else if (k === 'plan') openPlan(); else if (k === 'timeline') openTimeline(); else if (k === 'map') openMap(); else if (k === 'cards') openCards(); else if (k === 'find') openFind();
+}));
+$('#libBtn').addEventListener('click', openLibrary);
+$('#findBtn').addEventListener('click', () => openFind());
+function sheetPage(title, build) {
+  $('#pageTitle').textContent = title; const body = $('#pageBody'); body.replaceChildren(); build(body); openSheet('#pageSheet');
+}
+
+/* Topic Finder, word search, Ask Claude */
+let findTab = 'topics';
+function openFind() {
+  sheetPage('Find', body => {
+    const tabs = el('div', 'marks-tabs');
+    [['topics', 'Topics'], ['words', 'Words']].concat(window.SOG_STANDALONE ? [] : [['ask', 'Ask']]).forEach(([k, l]) => {
+      const b = el('button', null, l); b.type = 'button'; b.setAttribute('aria-selected', String(findTab === k));
+      b.addEventListener('click', () => { findTab = k; openFind(); }); tabs.appendChild(b);
+    });
+    const pane = el('div'); body.append(tabs, pane);
+    if (findTab === 'topics') topicPane(pane); else if (findTab === 'words') wordPane(pane); else askPane(pane);
+  });
+}
+const STOP = new Set('a an and are as at be by can do does for from god how i in is it me my of on or should the to was what when where who why will with you your yourself'.split(' '));
+function topicPane(pane) {
+  const inp = el('input', 'marks-search'); inp.type = 'search'; inp.id = 'topicQ'; inp.placeholder = 'A topic or a question, e.g. how to love your enemies'; inp.setAttribute('aria-label', 'Topic or question');
+  const out = el('div'); pane.append(inp, out, el('p', 'hint', 'Topics from Nave’s Topical Bible (1896). Verses are shown from the verified text.'));
+  let t; inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(run, 200); });
+  async function run() {
+    const q = inp.value.toLowerCase().replace(/[^a-z\s'-]/g, ' ').split(/\s+/).filter(w => w && !STOP.has(w));
+    out.replaceChildren(); if (!q.length) return;
+    const idx = await getJSON(SD + 'nave_index.json');
+    const stem = w => w.replace(/(ies)$/, 'y').replace(/(es|s)$/, '');
+    const qs = q.map(stem);
+    const scored = [];
+    idx.forEach(([topic, subs]) => {
+      const tl = topic.toLowerCase(), ts = stem(tl);
+      let score = qs.some(w => ts === w || tl === w) ? 10 : qs.some(w => tl.includes(w)) ? 3 : 0;
+      let best = null, bestS = 0;
+      subs.forEach((s, i) => { const sc = qs.filter(w => s.includes(w)).length; if (sc > bestS) { bestS = sc; best = i; } });
+      score += bestS * 2;
+      if (score >= 3) scored.push([score, topic, best]);
+    });
+    scored.sort((a, b) => b[0] - a[0]);
+    if (!scored.length) { out.appendChild(el('p', 'marks-empty', 'No topics found. Try fewer or simpler words, or the Ask tab.')); return; }
+    const ul = el('ul', 'mark-list'); out.appendChild(ul);
+    scored.slice(0, 25).forEach(([, topic, best]) => {
+      const li = el('li'), b = el('button', 'mark-item'); b.type = 'button';
+      b.append(el('b', null, topic.charAt(0) + topic.slice(1).toLowerCase()));
+      const subs = idx.find(x => x[0] === topic)[1]; if (best != null) b.append(el('span', null, subs[best]));
+      b.addEventListener('click', () => openTopic(topic, best)); li.appendChild(b); ul.appendChild(li);
+    });
+  }
+}
+async function openTopic(topic, focus) {
+  const d = await getJSON(SD + 'nave/' + topic[0] + '.json'); const subs = d[topic] || [];
+  sheetPage(topic.charAt(0) + topic.slice(1).toLowerCase(), body => {
+    const back = el('button', 'back', '← Find'); back.type = 'button'; back.addEventListener('click', openFind); body.appendChild(back);
+    subs.forEach(([head, refs, see], i) => {
+      const firstWithVerses = subs.findIndex(x => x[1].length);
+      const want = (focus != null && subs[focus] && subs[focus][1].length) ? focus : firstWithVerses;
+      const det = el('details', 'dict'); if (i === want) det.open = true;
+      det.appendChild(el('summary', null, head || topic)); const list = el('div', 'topic-verses'); det.appendChild(list);
+      if (see) see.forEach(s => { const b = el('button', 'reflink', 'See ' + s.toLowerCase()); b.type = 'button'; b.addEventListener('click', () => openTopic(s.toUpperCase(), null)); list.appendChild(b); });
+      let filled = false;
+      const fill = async () => {
+        if (filled) return; filled = true;
+        for (const r of refs.slice(0, 30)) {
+          const row = el('div', 'tv'); row.appendChild(refLink(r)); const txt = el('span', 'tv-t', '…'); row.appendChild(txt); list.appendChild(row);
+          verseText(r).then(t => { txt.textContent = t; }).catch(() => { txt.textContent = ''; });
+        }
+        if (refs.length > 30) list.appendChild(el('p', 'hint', refs.length - 30 + ' more references in this topic.'));
+      };
+      det.addEventListener('toggle', () => { if (det.open) fill(); }); if (det.open) fill();
+      body.appendChild(det);
+    });
+    body.appendChild(el('p', 'hint', 'From Nave’s Topical Bible (1896). Verse text is shown from the verified ' + TR[settings.tr || 'kjv'].abbr + '.'));
+  });
+}
+function wordPane(pane) {
+  const row = el('div', 'find-row'); const inp = el('input', 'marks-search'); inp.type = 'search'; inp.id = 'wordQ'; inp.placeholder = 'Words to find, e.g. still waters'; inp.setAttribute('aria-label', 'Words to find');
+  const go_ = el('button', 'btn', 'Search'); go_.type = 'button'; row.append(inp, go_);
+  const prog = el('p', 'hint'), out = el('div'); pane.append(row, prog, out);
+  let busy = false;
+  const run = async () => {
+    const words = inp.value.toLowerCase().split(/\s+/).filter(Boolean); if (!words.length || busy) return;
+    busy = true; out.replaceChildren(); const ul = el('ul', 'mark-list'); out.appendChild(ul); let n = 0;
+    for (const b of manifest.books) {
+      prog.textContent = 'Searching ' + b.name + '… (' + n + ' found)';
+      let bk; try { bk = await loadBook(b.code); } catch (e) { continue; }
+      bk.chapters.forEach(c => c.verses.forEach(v => {
+        if (n >= 300) return; const t = segPlain(v.t), tl = t.toLowerCase();
+        if (words.every(w => tl.includes(w))) {
+          n++; const li = el('li'), btn = el('button', 'mark-item'); btn.type = 'button';
+          btn.append(el('b', null, b.name + ' ' + c.n + ':' + v.v), el('span', null, t.length > 180 ? t.slice(0, 180) + '…' : t));
+          btn.addEventListener('click', () => { closeSheets(); go(b.code, c.n, v.v); }); li.appendChild(btn); ul.appendChild(li);
+        }
+      }));
+      if (n >= 300) break;
+    }
+    prog.textContent = n ? n + (n >= 300 ? '+ verses (showing the first 300)' : ' verse' + (n === 1 ? '' : 's')) + ' in the ' + TR[settings.tr || 'kjv'].abbr + '.' : 'No verses contain all of those words.';
+    busy = false;
+  };
+  go_.addEventListener('click', run); inp.addEventListener('keydown', e => { if (e.key === 'Enter') run(); });
+}
+function askPane(pane) {
+  const ta = el('textarea', 'note-ta'); ta.id = 'askQ'; ta.placeholder = 'Ask anything, e.g. How do I love my enemies?'; ta.setAttribute('aria-label', 'Your question');
+  const btn = el('button', 'btn', 'Find verses'); btn.type = 'button';
+  const st = el('p', 'hint', 'Claude suggests verse references only. The words you read always come from the verified text.'), out = el('div');
+  pane.append(ta, el('div', 'note-row'), st, out); pane.querySelector('.note-row').appendChild(btn);
+  btn.addEventListener('click', async () => {
+    const q = ta.value.trim(); if (!q) return;
+    let sample = null; try { sample = window.claude && window.claude.use ? await window.claude.use('sample') : null; } catch (e) {}
+    if (!sample) { st.textContent = 'Asking Claude works when SOG is opened inside claude.ai. The Topics tab works everywhere.'; return; }
+    btn.disabled = true; st.textContent = 'Looking for verses…'; out.replaceChildren();
+    const codes = manifest.books.map(b => b.code + '=' + b.name).join(', ');
+    const prompt = 'You help a reader find Bible passages. Question: "' + q.replace(/"/g, "'") + '"\n' +
+      'Return ONLY JSON: {"verses":[{"ref":"BOOK.CHAPTER.VERSE or BOOK.CHAPTER.VERSE-VERSE","why":"one short sentence"}]} with 6 to 12 of the most relevant passages. ' +
+      'Use these book codes exactly: ' + codes + '. Do not quote any Bible text.';
+    try {
+      const res = await sample.json(prompt, { modelTier: 'default' });
+      const list = (res && res.verses) || [];
+      const ul = el('div'); out.appendChild(ul); let shown = 0;
+      for (const it of list) {
+        const m = /^([1-3]?[A-Z]{2,3})\.(\d+)\.(\d+)(?:-(\d+))?$/.exec(String(it.ref || '').trim()); if (!m) continue;
+        const b = bookOf(m[1]); if (!b || +m[2] > b.chapters.length || +m[3] > b.chapters[+m[2] - 1]) continue;   // only real verses
+        const ref = m[1] + '.' + m[2] + '.' + m[3] + (m[4] ? '-' + m[4] : '');
+        const row = el('div', 'tv'); row.appendChild(refLink(ref)); const txt = el('span', 'tv-t', '…'); row.appendChild(txt);
+        if (it.why) row.appendChild(el('span', 'why', 'Claude’s note: ' + String(it.why).slice(0, 200)));
+        ul.appendChild(row); shown++;
+        verseText(ref).then(t => { txt.textContent = t; }).catch(() => { txt.textContent = ''; });
+      }
+      st.textContent = shown ? 'Verse text below is from the verified ' + TR[settings.tr || 'kjv'].abbr + '. Claude’s notes are suggestions, not Scripture.' : 'No usable references came back. Try rephrasing.';
+    } catch (e) {
+      st.textContent = e && e.code === 'not_granted' ? 'Asking Claude was not allowed. The Topics tab works without it.' : e && e.code === 'rate_limited' ? 'Too many questions just now. Try again in a minute.' : 'Claude could not answer just now. Try again, or use the Topics tab.';
+    }
+    btn.disabled = false;
+  });
+}
+
+/* Reading plan (private, synced) */
+const PLANS = {
+  year: { name: 'The whole Bible in a year', days: 365, books: () => manifest.books },
+  nt90: { name: 'The New Testament in 90 days', days: 90, books: () => manifest.books.filter(b => b.testament === 'NT') },
+  pp: { name: 'Psalms and Proverbs in 60 days', days: 60, books: () => manifest.books.filter(b => b.code === 'PSA' || b.code === 'PRO') }
+};
+let reading = null;
+function planChapters(k) { const out = []; PLANS[k].books().forEach(b => b.chapters.forEach((_, i) => out.push(b.code + '.' + (i + 1)))); return out; }
+async function loadReading() {
+  if (reading) return reading;
+  reading = { plan: null, start: null, read: [] };
+  if (M.col) { try { const d = await M.col.doc('reading').get(); if (d.exists) reading = Object.assign(reading, d.data()); } catch (e) {} }
+  return reading;
+}
+function saveReading() { if (M.col) M.col.doc('reading').set(Object.assign({}, reading)).catch(() => toast('Your reading progress could not be saved. Check your connection.')); }
+async function openPlan() {
+  await loadReading();
+  sheetPage('Reading plan', body => {
+    if (!M.col) body.appendChild(el('p', 'hint', marksStatusText()));
+    if (!reading.plan) {
+      body.appendChild(el('p', null, 'Choose a plan. Your progress is kept privately.'));
+      Object.entries(PLANS).forEach(([k, pl]) => {
+        const b = el('button', 'plan-pick'); b.type = 'button'; b.append(el('b', null, pl.name), el('span', null, planChapters(k).length + ' chapters · about ' + Math.ceil(planChapters(k).length / pl.days) + ' a day'));
+        b.disabled = !M.col;
+        b.addEventListener('click', () => { reading.plan = k; reading.start = new Date().toISOString().slice(0, 10); saveReading(); openPlan(); });
+        body.appendChild(b);
+      });
+      return;
+    }
+    const all = planChapters(reading.plan), per = Math.ceil(all.length / PLANS[reading.plan].days);
+    const day = Math.max(0, Math.floor((Date.now() - new Date(reading.start + 'T00:00:00').getTime()) / 864e5));
+    const readSet = new Set(reading.read), done = all.filter(c => readSet.has(c)).length;
+    body.appendChild(el('p', 'plan-name', PLANS[reading.plan].name));
+    const bar = el('div', 'bar-track'), fill = el('div', 'bar-fill'); fill.style.width = (done / all.length * 100).toFixed(1) + '%'; bar.appendChild(fill);
+    body.append(bar, el('p', 'hint', done + ' of ' + all.length + ' chapters read · day ' + (day + 1) + ' of ' + PLANS[reading.plan].days));
+    const today = all.slice(day * per, day * per + per), behind = all.slice(0, day * per).filter(c => !readSet.has(c));
+    const list = (title, items) => {
+      if (!items.length) return; body.appendChild(el('h3', 'plan-h', title));
+      items.forEach(c => {
+        const [code, ch] = c.split('.'); const row = el('label', 'toggle');
+        const cb = el('input'); cb.type = 'checkbox'; cb.checked = readSet.has(c); cb.disabled = !M.col;
+        cb.addEventListener('change', () => { reading.read = cb.checked ? [...new Set([...reading.read, c])] : reading.read.filter(x => x !== c); saveReading(); });
+        const open = el('button', 'reflink', bookOf(code).name + ' ' + ch); open.type = 'button'; open.addEventListener('click', e => { e.preventDefault(); closeSheets(); go(code, +ch); });
+        row.append(open, cb); body.appendChild(row);
+      });
+    };
+    list('Today', today); list('Catch up', behind.slice(0, 20));
+    const reset = el('button', 'link-btn', 'Choose a different plan'); reset.type = 'button';
+    reset.addEventListener('click', () => { reading.plan = null; saveReading(); openPlan(); }); body.appendChild(reset);
+  });
+}
+
+/* Timeline */
+async function openTimeline() {
+  const ev = await getJSON(SD + 'events.json');
+  sheetPage('Timeline', body => {
+    const inp = el('input', 'marks-search'); inp.type = 'search'; inp.id = 'tlQ'; inp.placeholder = 'Filter events, e.g. Moses'; inp.setAttribute('aria-label', 'Filter events');
+    const list = el('div', 'timeline'); body.append(el('p', 'hint', 'Dates follow a traditional chronology (Theographic Bible Metadata). Scholars disagree, especially for early events.'), inp, list);
+    const draw = () => {
+      list.replaceChildren(); const q = inp.value.toLowerCase(); let lastEra = null;
+      ev.filter(e => !q || e.t.toLowerCase().includes(q)).slice(0, 400).forEach(e => {
+        const era = e.y == null ? 'Undated' : e.y < 0 ? Math.ceil(-e.y / 500) * 500 + ' BC' : 'AD ' + Math.floor(e.y / 100) * 100;
+        if (era !== lastEra) { list.appendChild(el('p', 'tl-era', e.y == null ? 'Undated' : e.y < 0 ? 'Before ' + era : 'From ' + era)); lastEra = era; }
+        const b = el('button', 'tl-item'); b.type = 'button'; b.append(el('span', 'tl-y', e.y == null ? '' : yr(e.y)), el('span', null, e.t));
+        if (e.v.length) b.addEventListener('click', () => { const [c, ch, v] = e.v[0].split('.'); closeSheets(); go(c, +ch, parseInt(v, 10)); });
+        list.appendChild(b);
+      });
+    };
+    inp.addEventListener('input', draw); draw();
+  });
+}
+
+/* Map of all places */
+async function openMap() {
+  const places = await getJSON(SD + 'places.json');
+  const pts = Object.entries(places).filter(([, p]) => p.lat != null).map(([id, p]) => ({ id, lat: p.lat, lon: p.lon, n: p.n }));
+  const svg = await mapSVG(pts, null);
+  sheetPage('Map', body => {
+    const inp = el('input', 'marks-search'); inp.type = 'search'; inp.id = 'mapQ'; inp.placeholder = 'Find a place, e.g. Bethel'; inp.setAttribute('aria-label', 'Find a place');
+    const res = el('div', 'chips');
+    body.append(inp, res, svg, el('p', 'hint', pts.length + ' places. Tap a dot, or search. Locations from OpenBible.info via Theographic (CC BY-SA 4.0); many are uncertain.'));
+    inp.addEventListener('input', () => {
+      res.replaceChildren(); const q = inp.value.toLowerCase(); if (q.length < 2) return;
+      pts.filter(p => p.n.toLowerCase().includes(q)).slice(0, 12).forEach(p => res.appendChild(chip(p.n, null, () => { closeSheets(); openPlace(p.id); })));
+    });
+  });
+}
+
+/* Word flashcards (spaced review, private and synced) */
+let cards = null;
+async function openCards(lang) {
+  lang = lang || 'G';
+  const [freq, lex] = await Promise.all([getJSON(SD + 'freq.json'), getJSON(SD + (lang === 'G' ? 'lex_g.json' : 'lex_h.json'))]);
+  if (!cards) { cards = {}; if (M.col) { try { const d = await M.col.doc('cards').get(); if (d.exists) cards = Object.assign({}, d.data()); } catch (e) {} } }
+  const deck = freq[lang].map(([n]) => n).filter(n => lex[n] && !['G3588', 'G2532', 'G846', 'G1161', 'H853', 'H3588', 'H834', 'H5921'].includes(n)).slice(0, 300);
+  const now = Date.now();
+  const due = deck.filter(n => !cards[n] || cards[n][1] <= now);
+  sheetPage('Word flashcards', body => {
+    const tabs = el('div', 'marks-tabs');
+    [['G', 'Greek'], ['H', 'Hebrew']].forEach(([k, l]) => { const b = el('button', null, l); b.type = 'button'; b.setAttribute('aria-selected', String(lang === k)); b.addEventListener('click', () => openCards(k)); tabs.appendChild(b); });
+    body.append(tabs, el('p', 'hint', 'The ' + deck.length + ' most frequent ' + (lang === 'G' ? 'Greek' : 'Hebrew') + ' words in the KJV. ' + due.length + ' ready to review.' + (M.col ? '' : ' Progress cannot be saved here.')));
+    const n = due[0];
+    if (!n) { body.appendChild(el('p', 'marks-empty', 'All caught up. Come back tomorrow.')); return; }
+    const e = lex[n], card = el('div', 'card');
+    card.append(el('div', lang === 'H' ? 'orig heb' : 'orig', e[0]), el('div', 'translit', e[1]));
+    const back = el('div', 'card-back'); back.hidden = true;
+    back.append(el('p', null, (e[4] || '').trim().slice(0, 220)), el('p', 'hint', 'KJV: ' + (e[5] || '').trim().slice(0, 160)));
+    const reveal = el('button', 'btn', 'Show meaning'); reveal.type = 'button';
+    const grade = el('div', 'note-row'); grade.hidden = true;
+    const rate = good => {
+      const box = good ? Math.min(((cards[n] && cards[n][0]) || 0) + 1, 6) : 0;
+      cards[n] = [box, Date.now() + [0.007, 1, 2, 4, 8, 16, 32][box] * 864e5];
+      if (M.col) M.col.doc('cards').set(Object.assign({}, cards)).catch(() => {});
+      openCards(lang);
+    };
+    const again = el('button', 'vbtn', 'Again'), got = el('button', 'vbtn', 'Got it'); again.type = got.type = 'button';
+    again.addEventListener('click', () => rate(false)); got.addEventListener('click', () => rate(true)); grade.append(again, got);
+    reveal.addEventListener('click', () => { back.hidden = false; grade.hidden = false; reveal.hidden = true; });
+    const study = el('button', 'link-btn', 'Study this word'); study.type = 'button'; study.addEventListener('click', () => { closeSheets(); openWord(n); });
+    card.append(back); body.append(card, reveal, grade, study);
+  });
+}
+
+/* ================= v2: sidebar, notebook, multi-verse selection, line art ================= */
+/* ---- line art: single-line ink drawings (decorative, not part of the text) ---- */
+const ART = [
+  // olive branch
+  '<path d="M18 92 C40 78 62 62 102 26"/><path d="M38 80 c-10 -2 -16 -9 -18 -16 c8 0 15 6 18 16z"/><path d="M50 72 c2 -10 8 -16 16 -18 c0 8 -6 15 -16 18z"/><path d="M62 62 c-10 -1 -17 -7 -20 -14 c9 -1 16 5 20 14z"/><path d="M74 52 c2 -10 9 -15 17 -16 c-1 8 -7 14 -17 16z"/><path d="M86 41 c-9 -2 -15 -9 -17 -16 c8 0 14 7 17 16z"/><ellipse cx="96" cy="44" rx="4" ry="5.5"/>',
+  // dove
+  '<path d="M20 70 C34 66 46 70 56 64 C64 58 68 48 78 44 C86 41 94 44 98 50 L108 48 L100 56 C96 72 80 82 62 82 C46 82 32 78 20 70z"/><path d="M56 64 C58 46 50 30 34 22 C42 40 44 54 52 66"/><circle cx="90" cy="49" r="1.4"/><path d="M70 82 L64 96 M76 81 L74 96"/>',
+  // oil lamp
+  '<path d="M22 74 C22 64 46 60 70 62 C82 63 92 66 100 70 L110 66 L104 76 C96 84 80 88 60 88 C38 88 22 84 22 74z"/><path d="M44 62 C46 56 56 54 62 58"/><path d="M106 64 C100 54 104 44 110 36 C112 46 116 54 110 64"/><path d="M40 88 L80 88"/>',
+  // wheat
+  '<path d="M60 108 C60 80 60 50 60 14"/><path d="M60 24 c-8 -4 -10 -10 -8 -16 c6 3 9 9 8 16z"/><path d="M60 24 c8 -4 10 -10 8 -16 c-6 3 -9 9 -8 16z"/><path d="M60 40 c-9 -4 -11 -11 -9 -17 c7 3 10 10 9 17z"/><path d="M60 40 c9 -4 11 -11 9 -17 c-7 3 -10 10 -9 17z"/><path d="M60 56 c-9 -4 -11 -11 -9 -17 c7 3 10 10 9 17z"/><path d="M60 56 c9 -4 11 -11 9 -17 c-7 3 -10 10 -9 17z"/><path d="M60 72 c-9 -4 -11 -11 -9 -17 c7 3 10 10 9 17z"/><path d="M60 72 c9 -4 11 -11 9 -17 c-7 3 -10 10 -9 17z"/>',
+  // fish (ichthys)
+  '<path d="M16 60 C40 30 76 30 98 60"/><path d="M16 60 C40 90 76 90 98 60"/><path d="M98 60 L112 46 M98 60 L112 74"/><circle cx="34" cy="56" r="1.6"/>',
+  // vine and grapes
+  '<path d="M14 30 C40 24 58 36 70 52 C80 66 96 70 108 64"/><path d="M40 28 c-4 -12 4 -18 14 -16 c-2 10 -8 16 -14 16z"/><circle cx="66" cy="62" r="5"/><circle cx="76" cy="62" r="5"/><circle cx="71" cy="71" r="5"/><circle cx="61" cy="71" r="5"/><circle cx="81" cy="71" r="5"/><circle cx="66" cy="80" r="5"/><circle cx="76" cy="80" r="5"/><circle cx="71" cy="89" r="5"/><path d="M92 68 c6 2 10 -2 10 -8"/>',
+  // anchor
+  '<circle cx="60" cy="20" r="7"/><path d="M60 27 L60 100"/><path d="M42 40 L78 40"/><path d="M24 76 C28 94 44 102 60 102 C76 102 92 94 96 76"/><path d="M24 76 L18 84 M24 76 L32 82 M96 76 L102 84 M96 76 L88 82"/>',
+  // sunrise over hills
+  '<path d="M10 86 C30 70 46 70 60 80 C76 68 94 66 110 84"/><path d="M36 74 A24 24 0 0 1 84 74"/><path d="M60 34 L60 42 M30 46 L36 52 M90 46 L84 52 M18 66 L26 68 M102 66 L94 68"/><path d="M10 96 L110 96"/>'
+];
+function artSVG(i, size) {
+  const NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg');
+  s.setAttribute('viewBox', '0 0 120 120'); s.setAttribute('class', 'lineart'); s.setAttribute('aria-hidden', 'true');
+  s.setAttribute('width', size); s.setAttribute('height', size);
+  s.innerHTML = ART[((i % ART.length) + ART.length) % ART.length];
+  return s;
+}
+// a small framed Renaissance painting (from the verified, modest plate collection) to fill space
+function artNode(i, h) {
+  const pool = fills.concat(plates); if (!pool.length) return artSVG(i, 64);
+  const pl = pool[((i % pool.length) + pool.length) % pool.length];
+  const f = el('figure', 'fill-art'); const img = el('img'); img.src = pl.file; img.alt = pl.title + ', by ' + pl.artist; img.loading = 'lazy'; img.style.maxHeight = h;
+  f.append(img, el('figcaption', 'fill-cap', pl.title + ' · ' + pl.artist));
+  f.addEventListener('click', e => { e.stopPropagation(); openViewer(pl); });
+  return f;
+}
+// choose the painting whose subject best matches the words on the page; none if nothing fits
+const STRONG = new Set('goliath babel bulrushes jericho ruth boaz esther ahasuerus belshazzar isaiah esaias jeremiah gethsemane emmaus cana lazarus patmos pentecost damascus transfigured samaritan prodigal caesar cæsar judas gabriel stephen zebedee manger swaddling elijah ravens juniper harp psaltery waterpots loaves manna shepherd shepherds tempter baptized moneychangers isaac moriah peniel penuel bethlehem herod magi frankincense myrrh siloam patmos thomas magdalene arimathaea mordecai haman goliath philistine sling glean gleaned reapers commandments nets draught tempest storm sepulchre risen crucified calvary golgotha'.split(' '));
+function pickArt(text, used) {
+  const t = ' ' + text.toLowerCase().replace(/[’']/g, "'").replace(/[^a-zæ' ]+/g, ' ').replace(/\s+/g, ' ') + ' ';
+  let best = null, bestS = 0;
+  fills.concat(plates).forEach(pl => {
+    if (used.has(pl.file) || (pl.book === S.code && pl.ch === S.ch)) return;
+    const tags = ART_TAGS[pl.file] || []; let sc = 0;
+    tags.forEach(tag => { if (t.includes(' ' + tag + ' ') || t.includes(' ' + tag + 's ') || t.includes(' ' + tag + "'s ")) sc += (tag.includes(' ') || STRONG.has(tag)) ? 2 : 1; });
+    if (sc < 2) return;                                  // needs real evidence, not one common word
+    if (pl.book === S.code) sc += 0.5;
+    if (sc > bestS) { bestS = sc; best = pl; }
+  });
+  return best;
+}
+function artFor(pl, h) {
+  const f = el('figure', 'fill-art'); const img = el('img'); img.src = pl.file; img.alt = pl.title + ', by ' + pl.artist; img.loading = 'lazy'; img.style.maxHeight = h;
+  f.append(img, el('figcaption', 'fill-cap', pl.title + ' · ' + pl.artist));
+  f.addEventListener('click', e => { e.stopPropagation(); openViewer(pl); });
+  return f;
+}
+function chapterSeed() { return (S.code || 'A').charCodeAt(0) + (S.code || 'A').charCodeAt(1) + (S.ch || 0) * 3; }
+// insert small drawings about every other page, and a larger one in a chapter's empty page-end
+function placeArt(L) {
+  const flow = $('#flow');
+  flow.querySelectorAll('.vign, .endart').forEach(n => n.remove());
+  $('#flow .endmark') && ($('#flow .endmark').hidden = false);
+  measure();
+  if (settings.illus === 'none') return;
+  const fr = flow.getBoundingClientRect(), colOf = x => Math.max(0, Math.floor((x - fr.left + 2) / L.step));
+  const paras = [...flow.children].filter(n => n.tagName === 'P' && (n.className === '' || n.className === 'poetry'));
+  // slots fall between verses (splitting a long paragraph's layout if needed; the words never change)
+  const verses = [...flow.querySelectorAll('.v')];
+  let target = 1, from = 0; const used = new Set(); S.artUsed = used;
+  for (let i = 0; i < verses.length - 1; i++) {
+    const rs = verses[i].getClientRects(); if (!rs.length) continue;
+    const col = colOf(rs[rs.length - 1].left);
+    if (col < target) continue;
+    const pageText = verses.slice(from, i + 1).map(x => x.textContent).join(' ');
+    const pl = pickArt(pageText, used);
+    target = col + 2; from = i + 1;
+    if (!pl) continue;
+    used.add(pl.file);
+    const v = el('div', 'vign'); v.appendChild(artFor(pl, '9em'));
+    const span = verses[i], para = span.closest('p'), next = verses[i + 1];
+    if (next.closest('p') !== para) para.after(v);
+    else { const rest = para.cloneNode(false); let n = span.nextSibling; while (n) { const nx = n.nextSibling; rest.appendChild(n); n = nx; } para.after(v); v.after(rest); }
+  }
+  S.endText = verses.slice(Math.max(from, verses.length - 8)).map(x => x.textContent).join(' ');
+  measure();
+  const end = flow.querySelector('.endmark'); if (!end) return;
+  const r = end.getBoundingClientRect(), colH = L.ph - L.mt - L.mb, usedH = r.bottom - fr.top, remain = colH - usedH;
+  if (remain > colH * 0.33) {
+    const pl = pickArt(S.endText, used);
+    if (!pl) return;
+    used.add(pl.file);
+    const a = el('div', 'endart'); a.style.height = Math.max(80, remain - 28) + 'px';
+    a.appendChild(artFor(pl, Math.max(70, remain - 70) + 'px')); end.hidden = true; end.before(a);
+    measure();
+    if (S.pages > 1 && colOf(a.getBoundingClientRect().left) !== colOf(r.left)) { a.remove(); end.hidden = false; measure(); }
+  }
+}
+
+/* ---- sidebar ---- */
+const SIDEW = 380;
+S.sideOpen = store.get('sideOpen', true); S.sideTab = 'find';
+const docked = () => window.innerWidth >= 1100;
+function sideW() { return docked() && S.sideOpen ? SIDEW + 18 : 0; }
+function setSideOpen(open) {
+  S.sideOpen = open; store.set('sideOpen', open);
+  const side = $('#side'); side.classList.toggle('open', open);
+  document.body.classList.toggle('side-docked', docked() && open);
+  if (S.code && !$('#stage').hidden) relayout({ verse: anchorVerse() });
+}
+function showSide(tab, node) {
+  S.sideTab = tab;
+  document.querySelectorAll('#side [data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+  const body = $('#sideBody'); body.replaceChildren();
+  if (node) body.appendChild(node);
+  else if (tab === 'find') return openFind();
+  else if (tab === 'marks') { body.appendChild($('#marksContent')); renderMarksTabs(); renderMarkList(); $('#marksStatus').textContent = marksStatusText(); }
+  else if (tab === 'study') { if (PST.length) return renderStudy(); body.appendChild(el('p', 'hint side-empty', 'Tap a verse, then Study, to see its original words, people, places and cross-references.')); }
+  else if (tab === 'notebook') renderNotebook(body);
+  body.scrollTop = 0;
+  if (!S.sideOpen) setSideOpen(true);
+}
+$('#side').querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => showSide(b.dataset.tab)));
+$('#sideClose').addEventListener('click', () => setSideOpen(false));
+$('#sideBtn').addEventListener('click', () => setSideOpen(!S.sideOpen));
+window.addEventListener('resize', () => document.body.classList.toggle('side-docked', docked() && S.sideOpen));
+
+// study views, Find, Library pages and notes all open in the sidebar
+function openPanel(kicker, title, build) {
+  const p = el('div', 'side-panel'); const head = el('div', 'panel-head'), t = el('div');
+  t.append(el('div', 'kicker', kicker), el('h2', null, title)); head.appendChild(t); p.appendChild(head); build(p);
+  showSide('study', p);
+}
+function closePanel() { if (!docked()) setSideOpen(false); if (typeof PST !== 'undefined') PST.length = 0; }
+function sheetPage(title, build) {
+  const wrap = el('div', 'side-page'); wrap.appendChild(el('h2', 'side-h', title)); const body = el('div'); wrap.appendChild(body); build(body);
+  showSide(/^(Find|Topics)/.test(title) || $('#side .side-tabs [aria-selected="true"]')?.dataset.tab === 'find' && title !== 'Reading plan' && title !== 'Timeline' && title !== 'Map' && title !== 'Word flashcards' ? 'find' : 'library', wrap);
+}
+// library items open in the sidebar
+document.querySelectorAll('[data-lib]').forEach(b => { const c = b.cloneNode(true); b.replaceWith(c); });
+document.querySelectorAll('[data-lib]').forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.lib; closeSheets();
+  if (k === 'marks') showSide('marks'); else if (k === 'find') showSide('find'); else if (k === 'settings') $('#setBtn').click();
+  else if (k === 'report') location.hash = 'fidelity';
+  else if (k === 'plan') openPlan(); else if (k === 'timeline') openTimeline(); else if (k === 'map') openMap(); else if (k === 'cards') openCards();
+}));
+{ const fb = $('#findBtn'), c = fb.cloneNode(true); fb.replaceWith(c); c.addEventListener('click', () => showSide('find')); }
+function refreshMarksUI() {
+  if (S.sideTab === 'marks') { renderMarksTabs(); renderMarkList(); }
+  if (S.sideTab === 'notebook' && !NB.editing) renderNotebook($('#sideBody'));
+  $('#marksStatus').textContent = marksStatusText();
+  if (S.selSet.size) updateVerseBar();
+}
+
+/* ---- selecting up to 20 verses ---- */
+S.selSet = new Set();
+const MAXSEL = 20;
+{ const f = $('#flow'), c = f.cloneNode(false); f.replaceWith(c); }
+$('#flow').addEventListener('click', e => {
+  if (e.target.closest('button')) return;
+  const span = e.target.closest('.v'); if (!span) return;
+  const sel = window.getSelection && String(window.getSelection()); if (sel && sel.trim()) return;
+  const v = +span.dataset.v;
+  if (S.selSet.has(v)) S.selSet.delete(v);
+  else if (S.selSet.size >= MAXSEL) { toast('You can select up to ' + MAXSEL + ' verses at a time.'); return; }
+  else S.selSet.add(v);
+  markSelection();
+});
+function markSelection() {
+  $('#flow').querySelectorAll('.v').forEach(s => s.classList.toggle('sel', S.selSet.has(+s.dataset.v)));
+  if (!S.selSet.size) { $('#vbar').hidden = true; S.sel = null; return; }
+  S.sel = Math.min(...S.selSet); $('#vbar').hidden = false; updateVerseBar();
+}
+function selectVerse(v) { S.selSet = new Set([v]); markSelection(); }
+function closeVerseBar() { S.selSet = new Set(); S.sel = null; $('#flow').querySelectorAll('.v.sel').forEach(s => s.classList.remove('sel')); $('#vbar').hidden = true; }
+const selRefs = () => [...S.selSet].sort((a, b) => a - b).map(v => refOf(S.code, S.ch, v));
+function selLabel() {
+  const vs = [...S.selSet].sort((a, b) => a - b), parts = [];
+  for (let i = 0; i < vs.length; i++) { let j = i; while (j + 1 < vs.length && vs[j + 1] === vs[j] + 1) j++; parts.push(i === j ? '' + vs[i] : vs[i] + '–' + vs[j]); i = j; }
+  return S.meta.name + ' ' + S.ch + ':' + parts.join(', ') + (vs.length > 1 ? '  ·  ' + vs.length + ' verses' : '');
+}
+function updateVerseBar() {
+  if (!S.selSet.size) return;
+  const refs = selRefs(), ms = refs.map(r => M.map.get(r) || {});
+  $('#vbarRef').textContent = selLabel();
+  const sameHl = ms.every(m => (m.hl || '') === (ms[0].hl || '')) ? (ms[0].hl || '') : null;
+  document.querySelectorAll('#vbar [data-hl]').forEach(b => b.setAttribute('aria-pressed', String(sameHl === b.dataset.hl)));
+  const allBm = ms.every(m => m.bm);
+  $('#vbarBm').setAttribute('aria-pressed', String(allBm));
+  $('#vbarBmLabel').textContent = allBm ? 'Bookmarked' : 'Bookmark';
+  $('#vbarNoteLabel').textContent = refs.length > 1 ? 'Add to notebook' : (ms[0].note ? 'Edit note' : 'Note');
+  const first = Math.min(...S.selSet), links = $('#vlinks'); links.replaceChildren(el('span', null, 'Read on YouVersion:'));
+  [['NIV', 111], ['NLT', 116]].forEach(([abbr, id]) => { const a = el('a', null, abbr); a.href = 'https://www.bible.com/bible/' + id + '/' + S.code + '.' + S.ch + '.' + first + '.' + abbr; a.target = '_blank'; a.rel = 'noopener'; links.appendChild(a); });
+  const off = !M.col; document.querySelectorAll('#vbar .sw, #vbarBm').forEach(b => b.disabled = off);
+  const msg = $('#vbarMsg'); msg.hidden = !off; msg.textContent = off ? marksStatusText() : '';
+}
+// the verse bar's buttons act on every selected verse
+['#vbarBm', '#vbarNote', '#vbarStudy', '#vbarClose'].concat([...document.querySelectorAll('#vbar [data-hl]')].map((b, i) => b)).forEach(x => {
+  const b = typeof x === 'string' ? $(x) : x; const c = b.cloneNode(true); b.replaceWith(c);
+});
+document.querySelectorAll('#vbar [data-hl]').forEach(b => b.addEventListener('click', () => {
+  const refs = selRefs(); refs.forEach(r => saveMark(r, { hl: b.dataset.hl || null }, true)); applyMarks(true); refreshMarksUI();
+}));
+$('#vbarBm').addEventListener('click', () => {
+  const refs = selRefs(), target = !refs.every(r => (M.map.get(r) || {}).bm);
+  refs.forEach(r => saveMark(r, { bm: target }, true)); applyMarks(true); refreshMarksUI();
+});
+$('#vbarNote').addEventListener('click', () => {
+  const refs = selRefs();
+  if (refs.length === 1) openNote(refs[0]); else { showSide('notebook'); editEntry(null, refs); }
+});
+$('#vbarStudy').addEventListener('click', () => { const v = Math.min(...S.selSet); closeVerseBar(); openStudy(S.code, S.ch, v); });
+$('#vbarClose').addEventListener('click', closeVerseBar);
+
+/* ---- notebook: a private journal linked to verses ---- */
+const NB = { editing: null };
+function journalList() { return [...M.journal.entries()].sort((a, b) => (b[1].updated || '').localeCompare(a[1].updated || '')); }
+function renderNotebook(body) {
+  NB.editing = null; body.replaceChildren();
+  const top = el('div', 'nb-top'); const add = el('button', 'btn', 'New entry'); add.type = 'button'; add.addEventListener('click', () => editEntry(null, selRefs()));
+  const q = el('input', 'marks-search'); q.type = 'search'; q.id = 'nbQ'; q.placeholder = 'Search your journal'; q.setAttribute('aria-label', 'Search your journal');
+  top.append(add); body.append(el('h2', 'side-h', 'Notebook'), top, q);
+  if (!M.col) body.appendChild(el('p', 'hint', marksStatusText()));
+  const list = el('div', 'nb-list'); body.appendChild(list);
+  const draw = () => {
+    list.replaceChildren(); const s = q.value.toLowerCase();
+    const items = journalList().filter(([, e]) => !s || (e.title + ' ' + e.body).toLowerCase().includes(s));
+    if (!items.length) list.appendChild(el('p', 'marks-empty', s ? 'Nothing matches that search.' : 'No entries yet. Write your first one, or select verses and tap “Add to notebook”.'));
+    items.forEach(([id, e]) => {
+      const b = el('button', 'nb-item'); b.type = 'button';
+      b.append(el('b', null, e.title || 'Untitled'), el('span', 'nb-date', new Date(e.updated || e.created).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) + (e.refs && e.refs.length ? ' · ' + e.refs.length + ' verse' + (e.refs.length > 1 ? 's' : '') : '')),
+        el('span', null, (e.body || '').slice(0, 140)));
+      b.addEventListener('click', () => editEntry(id)); list.appendChild(b);
+    });
+  };
+  q.addEventListener('input', draw); draw();
+  const notes = sortedMarks().filter(([, m]) => m.note);
+  const det = el('details', 'dict'); det.appendChild(el('summary', null, 'Your verse notes · ' + notes.length));
+  notes.forEach(([ref, m]) => { const row = el('div', 'tv'); row.appendChild(refLink(ref)); row.appendChild(el('span', 'tv-t', m.note)); det.appendChild(row); });
+  if (!notes.length) det.appendChild(el('p', 'hint', 'Notes you write on single verses appear here too.'));
+  body.appendChild(det);
+}
+function editEntry(id, addRefs) {
+  const body = $('#sideBody'); body.replaceChildren(); NB.editing = id || 'new';
+  const e = id ? Object.assign({}, M.journal.get(id)) : { title: '', body: '', refs: [], created: new Date().toISOString() };
+  e.refs = [...new Set([...(e.refs || []), ...(addRefs || [])])];
+  const back = el('button', 'st-back', '← Notebook'); back.type = 'button'; back.addEventListener('click', () => renderNotebook(body));
+  const title = el('input', 'nb-title'); title.id = 'nbTitle'; title.placeholder = 'Title'; title.value = e.title || ''; title.setAttribute('aria-label', 'Entry title');
+  const ta = el('textarea', 'note-ta nb-body'); ta.id = 'nbBody'; ta.placeholder = 'Write freely: prayers, reflections, what you are learning…'; ta.value = e.body || ''; ta.setAttribute('aria-label', 'Journal entry');
+  const refsBox = el('div', 'chips');
+  const drawRefs = () => {
+    refsBox.replaceChildren();
+    e.refs.forEach(r => { const c = el('span', 'chip'); c.appendChild(refLink(r)); const x = el('button', 'reflink', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Remove ' + refText(r)); x.addEventListener('click', () => { e.refs = e.refs.filter(y => y !== r); drawRefs(); }); c.appendChild(x); refsBox.appendChild(c); });
+    if (!e.refs.length) refsBox.appendChild(el('span', 'hint', 'No linked verses. Select verses in the text, then add them here.'));
+  };
+  drawRefs();
+  const addSel = el('button', 'vbtn', 'Add selected verses'); addSel.type = 'button';
+  addSel.addEventListener('click', () => { const r = selRefs(); if (!r.length) { toast('Select verses in the text first (up to ' + MAXSEL + ').'); return; } e.refs = [...new Set([...e.refs, ...r])]; drawRefs(); });
+  const row = el('div', 'note-row'), save = el('button', 'btn', 'Save'), del = el('button', 'link-btn', 'Delete entry'), st = el('span', 'hint');
+  save.type = del.type = 'button'; del.hidden = !id;
+  save.addEventListener('click', async () => {
+    if (!M.col) { st.textContent = marksStatusText(); return; }
+    const now = new Date().toISOString(), jid = id || 'j_' + Date.now();
+    const doc = { kind: 'journal', title: title.value.trim().slice(0, 200), body: ta.value.slice(0, 50000), refs: e.refs.slice(0, 100), created: e.created || now, updated: now };
+    save.disabled = true;
+    try { await M.col.doc(jid).set(doc); M.journal.set(jid, doc); id = jid; NB.editing = jid; del.hidden = false; st.textContent = 'Saved.'; }
+    catch (err) { st.textContent = err && err.code === 'quota_exceeded' ? 'Storage is full. Delete some old entries.' : 'Could not save. Check your connection and try again.'; }
+    save.disabled = false;
+  });
+  let confirm = false;
+  del.addEventListener('click', async () => {
+    if (!confirm) { confirm = true; del.textContent = 'Tap again to delete'; return; }
+    try { await M.col.doc(id).delete(); M.journal.delete(id); renderNotebook(body); } catch (err) { st.textContent = 'Could not delete. Try again.'; }
+  });
+  row.append(save, del, st);
+  body.append(back, el('h2', 'side-h', id ? 'Journal entry' : 'New entry'), title, ta, el('p', 'plan-h', 'Linked verses'), refsBox, addSel, row,
+    el('p', 'explain', 'Kept privately. Your journal never changes the Bible text.'));
+  if (!S.sideOpen) setSideOpen(true);
+  setTimeout(() => (id ? ta : title).focus(), 60);
+}
+
+/* ---- start-up for v2 ---- */
+document.body.classList.toggle('side-docked', docked() && S.sideOpen);
+$('#side').classList.toggle('open', S.sideOpen);
+
+/* ---------- routing ---------- */
+async function route() {
+  closeSheets();
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h === 'fidelity') return renderFidelity();
+  const atEnd = pendingAtEnd; pendingAtEnd = false;
+  const m = /^([1-3]?[A-Z]{2,3})-(\d+)(?:-(\d+))?$/.exec(h);
+  if (m) {
+    const b = manifest.books.find(x => x.code === m[1]), ch = +m[2];
+    if (b && ch >= 1 && ch <= b.chapters.length) return renderChapter(b.code, ch, m[3] ? { verse: +m[3], flash: true } : { atEnd });
+  }
+  const last = store.get('last', 'GEN-1'), lm = /^([1-3]?[A-Z]{2,3})-(\d+)$/.exec(last);
+  const b = lm && manifest.books.find(x => x.code === lm[1]);
+  if (b && +lm[2] <= b.chapters.length) return renderChapter(b.code, +lm[2], { verse: store.get('lastVerse', 1) });
+  return renderChapter('GEN', 1);
+}
+$('#brand').addEventListener('click', e => { e.preventDefault(); if (S.code) go(S.code, S.ch); else route(); });
+window.addEventListener('hashchange', route);
+
+(async function start() {
+  applySettings();
+  // the book list: retried a few times, since phones sometimes drop the first request
+  for (let tryNo = 0; tryNo < 4 && !manifest; tryNo++) {
+    try { const r = await fetch(new URL('data/manifest.json', location.href), { cache: tryNo ? 'reload' : 'default' }); if (!r.ok) throw new Error('HTTP ' + r.status); manifest = await r.json(); }
+    catch (e) { if (tryNo < 3) { showStatus('Opening SOG… (trying again)'); await new Promise(res => setTimeout(res, 800 * (tryNo + 1))); } }
+  }
+  if (!manifest) {
+    showStatus('SOG could not load its book list. Check your connection, then try again.');
+    const btn = el('button', 'btn', 'Try again'); btn.type = 'button'; btn.style.marginTop = '1rem'; btn.addEventListener('click', () => location.reload());
+    $('#status').appendChild(el('br')); $('#status').appendChild(btn); return;
+  }
+  try { plates = await (await fetch('data/plates.json')).json(); } catch (e) { plates = []; }
+  try { fills = await (await fetch('data/fill.json')).json(); } catch (e) { fills = []; }
+  try { ART_TAGS = await (await fetch('data/art_tags.json')).json(); } catch (e) { ART_TAGS = {}; }
+  startedWithHash = !!location.hash;
+  route();
+  initMarks();
+  if (S.sideOpen) showSide('find');
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+[
+ {
+  "id": "bsb",
+  "name": "Berean Standard Bible",
+  "edition": "Current publisher edition",
+  "verses": 31086,
+  "sources": [
+   "Publisher’s formatted edition (bereanbible.com), used as the base",
+   "Publisher’s plain-text edition (bereanbible.com)",
+   "CrossWire BSB module, built from the publisher’s files",
+   "eBible.org copy: an older edition, kept for comparison only"
+  ],
+  "result": "866 spaces after dashes and 70 quotation marks or ellipses removed where the publisher’s plain edition and CrossWire agree against the formatted edition. Words were never changed. The publisher’s brackets around words found in only some manuscripts are kept.",
+  "notes": [
+   "31,086 verses: the BSB leaves about 16 verses out of its main text, following the oldest manuscripts. Daily Crumb marks each place.",
+   "Section headings are the publisher’s, shown in grey; they are not part of the Bible text.",
+   "135 verses in Numbers’ census lists are cut short in the CrossWire copy; both publisher files agree with the text used."
+  ],
+  "disputed": []
+ },
+ {
+  "id": "web",
+  "name": "World English Bible",
+  "edition": "Protestant edition",
+  "verses": 31103,
+  "sources": [
+   "eBible.org (the WEB’s own publisher): formatted edition, signature verified",
+   "eBible.org verse-per-line edition, signature verified"
+  ],
+  "result": "No wording differences between the publisher’s two editions. 25 verses differ only in where headings are printed (Psalm 119’s Hebrew letters, Song of Solomon’s speaker labels).",
+  "notes": [
+   "The WEB has one publisher, so its two editions are compared with each other rather than with an outside copy."
+  ],
+  "disputed": []
+ },
+ {
+  "id": "asv",
+  "name": "American Standard Version",
+  "edition": "1901",
+  "verses": 31102,
+  "sources": [
+   "eBible.org formatted edition (signature verified), used as the base",
+   "eBible.org verse-per-line edition (signature verified)",
+   "CrossWire ASV module (made from eBible’s text, so not fully independent)"
+  ],
+  "result": "Three verses differ and are marked disputed. Nothing was changed: a single other source never outvotes the base.",
+  "notes": [
+   "16 verses, such as Matthew 17:21, are printed by the ASV only in its footnotes; Daily Crumb marks each place."
+  ],
+  "disputed": [
+   [
+    "Song of Solomon 1:5",
+    "O ye daughters (eBible) · Oh ye daughters (CrossWire)"
+   ],
+   [
+    "Song of Solomon 8:10",
+    "towers thereof: Then (eBible) · towers thereof Then (CrossWire)"
+   ],
+   [
+    "Acts 4:28",
+    "thy counsel (eBible) · thy council (CrossWire)"
+   ]
+  ]
+ },
+ {
+  "id": "ylt",
+  "name": "Young’s Literal Translation",
+  "edition": "1898",
+  "verses": 31102,
+  "sources": [
+   "eBible.org formatted edition (signature verified), used as the base",
+   "eBible.org verse-per-line edition (signature verified)",
+   "CrossWire YLT module (a separate 2006 transcription)"
+  ],
+  "result": "Differences are typographic only (Young’s old-style quotation marks and double hyphens), except: 2 Chronicles 7:8 “solomon” corrected to “Solomon” as a clear typo (approved by Theo), and 1 John 5:7–8 marked disputed over brackets.",
+  "notes": [
+   "Words the translator supplied are printed in square brackets, as in the signed eBible edition; CrossWire marks the same words in italics."
+  ],
+  "disputed": [
+   [
+    "1 John 5:7–8",
+    "Part of the verses in brackets (eBible) · without brackets (CrossWire)"
+   ]
+  ]
+ }
+]

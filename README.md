@@ -1,0 +1,15 @@
+# SOG
+
+A Bible reading and study app built by Theo Buenaflor.
+
+The Bible text is reproduced exactly from published sources and checked word for word; see the Fidelity Report inside the app (Library → Fidelity report).
+
+## Sources and credits
+- **King James Version (1769)**, **American Standard Version (1901)**, **Young's Literal Translation (1898)**, **World English Bible**: public domain (eBible.org, CrossWire, Project Gutenberg).
+- **Berean Standard Bible**: public domain, dedicated by its publisher (bereanbible.com).
+- **Strong's lexicon data**: Open Scriptures, CC BY-SA. **Strong's dictionaries, Easton's, Smith's, Hitchcock's, Nave's Topical Bible, Treasury of Scripture Knowledge**: public domain (CrossWire).
+- **People, places and events**: Theographic Bible Metadata, CC BY-SA 4.0 (with OpenBible.info locations).
+- **Map outline**: Natural Earth, public domain.
+- **Paintings**: Old Master works in the public domain, via Wikimedia Commons; each painting's source is listed in the Fidelity Report.
+
+Study data derived from CC BY-SA sources remains available under CC BY-SA 4.0.
