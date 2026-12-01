@@ -469,6 +469,11 @@ details.dict { margin-top: .7rem; } .dict-p { font-family: var(--font-text); fon
 .map .sea { fill: color-mix(in srgb, #2b4656 38%, var(--paper)); } .map .land { fill: color-mix(in srgb, var(--ink) 12%, var(--paper)); stroke: color-mix(in srgb, var(--ink) 25%, var(--paper)); stroke-width: .6; }
 .map .pin { fill: var(--gilt); opacity: .75; cursor: pointer; } .map .pin.focus { opacity: 1; stroke: var(--ink); stroke-width: 1; }
 .map .pin-l { fill: var(--ink); font: 600 11px var(--font-ui); }
+.map.sat .pin { fill: #F4C774; opacity: .95; stroke: rgba(0,0,0,.55); stroke-width: .6; } .map.sat .pin.focus { stroke: #fff; stroke-width: 1.4; }
+.map.sat .pin-l { fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.75); stroke-width: 3px; }
+.map-seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; padding: 2px; margin: .2rem 0 .5rem; }
+.map-seg button { background: none; border: 0; border-radius: 999px; padding: .35rem .9rem; color: var(--ink-soft); font: 500 .82rem var(--font-ui); cursor: pointer; }
+.map-seg button[aria-pressed="true"] { background: var(--gilt); color: #141210; }
 .tv { display: grid; gap: .1rem; padding: .45rem 0; border-top: 1px solid color-mix(in srgb, var(--rule) 55%, transparent); }
 .tv .reflink { justify-self: start; font-size: .82rem; } .tv-t { font-family: var(--font-text); font-size: 1.02rem; line-height: 1.45; }
 .why { font-size: .78rem; color: var(--ink-soft); font-style: italic; }
@@ -1799,6 +1804,7 @@ async function openDict(key) {
 }
 
 /* ---------- map ---------- */
+const SAT = { src: 'data/study/sat.jpg', box: [24, 22, 52, 42] };
 async function mapSVG(points, focus) {
   const land = await getJSON(SD + 'geo_land.json'); const [x0, y0, x1, y1] = land.box;
   let bx = [x0, y0, x1, y1];
@@ -1808,7 +1814,14 @@ async function mapSVG(points, focus) {
   const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('class', 'map'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Map');
   const sea = document.createElementNS(NS, 'rect'); sea.setAttribute('width', W); sea.setAttribute('height', H); sea.setAttribute('class', 'sea'); svg.appendChild(sea);
-  land.paths.forEach(path => { const e = document.createElementNS(NS, 'path'); e.setAttribute('d', 'M' + path.map(q => X(q[0]) + ',' + Y(q[1])).join('L') + 'Z'); e.setAttribute('class', 'land'); svg.appendChild(e); });
+  const sat = settings.mapStyle === 'sat';
+  if (sat) {   // satellite photo, aligned to the same coordinates as the outline map
+    svg.classList.add('sat'); const img = document.createElementNS(NS, 'image');
+    img.setAttribute('href', SAT.src); img.setAttribute('preserveAspectRatio', 'none');
+    img.setAttribute('x', X(SAT.box[0])); img.setAttribute('y', Y(SAT.box[3]));
+    img.setAttribute('width', (X(SAT.box[2]) - X(SAT.box[0])).toFixed(1)); img.setAttribute('height', (Y(SAT.box[1]) - Y(SAT.box[3])).toFixed(1));
+    svg.appendChild(img);
+  } else land.paths.forEach(path => { const e = document.createElementNS(NS, 'path'); e.setAttribute('d', 'M' + path.map(q => X(q[0]) + ',' + Y(q[1])).join('L') + 'Z'); e.setAttribute('class', 'land'); svg.appendChild(e); });
   points.forEach(pt => {
     if (pt.lat == null) return;
     const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', X(pt.lon)); c.setAttribute('cy', Y(pt.lat)); c.setAttribute('r', focus ? 5 : 2.6);
@@ -2041,10 +2054,17 @@ async function openMap() {
   const places = await getJSON(SD + 'places.json');
   const pts = Object.entries(places).filter(([, p]) => p.lat != null).map(([id, p]) => ({ id, lat: p.lat, lon: p.lon, n: p.n }));
   const svg = await mapSVG(pts, null);
+  const credit = () => settings.mapStyle === 'sat'
+    ? ' Satellite image: “Near east satellite image”, Wikimedia Commons, CC BY-SA 4.0.' : '';
   sheetPage('Map', body => {
+    const seg = el('div', 'map-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Map style');
+    [['color', 'Colour'], ['sat', 'Satellite']].forEach(([k, l]) => { const b = el('button', null, l); b.type = 'button';
+      b.setAttribute('aria-pressed', String((settings.mapStyle || 'color') === k));
+      b.addEventListener('click', () => { if ((settings.mapStyle || 'color') === k) return; settings.mapStyle = k; store.set('settings', settings); openMap(); });
+      seg.appendChild(b); });
     const inp = el('input', 'marks-search'); inp.type = 'search'; inp.id = 'mapQ'; inp.placeholder = 'Find a place, e.g. Bethel'; inp.setAttribute('aria-label', 'Find a place');
     const res = el('div', 'chips');
-    body.append(inp, res, svg, el('p', 'hint', pts.length + ' places. Tap a dot, or search. Locations from OpenBible.info via Theographic (CC BY-SA 4.0); many are uncertain.'));
+    body.append(seg, inp, res, svg, el('p', 'hint', pts.length + ' places. Tap a dot, or search. Locations from OpenBible.info via Theographic (CC BY-SA 4.0); many are uncertain.' + credit()));
     inp.addEventListener('input', () => {
       res.replaceChildren(); const q = inp.value.toLowerCase(); if (q.length < 2) return;
       pts.filter(p => p.n.toLowerCase().includes(q)).slice(0, 12).forEach(p => res.appendChild(chip(p.n, null, () => { closeSheets(); openPlace(p.id); })));
