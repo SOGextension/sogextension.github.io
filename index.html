@@ -664,6 +664,7 @@ body.side-docked .vbar { left: calc(50% - 199px); }
       <button type="button" data-lib="cards"><b>Word flashcards</b><span>Learn Greek and Hebrew words</span></button>
       <button type="button" data-lib="report"><b>Fidelity report</b><span>How the text is proven exact</span></button>
       <button type="button" data-lib="settings"><b>Settings</b><span>Translation, appearance, text size</span></button>
+      <button type="button" id="aboutBtn"><b>About &amp; policies</b><span>Purpose, privacy and sources</span></button>
       <button type="button" id="tourBtn"><b>Take the tour</b><span>A one-minute guide to SOG</span></button>
       <button type="button" id="installBtn" hidden><b>Add to Home Screen</b><span>Open SOG like an app</span></button>
     </div>
@@ -2409,14 +2410,43 @@ window.addEventListener('hashchange', route);
 </script>
 
 <div id="hello" hidden role="dialog" aria-modal="true" aria-labelledby="helloT">
-  <form id="helloCard">
-    <div class="hello-brand">S<i>O</i>G</div>
-    <h2 id="helloT">Welcome</h2>
-    <p>What should we call you?</p>
-    <input id="helloName" type="text" maxlength="40" autocomplete="given-name" placeholder="Your name" required>
-    <button type="submit">Continue</button>
-    <small>Your name stays on this device. No email or password needed.</small>
-  </form>
+  <div id="helloCard">
+    <div class="hello-dots"><i></i><i></i><i></i></div>
+    <section data-p="intro">
+      <div class="hello-brand">S<i>O</i>G</div>
+      <h2 id="helloT">Welcome to SOG</h2>
+      <p class="lead">A companion to help you read your Bible more.</p>
+      <div class="hello-body">
+        <p>SOG was made by <b>Theo Buenaflor</b> for one purpose: to make reading, marking and studying Scripture simple and beautiful, every day.</p>
+        <p>It is not a new Bible. Every verse is shown exactly as its translation was published, word for word, and checked against several independent copies.</p>
+        <p>Around the text, SOG adds tools to help you go deeper: notes, highlights, a journal, word studies in Greek and Hebrew, people, places, topics and maps.</p>
+      </div>
+      <button type="button" data-go="policy">Continue</button>
+    </section>
+    <section data-p="policy" hidden>
+      <h2>Policies</h2>
+      <p class="lead">Please read these short points.</p>
+      <div class="hello-body policy" id="policyText"></div>
+      <label class="agree"><input type="checkbox" id="agreeBox"> I have read and agree to these policies.</label>
+      <div class="hello-row"><button type="button" class="ghost" data-go="intro">Back</button><button type="button" id="agreeGo" data-go="name" disabled>I agree</button></div>
+    </section>
+    <section data-p="name" hidden>
+      <form id="helloForm">
+        <h2>What should we call you?</h2>
+        <p class="lead">Just your first name. No email or password.</p>
+        <input id="helloName" type="text" maxlength="40" autocomplete="given-name" placeholder="Your name" required>
+        <button type="submit">Start reading</button>
+        <small>Your name stays on this device.</small>
+      </form>
+    </section>
+  </div>
+</div>
+<div class="sheet" id="aboutSheet" hidden role="dialog" aria-modal="true" aria-labelledby="aboutT">
+  <div class="sheet-panel about-panel">
+    <div class="about-head"><h2 id="aboutT">About &amp; policies</h2><button type="button" id="aboutX" aria-label="Close">✕</button></div>
+    <p><b>SOG</b> is a companion to help you read your Bible more, made by Theo Buenaflor. It is not a new Bible: every verse is shown exactly as its translation was published.</p>
+    <div id="policyText2" class="policy"></div>
+  </div>
 </div>
 <div id="tourRing" hidden></div>
 <div id="tourCard" hidden role="dialog" aria-live="polite">
@@ -2442,6 +2472,25 @@ window.addEventListener('hashchange', route);
 .tour-row{display:flex;align-items:center;gap:8px}.tour-row span{flex:1}
 .tour-row button{border:0;border-radius:8px;padding:8px 14px;font:600 14px system-ui,sans-serif;cursor:pointer;background:none;color:var(--ink-soft)}
 #tourNext{background:var(--gilt);color:#141210}
+
+#helloCard{width:min(420px,100%);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;overflow:hidden}
+#helloCard section{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#helloCard section[hidden]{display:none}
+#helloCard .lead{margin:0 0 14px;color:var(--ink-soft)}
+.hello-body{text-align:left;overflow:auto;min-height:0;font-size:14px;line-height:1.55;padding-right:4px}
+.hello-body p{margin:0 0 10px;color:var(--ink)}
+.policy h3{font:600 13px system-ui,sans-serif;letter-spacing:.02em;margin:12px 0 4px;color:var(--gilt)}
+.policy p{margin:0 0 8px;color:var(--ink-soft);font-size:13.5px;line-height:1.55}
+.hello-dots{display:flex;gap:6px;justify-content:center;margin:-8px 0 14px}.hello-dots i{width:6px;height:6px;border-radius:50%;background:var(--rule)}.hello-dots i.on{background:var(--gilt)}
+.agree{display:flex;gap:10px;align-items:flex-start;text-align:left;margin:14px 0 0;font-size:14px;cursor:pointer}
+.agree input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--gilt);flex:none}
+.hello-row{display:flex;gap:10px}.hello-row button{flex:1}
+#helloCard button:disabled{opacity:.4;cursor:default}
+#helloCard button.ghost{background:none;color:var(--ink-soft);border:1px solid var(--rule)}
+#aboutSheet{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(8,7,6,.7)}
+.about-panel{width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;background:var(--paper-2);color:var(--ink);border:1px solid var(--rule);border-radius:16px;padding:20px 22px;font:14px/1.55 system-ui,sans-serif}
+.about-head{display:flex;align-items:center;justify-content:space-between}.about-head h2{margin:0;font:500 24px var(--font-display, Georgia, serif)}
+.about-head button{background:none;border:0;color:var(--ink-soft);font-size:18px;cursor:pointer;padding:6px}
 #hiToast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translateX(-50%);z-index:70;background:var(--paper-2);color:var(--ink);border:1px solid var(--rule);
  border-radius:999px;padding:8px 18px;font:14px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:opacity .5s}
 </style>
@@ -2488,12 +2537,25 @@ window.addEventListener('hashchange', route);
   function whenReady(f, n = 0) { const st = $('#stage'); if ((st && !st.hidden && document.querySelector('#stage .v')) || n > 60) setTimeout(f, 400); else setTimeout(() => whenReady(f, n + 1), 250); }
   function greet(name) { const t = $('#hiToast'); t.textContent = 'Welcome back, ' + name; t.hidden = false; setTimeout(() => { t.style.opacity = 0; setTimeout(() => t.hidden = true, 600); }, 2600); }
   window.SOG_TOUR_PENDING = !ls.get(DONE);
+  const AGREED = 'sog.agreed.v1';
+  const POLICY = "<h3>1. Purpose</h3><p>SOG is a reading and study aid. It helps you read Scripture; it does not replace your Bible, and it is not affiliated with any church, publisher or Bible society.</p>\n<h3>2. Scripture is never changed</h3><p>Bible text is shown exactly as each translation was published. SOG does not edit, reword or paraphrase any verse. How each text was checked is set out in the Fidelity report (☰ menu).</p>\n<h3>3. Study notes</h3><p>Word meanings, dictionary entries, topics and cross-references come from public reference works, many written in the 1800s. They reflect their authors' understanding, not the voice of Scripture itself. Read them with discernment.</p>\n<h3>4. Your privacy</h3><p>There are no accounts. Your name, notes, highlights, bookmarks and journal are saved only in this browser on this device. SOG does not upload them, sell them or share them, and there are no ads or tracking.</p>\n<p>Like any website, the site host (GitHub Pages) and the font service (Google Fonts) receive your device's internet address when the page loads. NIV and NLT links open YouVersion, which has its own policies.</p>\n<h3>5. Keeping your notes</h3><p>Because your notes live on your device, clearing your browser data or changing phones will remove them. Use the backup buttons in Your marks to keep a copy.</p>\n<h3>6. Sources and credits</h3><p>Translations are in the public domain. Study data includes works under the CC BY-SA licence (Theographic, Open Scriptures). Paintings are public-domain Old Master works; each is credited in the Fidelity report.</p>\n<h3>7. Use</h3><p>SOG is free for personal use. It is provided as it is, without guarantees, and may change over time. Using SOG means you accept these points.</p>";
+  $('#policyText').innerHTML = POLICY; $('#policyText2').innerHTML = POLICY;
+  const pages = ['intro', 'policy', 'name'];
+  function page(n) { document.querySelectorAll('#helloCard section').forEach(x => x.hidden = x.dataset.p !== n);
+    document.querySelectorAll('.hello-dots i').forEach((d, k) => d.classList.toggle('on', k === pages.indexOf(n)));
+    if (n === 'name') setTimeout(() => $('#helloName').focus(), 150); }
+  document.querySelectorAll('#helloCard [data-go]').forEach(b => b.addEventListener('click', () => { if (b.id === 'agreeGo') { ls.set(AGREED, new Date().toISOString()); if (ls.get(NAME)) return finish(); } page(b.dataset.go); }));
+  $('#agreeBox').addEventListener('change', e => $('#agreeGo').disabled = !e.target.checked);
+  function finish() { $('#hello').hidden = true; if (window.SOG_TOUR_PENDING) whenReady(startTour); }
+  $('#helloForm').addEventListener('submit', e => { e.preventDefault(); const v = $('#helloName').value.trim().slice(0, 40); if (!v) return; ls.set(NAME, v); finish(); });
   const name = ls.get(NAME);
-  if (!name) {
-    $('#hello').hidden = false; setTimeout(() => $('#helloName').focus(), 200);
-    $('#helloCard').addEventListener('submit', e => { e.preventDefault(); const v = $('#helloName').value.trim().slice(0, 40); if (!v) return; ls.set(NAME, v); $('#hello').hidden = true; if (window.SOG_TOUR_PENDING) whenReady(startTour); });
-  } else if (window.SOG_TOUR_PENDING) whenReady(startTour);
+  if (!ls.get(AGREED)) { $('#hello').hidden = false; page('intro'); }
+  else if (!name) { $('#hello').hidden = false; page('name'); }
+  else if (window.SOG_TOUR_PENDING) whenReady(startTour);
   else whenReady(() => greet(name));
+  $('#aboutX').addEventListener('click', () => $('#aboutSheet').hidden = true);
+  $('#aboutSheet').addEventListener('click', e => { if (e.target.id === 'aboutSheet') $('#aboutSheet').hidden = true; });
+  $('#aboutBtn').addEventListener('click', () => { if (typeof closeSheets === 'function') closeSheets(); $('#aboutSheet').hidden = false; });
   window.SOG_startTour = () => whenReady(startTour);
   $('#tourBtn').addEventListener('click', () => { if (typeof closeSheets === 'function') closeSheets(); window.SOG_startTour(); });
 })();
