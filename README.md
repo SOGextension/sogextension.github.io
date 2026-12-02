@@ -12,6 +12,7 @@ The Bible text is reproduced exactly from published sources and checked word for
 - **Strong's lexicon data**: Open Scriptures, CC BY-SA. **Strong's dictionaries, Easton's, Smith's, Hitchcock's, Nave's Topical Bible, Treasury of Scripture Knowledge**: public domain (CrossWire).
 - **People, places and events**: Theographic Bible Metadata, CC BY-SA 4.0 (with OpenBible.info locations).
 - **Map outline**: Natural Earth, public domain.
+- **Live satellite map**: Sentinel-2 cloudless by EOX IT Services GmbH (https://s2maps.eu), contains modified Copernicus Sentinel data 2016, CC BY 4.0. Map library: Leaflet (BSD-2-Clause).
 - **Satellite map**: “Near east satellite image”, Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Near_east_satellite_image.jpg), CC BY-SA 4.0; cropped and aligned to latitude and longitude.
 - **Paintings**: Old Master works in the public domain, via Wikimedia Commons; each painting's source is listed in the Fidelity Report.
 

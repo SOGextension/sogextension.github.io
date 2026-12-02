@@ -2443,7 +2443,7 @@ window.addEventListener('hashchange', route);
   <button type="button" data-t="read" id="tbRead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg><span>Read</span></button>
   <button type="button" data-t="find" id="tbFind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Find</span></button>
   <button type="button" data-t="today" id="tbToday" aria-label="Today"><span class="tdc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></span><span>Today</span></button>
-  <button type="button" data-t="marks" id="tbMarks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg><span>Marks</span></button>
+  <button type="button" data-t="map" id="tbMap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2-6-2zM9 4.5v13M15 6.5v13"/></svg><span>Map</span></button>
   <button type="button" data-t="notebook" id="tbNote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h10.5a1.5 1.5 0 011.5 1.5v14a1.5 1.5 0 01-1.5 1.5H6zM6 3.5v17M9.5 8h5M9.5 11.5h5"/></svg><span>Notebook</span></button>
 </nav>
 <style>
@@ -2492,7 +2492,7 @@ window.addEventListener('hashchange', route);
   showSide = function () { const r = _show.apply(this, arguments); sync(); return r; };
   setSideOpen = function () { const r = _open.apply(this, arguments); sync(); return r; };
   document.querySelectorAll('#tabbar button').forEach(b => b.addEventListener('click', () => {
-    const t = b.dataset.t; if (t === 'today') return; closeSheets();
+    const t = b.dataset.t; if (t === 'today' || t === 'map') return; closeSheets();
     if (t === 'read') { setSideOpen(false); return; }
     if (t === 'menu') { if (S.sideOpen && mob()) setSideOpen(false); openLibrary(); return; }
     if (S.sideOpen && S.sideTab === t && mob()) { setSideOpen(false); return; }
@@ -2833,7 +2833,7 @@ body.reader #side.open ~ #readerX { display: none; }
   }
 
   /* streak: one check-in per 8 AM window; a missed window resets it */
-  function liveStreak(st) { if (!st.last) return 0; const gap = winNum(winOf()) - winNum(st.last); return gap <= 1 && gap >= 0 ? st.streak : 0; }
+  function liveStreak(st) { if (!st.last) return 0; const gap = winNum(winOf()) - winNum(st.last); return gap <= 1 ? st.streak : 0; }
   async function checkIn() {
     const st = await load(), id = winOf();
     if (st.last === id) return false;                                   // already checked in this window
@@ -2842,7 +2842,7 @@ body.reader #side.open ~ #readerX { display: none; }
     st.best = Math.max(st.best || 0, st.streak); st.last = id; st.checkins.push(id);
     await save(); return true;
   }
-  const checkedIn = st => st.last === winOf();
+  const checkedIn = st => !!st.last && winNum(st.last) >= winNum(winOf());   // a clock set backwards counts as checked in
 
   /* header pill and tab marker */
   function pill() {
@@ -2913,13 +2913,14 @@ body.reader #side.open ~ #readerX { display: none; }
   function openRef(ref) { closeToday(); const [c, ch, v] = ref.split('.'); go(c, +ch, parseInt(v, 10)); }
   function openToday() {
     if (typeof closeSheets === 'function') closeSheets();
+    if (window.SOG_closeMap) window.SOG_closeMap();
     if (S.sideOpen && innerWidth <= 760) setSideOpen(false);
     const bar = $q('header.bar'); document.documentElement.style.setProperty('--bar-h', (bar ? bar.getBoundingClientRect().bottom : 58) + 'px');
     $q('#today').hidden = false; $q('#today').scrollTop = 0; render();
     document.querySelectorAll('#tabbar button').forEach(b => b.classList.toggle('on', b.dataset.t === 'today'));
   }
   function closeToday() { if ($q('#today').hidden) return; $q('#today').hidden = true; if (window.SOG_syncTabs) window.SOG_syncTabs(); }
-  window.SOG_openToday = openToday;
+  window.SOG_openToday = openToday; window.SOG_closeToday = closeToday;
 
   /* prayer form */
   $q('#tdPrayer').addEventListener('input', async () => { const d = await data(); const sel = $q('#tdTopic'); if (!sel.dataset.manual) sel.value = detect($q('#tdPrayer').value, d.t); });
@@ -2979,6 +2980,151 @@ body.reader #side.open ~ #readerX { display: none; }
     document.addEventListener('visibilitychange', () => { if (!document.hidden && !window.SOG_TOUR_PENDING && $q('#hello').hidden) tick(); });
   })();
   window.SOG_daily = { winOf, load, verseFor, detect, checkIn, liveStreak, state: () => DAY.st };
+})();
+</script>
+<section id="mapView" hidden aria-label="Map of Bible places">
+  <div id="mapBox"></div>
+  <div class="mv-top">
+    <div class="mv-search"><input id="mvQ" type="search" placeholder="Find a place, e.g. Bethel" aria-label="Find a place" autocomplete="off"><div id="mvRes" hidden></div></div>
+    <div class="mv-seg" role="group" aria-label="Map style"><button type="button" data-ms="sat">Satellite</button><button type="button" data-ms="color">Map</button></div>
+  </div>
+  <button type="button" id="mvFull" class="mv-round" aria-label="Full screen map" title="Full screen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button type="button" id="mvHome" class="mv-round" aria-label="Back to the Bible lands" title="Bible lands"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></button>
+  <div id="mvNote" hidden></div>
+</section>
+<style>
+#mapView{position:fixed;left:0;right:0;top:var(--bar-h,58px);bottom:0;z-index:19;background:#1d3442}
+@media (max-width:760px){#mapView{bottom:calc(61px + env(safe-area-inset-bottom))}}
+body.mapfull #mapView{top:0;bottom:0;z-index:60}
+body.mapfull header.bar,body.mapfull #tabbar{visibility:hidden}
+#mapBox{position:absolute;inset:0;background:#1d3442}
+#mapBox.colour{background:color-mix(in srgb,#2b4656 55%,var(--paper))}
+.mv-top{position:absolute;z-index:500;top:10px;left:10px;right:10px;display:flex;gap:8px;align-items:flex-start;pointer-events:none}
+.mv-top>*{pointer-events:auto}
+.mv-search{flex:1;max-width:340px;position:relative}
+#mvQ{width:100%;box-sizing:border-box;height:40px;border-radius:999px;border:1px solid rgba(0,0,0,.25);background:rgba(24,22,20,.88);color:#EFE6D6;padding:0 16px;font:15px system-ui,sans-serif;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 16px rgba(0,0,0,.35)}
+#mvQ::placeholder{color:#A39A8C}
+#mvRes{position:absolute;top:46px;left:0;right:0;background:rgba(24,22,20,.96);border:1px solid #34302A;border-radius:14px;overflow:hidden;max-height:50vh;overflow-y:auto;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#mvRes button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #2a2622;color:#EFE6D6;padding:10px 14px;font:14px system-ui,sans-serif;cursor:pointer}
+#mvRes button:hover{background:#2a2622}
+#mvRes small{color:#A39A8C;font-size:12px}
+.mv-seg{display:flex;background:rgba(24,22,20,.88);border:1px solid rgba(0,0,0,.25);border-radius:999px;padding:3px;height:40px;box-sizing:border-box;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.mv-seg button{background:none;border:0;border-radius:999px;padding:0 12px;color:#C9BFAF;font:600 13px system-ui,sans-serif;cursor:pointer}
+.mv-seg button[aria-pressed="true"]{background:#E3A246;color:#141210}
+.mv-seg button:disabled{opacity:.35;cursor:default}
+.mv-round{position:absolute;z-index:500;right:12px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(0,0,0,.25);background:rgba(24,22,20,.88);color:#EFE6D6;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+#mvFull{bottom:72px}#mvHome{bottom:122px}
+#mvNote{position:absolute;z-index:500;left:50%;transform:translateX(-50%);top:60px;background:rgba(24,22,20,.92);color:#EFE6D6;border-radius:999px;padding:7px 14px;font:13px system-ui,sans-serif;white-space:nowrap}
+#mapView .leaflet-container{font:13px system-ui,sans-serif;background:transparent}
+#mapView .leaflet-control-attribution{background:rgba(24,22,20,.6);color:#C9BFAF;font-size:9px;line-height:1.3;max-width:62vw;white-space:normal;padding:1px 6px}
+#mapView .leaflet-control-attribution a{color:#E3A246}
+#mapView .leaflet-control-zoom{border:0;box-shadow:0 4px 16px rgba(0,0,0,.35);margin-right:12px!important;margin-bottom:172px!important}
+#mapView .leaflet-control-zoom a{background:rgba(24,22,20,.88);color:#EFE6D6;border-color:#34302A;width:42px;height:42px;line-height:40px;font-size:20px}
+.mv-lab{background:transparent;border:0;box-shadow:none;color:#fff;font:600 12px system-ui,sans-serif;text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.9);padding:0}
+.mv-lab::before{display:none}
+.leaflet-popup-content-wrapper{background:#211E1B;color:#EFE6D6;border-radius:14px}
+.leaflet-popup-tip{background:#211E1B}
+.mv-pop b{display:block;font:500 16px var(--font-display,Georgia,serif);margin-bottom:6px}
+.mv-pop button{background:#E3A246;color:#141210;border:0;border-radius:999px;padding:6px 12px;font:600 12px system-ui,sans-serif;cursor:pointer}
+</style>
+<script>
+/* ---------- Map: full screen, like a maps app; live satellite when online, SOG's own map offline ---------- */
+(function () {
+  const $q = s => document.querySelector(s);
+  const HOME = [31.6, 35.6], SAT_URL = 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg';
+  const SAT_ATTR = '<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless 2016</a> © EOX, CC BY 4.0 (Copernicus data)';
+  const MAP_ATTR = 'Natural Earth';
+  let map = null, sat = null, land = null, pts = [], markers = [], labelled = [], style = null, tileErr = 0, ready = null;
+  const note = (t, ms) => { const n = $q('#mvNote'); n.textContent = t; n.hidden = false; clearTimeout(note.t); note.t = setTimeout(() => n.hidden = true, ms || 3500); };
+  function loadLib() {
+    if (window.L) return Promise.resolve();
+    return new Promise((res, rej) => {
+      const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'lib/leaflet/leaflet.css'; document.head.appendChild(css);
+      const js = document.createElement('script'); js.src = 'lib/leaflet/leaflet.js'; js.onload = res; js.onerror = rej; document.head.appendChild(js);
+    });
+  }
+  async function build() {
+    await loadLib();
+    const places = await getJSON(SD + 'places.json');
+    pts = Object.entries(places).filter(([, p]) => p.lat != null).map(([id, p]) => { const v = Array.isArray(p.v) ? p.v : []; return { id, lat: +p.lat, lon: +p.lon, n: p.n, first: v[0] || '', count: v.length }; });
+    map = L.map('mapBox', { zoomControl: false, preferCanvas: true, worldCopyJump: true, minZoom: 3, maxZoom: 15, attributionControl: true }).setView(HOME, innerWidth <= 760 ? 6 : 7);
+    map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
+    sat = L.tileLayer(SAT_URL, { maxZoom: 15, maxNativeZoom: 14, attribution: SAT_ATTR, crossOrigin: false });
+    sat.on('tileerror', () => { if (++tileErr >= 6 && style === 'sat') { setStyle('color'); note('Satellite needs internet. Showing the SOG map.'); } });
+    sat.on('tileload', () => { tileErr = 0; });
+    const geo = await getJSON(SD + 'geo_land.json');
+    map.createPane('land').style.zIndex = 250;
+    const lr = L.canvas({ pane: 'land' });
+    land = L.layerGroup(geo.paths.map(p => L.polygon(p.map(q => [q[1], q[0]]), { pane: 'land', renderer: lr, stroke: true, color: '#6b6357', weight: .6, fillColor: '#3a352f', fillOpacity: 1, interactive: false })));
+    land.getAttribution = () => MAP_ATTR;
+    const r = L.canvas({ padding: .3 });
+    pts.forEach(p => {
+      const m = L.circleMarker([p.lat, p.lon], { renderer: r, radius: 5, weight: 1.2, color: '#1b1612', fillColor: '#F2B45A', fillOpacity: .95 });
+      m.bindPopup(() => { const d = document.createElement('div'); d.className = 'mv-pop'; const b = document.createElement('b'); b.textContent = p.n; const go = document.createElement('button'); go.type = 'button'; go.textContent = 'Open place'; go.addEventListener('click', () => { exitFull(); openPlace(p.id); }); d.append(b, go); return d; });
+      m.p = p; m.addTo(map); markers.push(m);
+    });
+    map.on('zoomend moveend', labels);
+    map.on('zoomend', () => markers.forEach(m => m.setRadius(map.getZoom() >= 9 ? 7 : map.getZoom() >= 7 ? 5.5 : 4)));
+    setStyle(navigator.onLine ? 'sat' : 'color');
+    labels();
+  }
+  // place names appear as you zoom in, only for what is on screen
+  function labels() {
+    labelled.forEach(m => m.unbindTooltip()); labelled = [];
+    if (!map || map.getZoom() < 8) return;
+    const b = map.getBounds(), c = map.getCenter();
+    const inView = markers.filter(m => b.contains(m.getLatLng())).sort((x, y) => c.distanceTo(x.getLatLng()) - c.distanceTo(y.getLatLng())).slice(0, map.getZoom() >= 11 ? 70 : 40);
+    const boxes = [];   // skip names that would overlap; they appear as you zoom closer
+    inView.forEach(m => {
+      const pt = map.latLngToContainerPoint(m.getLatLng()), w = m.p.n.length * 7 + 10, bx = [pt.x + 6, pt.y - 9, pt.x + 6 + w, pt.y + 9];
+      if (boxes.some(o => bx[0] < o[2] && bx[2] > o[0] && bx[1] < o[3] && bx[3] > o[1])) return;
+      boxes.push(bx); m.bindTooltip(m.p.n, { permanent: true, direction: 'right', offset: [7, 0], className: 'mv-lab' }).openTooltip(); labelled.push(m);
+    });
+  }
+  function setStyle(s) {
+    if (s === 'sat' && !navigator.onLine) { note('Satellite needs internet. Showing the SOG map.'); s = 'color'; }
+    style = s; tileErr = 0;
+    if (s === 'sat') { if (land && map.hasLayer(land)) map.removeLayer(land); sat.addTo(map); sat.bringToBack(); $q('#mapBox').classList.remove('colour'); map.setMaxBounds(null); }
+    else { if (map.hasLayer(sat)) map.removeLayer(sat); land.addTo(map); $q('#mapBox').classList.add('colour'); }
+    document.querySelectorAll('.mv-seg button').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.ms === s)); if (b.dataset.ms === 'sat') b.disabled = !navigator.onLine; });
+  }
+  addEventListener('online', () => { if (map) { document.querySelector('.mv-seg [data-ms="sat"]').disabled = false; } });
+  addEventListener('offline', () => { if (map) { if (style === 'sat') { setStyle('color'); note('You are offline. Showing the SOG map.'); } else setStyle('color'); } });
+  document.querySelectorAll('.mv-seg button').forEach(b => b.addEventListener('click', () => setStyle(b.dataset.ms)));
+  // search
+  $q('#mvQ').addEventListener('input', () => {
+    const q = $q('#mvQ').value.trim().toLowerCase(), box = $q('#mvRes'); box.replaceChildren();
+    if (q.length < 2) { box.hidden = true; return; }
+    const hits = pts.filter(p => p.n.toLowerCase().includes(q)).sort((a, b) => a.n.toLowerCase().indexOf(q) - b.n.toLowerCase().indexOf(q)).slice(0, 10);
+    hits.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.textContent = p.n; if (pts.filter(x => x.n === p.n).length > 1 || p.first) { const sm = document.createElement('small'); sm.textContent = (p.first ? ' · ' + refText(p.first).replace(/^Psalms /, 'Psalm ') : '') + ' · ' + p.count + (p.count === 1 ? ' verse' : ' verses'); b.appendChild(sm); } b.addEventListener('click', () => { box.hidden = true; $q('#mvQ').value = p.n; $q('#mvQ').blur(); map.flyTo([p.lat, p.lon], 11, { duration: 1.2 }); const m = markers.find(x => x.p === p); map.once('moveend', () => m && m.openPopup()); }); box.appendChild(b); });
+    if (!hits.length) { const e = document.createElement('button'); e.disabled = true; e.textContent = 'No place by that name.'; box.appendChild(e); }
+    box.hidden = false;
+  });
+  $q('#mvQ').addEventListener('keydown', e => { if (e.key === 'Enter') { const f = $q('#mvRes button:not([disabled])'); if (f) f.click(); } });
+  // full screen
+  function enterFull() { document.body.classList.add('mapfull'); try { const d = document.documentElement; if (d.requestFullscreen && !document.fullscreenElement) d.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}); } catch (e) {} setTimeout(() => map && map.invalidateSize(), 120); }
+  function exitFull() { if (!document.body.classList.contains('mapfull')) return; document.body.classList.remove('mapfull'); try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {} setTimeout(() => map && map.invalidateSize(), 120); }
+  $q('#mvFull').addEventListener('click', () => document.body.classList.contains('mapfull') ? exitFull() : enterFull());
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('mapfull') && !$q('#mapView').hidden) exitFull(); });
+  $q('#mvHome').addEventListener('click', () => map && map.flyTo(HOME, innerWidth <= 760 ? 6 : 7, { duration: 1 }));
+  async function openMapView() {
+    if (typeof closeSheets === 'function') closeSheets();
+    if (window.SOG_closeToday) window.SOG_closeToday();
+    if (S.sideOpen && innerWidth <= 760) setSideOpen(false);
+    const bar = $q('header.bar'); document.documentElement.style.setProperty('--bar-h', (bar ? bar.getBoundingClientRect().bottom : 58) + 'px');
+    $q('#mapView').hidden = false;
+    document.querySelectorAll('#tabbar button').forEach(b => b.classList.toggle('on', b.dataset.t === 'map'));
+    if (!ready) ready = build().catch(e => { note('The map could not load. Check your connection and try again.', 6000); ready = null; });
+    await ready; if (map) { map.invalidateSize(); if (style === 'sat' && !navigator.onLine) setStyle('color'); }
+  }
+  function closeMapView() { if ($q('#mapView').hidden) return; exitFull(); $q('#mapView').hidden = true; $q('#mvRes').hidden = true; if (window.SOG_syncTabs) window.SOG_syncTabs(); }
+  window.SOG_openMap = openMapView; window.SOG_closeMap = closeMapView;
+  document.querySelectorAll('#tabbar button').forEach(b => b.addEventListener('click', () => { if (b.dataset.t === 'map') openMapView(); else closeMapView(); }));
+  document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('#navBtn, .brand, #todayBtn, #streakPill'); if (t) closeMapView(); }, true);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !$q('#mapView').hidden) { if (document.body.classList.contains('mapfull')) exitFull(); else closeMapView(); } });
+  // the Map in the menu opens this full map too
+  openMap = openMapView;
 })();
 </script>
 <div id="hello" hidden role="dialog" aria-modal="true" aria-labelledby="helloT">
@@ -3079,7 +3225,7 @@ body.reader #side.open ~ #readerX { display: none; }
     { el: '#navBtn', t: 'Choose a book', p: 'Tap here to pick any book and chapter. Books are grouped by kind: law, history, wisdom, prophets, gospels and letters.' },
     { el: () => phone() ? '#nextBtn' : '#turnR', t: 'Turn the page', p: phone() ? 'Swipe the page, or use Next and Previous, to move through the chapter.' : 'Use the arrows on the page, or Next and Previous below.' },
     { el: firstVerse, t: 'Tap a verse', p: 'Tap up to 20 verses to highlight them, bookmark them or write a note.' },
-    { el: () => phone() ? '#tabbar' : '#sideBtn', t: phone() ? 'Your tabs' : 'Your study panel', p: phone() ? 'Find topics, open Today, see Your marks and write in your Notebook. Swipe the page left or right to turn it.' : 'Find, Marks, Study and Notebook live here. Study shows Greek and Hebrew words, people and places for the chapter.' },
+    { el: () => phone() ? '#tabbar' : '#sideBtn', t: phone() ? 'Your tabs' : 'Your study panel', p: phone() ? 'Find topics, open Today, explore the Map, and write in your Notebook (Your marks are inside it too). Swipe the page left or right to turn it.' : 'Find, Marks, Study and Notebook live here. Study shows Greek and Hebrew words, people and places for the chapter.' },
     { el: () => phone() ? '#tbFind' : '#findBtn', t: 'Find a topic', p: 'Search a topic or a question, such as “how to love your enemies”, to see verses that speak to it.' },
     { el: () => phone() ? '#tbToday' : '#todayBtn', t: 'Today', p: 'Your Verse of the Day, a Bible fact, prayer requests and your daily streak.' },
     { el: '#libBtn', t: 'The menu', p: 'Reading plan, timeline, map, word flashcards, other translations, settings, and Add to Home Screen.' },
@@ -3112,7 +3258,7 @@ body.reader #side.open ~ #readerX { display: none; }
   function greet(name) { const t = $('#hiToast'); t.textContent = 'Welcome back, ' + name; t.hidden = false; setTimeout(() => { t.style.opacity = 0; setTimeout(() => t.hidden = true, 600); }, 2600); }
   window.SOG_TOUR_PENDING = !ls.get(DONE);
   const AGREED = 'sog.agreed.v1';
-  const POLICY = "<h3>1. Purpose</h3><p>SOG is a reading and study aid. It helps you read Scripture; it does not replace your Bible, and it is not affiliated with any church, publisher or Bible society.</p>\n<h3>2. Scripture is never changed</h3><p>Bible text is shown exactly as each translation was published. SOG does not edit, reword or paraphrase any verse. How each text was checked is set out in the Fidelity report (☰ menu).</p>\n<h3>3. Study notes</h3><p>Word meanings, dictionary entries, topics and cross-references come from public reference works, many written in the 1800s. They reflect their authors' understanding, not the voice of Scripture itself. Read them with discernment.</p>\n<h3>4. Your privacy</h3><p>There are no accounts. Your name, notes, highlights, bookmarks, journal, prayer requests and streak are saved only in this browser on this device. SOG does not upload them, sell them or share them, and there are no ads or tracking.</p>\n<p>Like any website, the site host (GitHub Pages) and the font service (Google Fonts) receive your device's internet address when the page loads. NIV and NLT links open YouVersion, which has its own policies.</p>\n<h3>5. Keeping your notes</h3><p>Because your notes live on your device, clearing your browser data or changing phones will remove them. Use the backup buttons in Your marks to keep a copy.</p>\n<h3>6. Sources and credits</h3><p>Translations are in the public domain. Study data includes works under the CC BY-SA licence (Theographic, Open Scriptures). Paintings are public-domain Old Master works; each is credited in the Fidelity report.</p>\n<h3>7. Use</h3><p>SOG is free for personal use. It is provided as it is, without guarantees, and may change over time. Using SOG means you accept these points.</p>";
+  const POLICY = "<h3>1. Purpose</h3><p>SOG is a reading and study aid. It helps you read Scripture; it does not replace your Bible, and it is not affiliated with any church, publisher or Bible society.</p>\n<h3>2. Scripture is never changed</h3><p>Bible text is shown exactly as each translation was published. SOG does not edit, reword or paraphrase any verse. How each text was checked is set out in the Fidelity report (☰ menu).</p>\n<h3>3. Study notes</h3><p>Word meanings, dictionary entries, topics and cross-references come from public reference works, many written in the 1800s. They reflect their authors' understanding, not the voice of Scripture itself. Read them with discernment.</p>\n<h3>4. Your privacy</h3><p>There are no accounts. Your name, notes, highlights, bookmarks, journal, prayer requests and streak are saved only in this browser on this device. SOG does not upload them, sell them or share them, and there are no ads or tracking.</p>\n<p>Like any website, the site host (GitHub Pages) and the font service (Google Fonts) receive your device's internet address when the page loads. The satellite map, when online, loads imagery from EOX (s2maps.eu), which also receives your device's internet address. NIV and NLT links open YouVersion, which has its own policies.</p>\n<h3>5. Keeping your notes</h3><p>Because your notes live on your device, clearing your browser data or changing phones will remove them. Use the backup buttons in Your marks to keep a copy.</p>\n<h3>6. Sources and credits</h3><p>Translations are in the public domain. Study data includes works under the CC BY-SA licence (Theographic, Open Scriptures). Paintings are public-domain Old Master works; each is credited in the Fidelity report.</p>\n<h3>7. Use</h3><p>SOG is free for personal use. It is provided as it is, without guarantees, and may change over time. Using SOG means you accept these points.</p>";
   $('#policyText').innerHTML = POLICY; $('#policyText2').innerHTML = POLICY;
   const pages = ['intro', 'policy', 'name'];
   function page(n) { document.querySelectorAll('#helloCard section').forEach(x => x.hidden = x.dataset.p !== n);

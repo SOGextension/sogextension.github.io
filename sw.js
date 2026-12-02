@@ -1,6 +1,6 @@
 // SOG offline support: the app shell is cached on install; Bible books and images are cached as you read them.
-const SHELL = 'sog-shell-v17', DATA = 'sog-data-v6';
-self.addEventListener('install', e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'data/manifest.json'])).then(() => self.skipWaiting())));
+const SHELL = 'sog-shell-v18', DATA = 'sog-data-v6';
+self.addEventListener('install', e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'data/manifest.json', 'lib/leaflet/leaflet.js', 'lib/leaflet/leaflet.css'])).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== SHELL && k !== DATA).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
