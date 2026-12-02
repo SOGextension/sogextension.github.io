@@ -1,0 +1,718 @@
+{
+"anxiety": {
+"name": "Anxiety and fear",
+"words": [
+"anxious",
+"anxiety",
+"worry",
+"worried",
+"worries",
+"worrying",
+"fear",
+"fears",
+"afraid",
+"scared",
+"panic",
+"stress",
+"stressed",
+"overwhelmed",
+"nervous",
+"dread",
+"uneasy"
+],
+"verses": [
+"PHP.4.6",
+"PHP.4.7",
+"MAT.6.34",
+"1PE.5.7",
+"ISA.41.10",
+"JHN.14.27",
+"PSA.56.3",
+"PSA.94.19",
+"PSA.34.4"
+]
+},
+"peace": {
+"name": "Peace",
+"words": [
+"peace",
+"calm",
+"quiet",
+"restless",
+"unrest",
+"chaos",
+"turmoil"
+],
+"verses": [
+"JHN.16.33",
+"ISA.26.3",
+"COL.3.15",
+"NUM.6.26",
+"ROM.15.13",
+"2TH.3.16"
+]
+},
+"family": {
+"name": "Family",
+"words": [
+"family",
+"families",
+"parent",
+"parents",
+"mother",
+"mom",
+"mum",
+"father",
+"dad",
+"son",
+"daughter",
+"children",
+"child",
+"kids",
+"kid",
+"brother",
+"sister",
+"siblings",
+"grandma",
+"grandmother",
+"grandpa",
+"grandfather",
+"home",
+"household",
+"relatives",
+"cousin"
+],
+"verses": [
+"EPH.6.1",
+"EPH.6.4",
+"EXO.20.12",
+"PSA.127.3",
+"JOS.24.15",
+"PSA.133.1",
+"PRO.22.6",
+"PSA.103.17"
+]
+},
+"marriage": {
+"name": "Marriage and relationships",
+"words": [
+"marriage",
+"married",
+"husband",
+"wife",
+"spouse",
+"wedding",
+"engaged",
+"fiance",
+"fiancee",
+"girlfriend",
+"boyfriend",
+"relationship",
+"partner",
+"divorce"
+],
+"verses": [
+"EPH.5.25",
+"GEN.2.24",
+"ECC.4.9",
+"1CO.13.4",
+"COL.3.14",
+"PRO.18.22",
+"ECC.4.12"
+]
+},
+"strength": {
+"name": "Strength and perseverance",
+"words": [
+"strength",
+"strong",
+"weak",
+"weakness",
+"tired",
+"exhausted",
+"weary",
+"burnout",
+"endure",
+"endurance",
+"persevere",
+"perseverance",
+"keep",
+"going",
+"give",
+"up",
+"quit",
+"struggle",
+"struggling",
+"hard",
+"difficult"
+],
+"verses": [
+"ISA.40.31",
+"PHP.4.13",
+"2CO.12.9",
+"PSA.73.26",
+"NEH.8.10",
+"ISA.40.29",
+"GAL.6.9",
+"HEB.12.1",
+"PSA.28.7"
+]
+},
+"health": {
+"name": "Health and healing",
+"words": [
+"health",
+"healthy",
+"sick",
+"sickness",
+"ill",
+"illness",
+"disease",
+"healing",
+"heal",
+"cancer",
+"surgery",
+"operation",
+"hospital",
+"pain",
+"injury",
+"injured",
+"recovery",
+"recover",
+"doctor",
+"diagnosis",
+"treatment"
+],
+"verses": [
+"JER.17.14",
+"JAS.5.15",
+"PSA.103.3",
+"JER.30.17",
+"PSA.30.2",
+"3JN.1.2",
+"PSA.41.3",
+"PSA.147.3"
+]
+},
+"grief": {
+"name": "Grief and loss",
+"words": [
+"grief",
+"grieving",
+"grieve",
+"loss",
+"lost",
+"died",
+"death",
+"dying",
+"passed",
+"away",
+"funeral",
+"mourning",
+"mourn",
+"miss",
+"missing"
+],
+"verses": [
+"MAT.5.4",
+"PSA.34.18",
+"REV.21.4",
+"JHN.11.25",
+"1TH.4.13",
+"2CO.1.3",
+"PSA.147.3"
+]
+},
+"lonely": {
+"name": "Loneliness",
+"words": [
+"lonely",
+"loneliness",
+"alone",
+"isolated",
+"isolation",
+"abandoned",
+"rejected",
+"left",
+"out",
+"nobody"
+],
+"verses": [
+"DEU.31.6",
+"HEB.13.5",
+"PSA.68.6",
+"MAT.28.20",
+"PSA.27.10",
+"ISA.43.2",
+"PSA.25.16"
+]
+},
+"guidance": {
+"name": "Guidance and decisions",
+"words": [
+"guidance",
+"guide",
+"decision",
+"decisions",
+"decide",
+"choice",
+"choose",
+"direction",
+"path",
+"future",
+"plans",
+"plan",
+"confused",
+"confusion",
+"unsure",
+"lost",
+"purpose",
+"next",
+"step"
+],
+"verses": [
+"PRO.3.5",
+"PRO.3.6",
+"PSA.32.8",
+"JAS.1.5",
+"ISA.30.21",
+"PSA.119.105",
+"JER.29.11",
+"PRO.16.9"
+]
+},
+"provision": {
+"name": "Work and provision",
+"words": [
+"job",
+"work",
+"career",
+"business",
+"money",
+"finances",
+"financial",
+"bills",
+"debt",
+"rent",
+"pay",
+"paid",
+"salary",
+"provide",
+"provision",
+"income",
+"unemployed",
+"interview",
+"promotion"
+],
+"verses": [
+"PHP.4.19",
+"MAT.6.33",
+"COL.3.23",
+"PRO.16.3",
+"MAT.6.26",
+"PSA.37.25",
+"2CO.9.8"
+]
+},
+"study": {
+"name": "Wisdom and studies",
+"words": [
+"school",
+"exam",
+"exams",
+"test",
+"tests",
+"study",
+"studying",
+"class",
+"grades",
+"college",
+"university",
+"homework",
+"wisdom",
+"understanding",
+"learn",
+"learning"
+],
+"verses": [
+"JAS.1.5",
+"PRO.2.6",
+"PRO.1.7",
+"DAN.1.17",
+"COL.3.23",
+"PSA.90.12",
+"PRO.4.7"
+]
+},
+"forgiven": {
+"name": "Forgiveness of sin",
+"words": [
+"sin",
+"sins",
+"sinned",
+"guilt",
+"guilty",
+"shame",
+"ashamed",
+"repent",
+"repentance",
+"forgive",
+"me",
+"forgiven",
+"mercy",
+"regret"
+],
+"verses": [
+"1JN.1.9",
+"PSA.103.12",
+"ISA.1.18",
+"EPH.1.7",
+"PSA.51.10",
+"MIC.7.19",
+"ROM.8.1"
+]
+},
+"conflict": {
+"name": "Forgiving others and conflict",
+"words": [
+"forgive",
+"forgiving",
+"anger",
+"angry",
+"mad",
+"resentment",
+"bitter",
+"bitterness",
+"conflict",
+"argument",
+"fight",
+"fighting",
+"hurt",
+"betrayed",
+"offended",
+"enemy",
+"enemies"
+],
+"verses": [
+"EPH.4.32",
+"COL.3.13",
+"MAT.6.14",
+"EPH.4.26",
+"PRO.15.1",
+"JAS.1.19",
+"ROM.12.18",
+"MAT.5.44"
+]
+},
+"faith": {
+"name": "Faith and doubt",
+"words": [
+"faith",
+"doubt",
+"doubts",
+"doubting",
+"believe",
+"belief",
+"unbelief",
+"trust",
+"trusting",
+"closer",
+"god",
+"jesus",
+"spiritual",
+"salvation",
+"saved"
+],
+"verses": [
+"HEB.11.1",
+"MRK.9.24",
+"ROM.10.17",
+"MAT.17.20",
+"HEB.11.6",
+"PRO.3.5",
+"JAS.4.8"
+]
+},
+"hope": {
+"name": "Hope",
+"words": [
+"hope",
+"hopeless",
+"despair",
+"depressed",
+"depression",
+"sad",
+"sadness",
+"down",
+"discouraged",
+"empty",
+"broken",
+"heartbroken",
+"cry",
+"crying",
+"tears"
+],
+"verses": [
+"ROM.15.13",
+"PSA.42.11",
+"LAM.3.22",
+"LAM.3.23",
+"JER.29.11",
+"ROM.5.5",
+"PSA.30.5",
+"PSA.34.18"
+]
+},
+"protect": {
+"name": "Protection and safety",
+"words": [
+"protect",
+"protection",
+"safe",
+"safety",
+"danger",
+"dangerous",
+"travel",
+"travelling",
+"traveling",
+"trip",
+"flight",
+"journey",
+"drive",
+"driving",
+"storm",
+"war"
+],
+"verses": [
+"PSA.91.11",
+"PSA.121.8",
+"PSA.4.8",
+"PRO.18.10",
+"2TH.3.3",
+"PSA.121.7",
+"ISA.43.2"
+]
+},
+"friends": {
+"name": "Friendship",
+"words": [
+"friend",
+"friends",
+"friendship",
+"classmates",
+"roommate",
+"coworker",
+"colleague",
+"community"
+],
+"verses": [
+"PRO.17.17",
+"PRO.18.24",
+"JHN.15.13",
+"ECC.4.10",
+"PRO.27.17",
+"PRO.27.9"
+]
+},
+"love": {
+"name": "Love",
+"words": [
+"love",
+"loved",
+"loving",
+"unloved",
+"kindness",
+"kind"
+],
+"verses": [
+"1JN.4.7",
+"1CO.13.4",
+"ROM.8.38-39",
+"JHN.13.34",
+"1JN.4.19",
+"1CO.16.14",
+"1JN.4.16"
+]
+},
+"patience": {
+"name": "Patience and waiting",
+"words": [
+"patience",
+"patient",
+"wait",
+"waiting",
+"waited",
+"delay",
+"slow",
+"timing"
+],
+"verses": [
+"PSA.27.14",
+"LAM.3.25",
+"PSA.37.7",
+"ROM.12.12",
+"GAL.6.9",
+"ISA.40.31"
+]
+},
+"thanks": {
+"name": "Thanksgiving",
+"words": [
+"thank",
+"thanks",
+"thankful",
+"grateful",
+"gratitude",
+"blessed",
+"blessing",
+"blessings",
+"praise",
+"celebrate",
+"celebration"
+],
+"verses": [
+"1TH.5.18",
+"PSA.107.1",
+"PSA.100.4",
+"COL.3.17",
+"PSA.118.24",
+"JAS.1.17",
+"PSA.103.2"
+]
+},
+"temptation": {
+"name": "Temptation and struggle",
+"words": [
+"temptation",
+"tempted",
+"addiction",
+"addicted",
+"habit",
+"habits",
+"lust",
+"pornography",
+"drinking",
+"alcohol",
+"drugs",
+"smoking",
+"resist"
+],
+"verses": [
+"1CO.10.13",
+"JAS.4.7",
+"MAT.26.41",
+"HEB.4.15",
+"GAL.5.16",
+"ROM.12.21",
+"HEB.2.18"
+]
+},
+"worth": {
+"name": "Identity and worth",
+"words": [
+"worth",
+"worthless",
+"identity",
+"insecure",
+"insecurity",
+"confidence",
+"self",
+"esteem",
+"ugly",
+"enough",
+"comparison",
+"compare",
+"purpose",
+"calling"
+],
+"verses": [
+"PSA.139.14",
+"EPH.2.10",
+"JER.1.5",
+"1PE.2.9",
+"ROM.8.28",
+"2CO.5.17",
+"1JN.3.1"
+]
+},
+"courage": {
+"name": "Courage",
+"words": [
+"courage",
+"brave",
+"bravery",
+"bold",
+"boldness",
+"confident",
+"timid",
+"intimidated"
+],
+"verses": [
+"JOS.1.9",
+"DEU.31.6",
+"PSA.27.1",
+"2TI.1.7",
+"ISA.41.13"
+]
+},
+"rest": {
+"name": "Rest and sleep",
+"words": [
+"sleep",
+"sleeping",
+"insomnia",
+"rest",
+"restful",
+"tired",
+"night",
+"nightmares"
+],
+"verses": [
+"PSA.4.8",
+"MAT.11.28",
+"PSA.127.2",
+"PRO.3.24",
+"PSA.3.5"
+]
+},
+"others": {
+"name": "Praying for others",
+"words": [
+"pray",
+"for",
+"others",
+"nation",
+"country",
+"world",
+"leaders",
+"government",
+"church",
+"pastor",
+"missionaries",
+"neighbours",
+"neighbors",
+"people"
+],
+"verses": [
+"1TI.2.1",
+"2CH.7.14",
+"JER.29.7",
+"JAS.5.16",
+"EPH.6.18"
+]
+},
+"general": {
+"name": "Prayer",
+"words": [],
+"verses": [
+"PSA.46.1",
+"NUM.6.24",
+"PHP.4.6",
+"PSA.55.22",
+"MAT.7.7",
+"JER.33.3",
+"1JN.5.14",
+"PSA.145.18"
+]
+}
+}
