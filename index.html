@@ -473,6 +473,23 @@ summary { cursor: pointer; font-weight: 500; }
 .ev { margin: .15rem 0; font-size: .88rem; }
 details.dict { margin-top: .7rem; } .dict-p { font-family: var(--font-text); font-size: 1rem; line-height: 1.5; margin: .4rem 0; }
 .map { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); display: block; margin: .4rem 0; }
+.phr-tog { background: none; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink-soft); font: 500 .78rem var(--font-ui); padding: .3rem .8rem; cursor: pointer; margin: 0 0 .5rem; }
+.phr-tog.on { border-color: var(--gilt); color: var(--gilt); }
+.chip.pick { border-color: var(--gilt) !important; box-shadow: 0 0 0 1px var(--gilt) inset; background: color-mix(in srgb, var(--gilt) 12%, transparent); }
+.phr-bar { position: sticky; bottom: 0; margin-top: .6rem; padding: .7rem .8rem; border: 1px solid var(--gilt); border-radius: 12px; background: var(--paper-2); display: flex; flex-direction: column; gap: .5rem; }
+.phr-text { font: 500 .95rem var(--font-text); color: var(--ink); }
+.phr-acts { display: flex; gap: .5rem; justify-content: flex-end; }
+.phr-go { background: var(--gilt); color: #141210; border: 0; border-radius: 999px; padding: .4rem 1rem; font: 600 .82rem var(--font-ui); cursor: pointer; }
+.phr-go:disabled { opacity: .4; }
+.phr-clr { background: none; border: 0; color: var(--ink-soft); font: 500 .8rem var(--font-ui); cursor: pointer; }
+.phr-head { margin: .2rem 0 1rem; }
+.phr-en { font: 500 1.15rem var(--font-text); color: var(--ink); }
+.phr-or { font-size: 1.35rem; margin-top: .3rem; }
+.phr-w { border-top: 1px solid var(--rule); padding: .7rem 0; }
+.phr-wt { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; }
+.phr-wt b { font: 600 .95rem var(--font-ui); }
+.phr-num { font-size: .75rem; color: var(--ink-soft); }
+.phr-w p { margin: .35rem 0; }
 .map .sea { fill: color-mix(in srgb, #2b4656 38%, var(--paper)); } .map .land { fill: color-mix(in srgb, var(--ink) 12%, var(--paper)); stroke: color-mix(in srgb, var(--ink) 25%, var(--paper)); stroke-width: .6; }
 .map .pin { fill: var(--gilt); opacity: .75; cursor: pointer; } .map .pin.focus { opacity: 1; stroke: var(--ink); stroke-width: 1; }
 .map .pin-l { fill: var(--ink); font: 600 11px var(--font-ui); }
@@ -1667,13 +1684,38 @@ async function openStudy(code, ch, v) {
     if (tagged.length) {
       const s = section(p, 'Original words'); const wrap = el('div', 'chips'); s.appendChild(wrap);
       const [lg, lh] = await Promise.all([getJSON(SD + 'lex_g.json'), getJSON(SD + 'lex_h.json')]);
-      const seen = new Set();
-      tagged.forEach(x => x[2].forEach(st => {
+      const seen = new Set(), words = [];
+      tagged.forEach((x, pos) => x[2].forEach(st => {
         const n = st[0] + parseInt(st.slice(1), 10); if (seen.has(n)) return; seen.add(n);
         const e = (n[0] === 'G' ? lg : lh)[n]; if (!e) return;
-        wrap.appendChild(chip(x[0].trim(), e[0] + ' · ' + n, () => openWord(n)));
+        words.push({ en: x[0].trim(), n, pos });
       }));
-      s.appendChild(el('p', 'hint', 'Tap a word for its meaning, its history, and every verse where it appears.'));
+      // tap words to read them, or build a short phrase from several words and study it together
+      let building = false; const picked = new Map();
+      const bar = el('div', 'phr-bar'); bar.hidden = true;
+      const tog = el('button', 'phr-tog', 'Build a phrase'); tog.type = 'button';
+      s.querySelector('h3, .sec-h, h2') ? s.insertBefore(tog, wrap) : s.insertBefore(tog, wrap);
+      const drawBar = () => {
+        const list = [...picked.values()].sort((a, b) => a.pos - b.pos);
+        bar.replaceChildren(); bar.hidden = !building;
+        if (!building) return;
+        const ph = el('div', 'phr-text', list.length ? list.map(w => w.en).join(' · ') : 'Tap the words you want, in any order.');
+        const go2 = el('button', 'phr-go', 'Study phrase'); go2.type = 'button'; go2.disabled = list.length < 1;
+        go2.addEventListener('click', () => openPhrase(ref, list));
+        const clr = el('button', 'phr-clr', 'Clear'); clr.type = 'button'; clr.hidden = !list.length;
+        clr.addEventListener('click', () => { picked.clear(); paint(); drawBar(); });
+        bar.append(ph, el('div', 'phr-acts'));
+        bar.lastChild.append(clr, go2);
+      };
+      const paint = () => wrap.querySelectorAll('.chip').forEach(c => { const on = picked.has(c.dataset.n); c.classList.toggle('pick', on); });
+      words.forEach(w => {
+        const e = (w.n[0] === 'G' ? lg : lh)[w.n];
+        const c = chip(w.en, e[0] + ' · ' + w.n, () => { if (!building) return openWord(w.n); if (picked.has(w.n)) picked.delete(w.n); else if (picked.size < 8) picked.set(w.n, w); paint(); drawBar(); });
+        c.dataset.n = w.n; wrap.appendChild(c);
+      });
+      tog.addEventListener('click', () => { building = !building; tog.textContent = building ? 'Done' : 'Build a phrase'; tog.classList.toggle('on', building); if (!building) { picked.clear(); paint(); } drawBar(); hint.textContent = building ? 'Tap several words (up to 8) to build a short phrase, then Study phrase.' : 'Tap a word for its meaning, its history, and every verse where it appears.'; });
+      s.insertBefore(bar, wrap.nextSibling);
+      const hint = el('p', 'hint', 'Tap a word for its meaning, its history, and every verse where it appears.'); s.appendChild(hint);
     } else if ((settings.tr || 'kjv') !== 'kjv') {
       section(p, 'Original words').appendChild(el('p', 'hint', 'Original-word links come with the KJV. Switch to the KJV in Settings to study the Hebrew and Greek.'));
     }
@@ -1715,6 +1757,43 @@ async function openStudy(code, ch, v) {
   }, true);
 }
 
+async function openPhrase(ref, list) {
+  studyView('Phrase study', refText(ref), async p => {
+    const [lg, lh] = await Promise.all([getJSON(SD + 'lex_g.json'), getJSON(SD + 'lex_h.json')]);
+    const lex = n => (n[0] === 'G' ? lg : lh)[n];
+    const heb = list[0].n[0] === 'H';
+    const head = el('div', 'phr-head');
+    head.append(el('div', 'phr-en', list.map(w => w.en).join(' · ')), el('div', heb ? 'orig heb phr-or' : 'orig phr-or', list.map(w => lex(w.n)[0]).join(' ')), el('div', 'translit', list.map(w => lex(w.n)[1]).join(' · ')));
+    p.appendChild(head);
+    const sec = section(p, 'Word by word');
+    list.forEach(w => {
+      const e = lex(w.n), card = el('div', 'phr-w');
+      const top = el('div', 'phr-wt'); top.append(el('b', null, w.en), el('span', heb ? 'orig heb' : 'orig', e[0]), el('span', 'phr-num', e[1] + ' · ' + w.n));
+      card.append(top);
+      if (e[4]) card.append(el('p', null, e[4].trim()));
+      if (e[5]) card.append(el('p', 'hint', 'KJV translates it as: ' + e[5].trim()));
+      const more = el('button', 'reflink', 'Full entry'); more.type = 'button'; more.addEventListener('click', () => openWord(w.n)); card.append(more);
+      sec.appendChild(card);
+    });
+    // where these original words appear together
+    if (list.length > 1) {
+      const tog = section(p, 'Together elsewhere'); tog.appendChild(el('p', 'hint', 'Looking…'));
+      try {
+        const sets = await Promise.all(list.map(async w => { const sh = await getJSON(SD + 'occ/' + w.n[0] + Math.floor(parseInt(w.n.slice(1), 10) / 1000) + '.json'); return new Set((sh[w.n] || { r: [] }).r); }));
+        const both = [...sets[0]].filter(r => sets.every(x => x.has(r)) && r !== ref);
+        tog.replaceChildren(tog.firstChild);
+        if (!both.length) tog.appendChild(el('p', 'hint', 'These original words appear together only in ' + refText(ref) + '.'));
+        else {
+          tog.appendChild(el('p', 'hint', 'These ' + list.length + ' original words also appear together in ' + both.length + ' other verse' + (both.length === 1 ? '' : 's') + ':'));
+          const lst = el('div', 'reflist'); tog.appendChild(lst);
+          const show = k => { lst.replaceChildren(); both.slice(0, k).forEach(r => lst.appendChild(refLink(r))); if (both.length > k) { const m = el('button', 'more', 'Show all ' + both.length); m.type = 'button'; m.addEventListener('click', () => show(both.length)); lst.appendChild(m); } };
+          show(40);
+        }
+      } catch (e) { tog.replaceChildren(tog.firstChild, el('p', 'hint', 'Could not load the word lists. Check your connection.')); }
+    }
+    p.appendChild(el('p', 'explain', 'Each meaning is from Strong’s Exhaustive Concordance (1890). SOG shows the words side by side; it does not write a combined meaning. A study aid, not part of the Bible text.'));
+  });
+}
 async function openWord(n) {
   studyView(n[0] === 'G' ? 'Greek word' : 'Hebrew word', n, async p => {
     const lex = await getJSON(SD + (n[0] === 'G' ? 'lex_g.json' : 'lex_h.json')); const e = lex[n];
