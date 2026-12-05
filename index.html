@@ -647,8 +647,11 @@ body.side-docked .vbar { left: calc(50% - var(--sidew, 380px) / 2 - 9px); }
           <option value="web">World English Bible (WEB)</option>
           <option value="asv">American Standard Version (1901)</option>
           <option value="ylt">Young’s Literal Translation (1898)</option>
+          <option value="niv">New International Version (NIV) ↗ opens on YouVersion</option>
         </select>
         <p class="hint">A translation is added only after it passes the same word-for-word verification as the KJV.</p>
+        <p class="hint" id="nivHint" hidden>The NIV is copyrighted by Biblica, so SOG cannot show its text inside the app. Choosing it opens the chapter you are reading in the NIV on YouVersion, and adds an “NIV ↗” link under every page. SOG’s own pages keep a free translation; the BSB is the closest in style.</p>
+        <label class="opt" id="nivRow" hidden><input type="checkbox" id="optNiv"> Show the “NIV ↗” link under every page</label>
       </div>
       <div class="setting">
         <span class="label">Appearance</span>
@@ -841,7 +844,7 @@ function applySettings(relayoutToo) {
   document.body.classList.toggle('illus-none', settings.illus === 'none');
   document.querySelectorAll('[data-illus]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.illus === settings.illus)));
   document.querySelectorAll('[data-theme-choice]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeChoice === settings.theme)));
-  $('#sizeRange').value = settings.size; $('#transSel').value = settings.tr; $('#optRed').checked = settings.red;
+  $('#sizeRange').value = settings.size; $('#transSel').value = settings.tr; if ($('#optNiv')) { $('#optNiv').checked = !!settings.niv; $('#nivRow').hidden = !settings.niv; } $('#optRed').checked = settings.red;
   $('#optItal').checked = settings.italics; $('#optNotes').checked = settings.notes;
   store.set('settings', settings);
   if (relayoutToo && S.code && !$('#stage').hidden) relayout({ verse: anchorVerse() });
@@ -851,7 +854,15 @@ $('#sizeRange').addEventListener('input', e => { settings.size = +e.target.value
 $('#optRed').addEventListener('change', e => { settings.red = e.target.checked; applySettings(); });
 $('#optItal').addEventListener('change', e => { settings.italics = e.target.checked; applySettings(true); });
 $('#optNotes').addEventListener('change', e => { settings.notes = e.target.checked; applySettings(true); });
+$('#optNiv').addEventListener('change', e => { settings.niv = e.target.checked; applySettings(); if (S.code) show(S.page || 0); });
+const nivURL = (code, ch) => 'https://www.bible.com/bible/111/' + code + '.' + ch + '.NIV';
 $('#transSel').addEventListener('change', e => {
+  if (e.target.value === 'niv') {   // copyrighted: open it on YouVersion and keep a free translation in SOG
+    e.target.value = settings.tr; settings.niv = true; applySettings();
+    $('#nivHint').hidden = false; $('#nivRow').hidden = false; $('#optNiv').checked = true;
+    if (S.code) { window.open(nivURL(S.code, S.ch), '_blank', 'noopener'); show(S.page || 0); }
+    return;
+  }
   settings.tr = e.target.value; applySettings();
   if (S.code) renderChapter(S.code, S.ch, { verse: anchorVerse() });
 });
@@ -1132,6 +1143,7 @@ function show(p, flashVerse) {
   if (!L.single) { $('#rhR').textContent = ref(p + 1); $('#folR').textContent = p + 1 < S.pages ? String(p + 2) : ''; }
   const shown = L.single ? 'page ' + (p + 1) : 'pages ' + (p + 1) + (p + 2 <= S.pages ? '–' + (p + 2) : '');
   const where = $('#where'); where.replaceChildren(el('b', null, name + ' ' + S.ch), ' · ' + shown + ' of ' + S.pages);
+  if (settings.niv) { const a = el('a', 'niv-link', 'NIV ↗'); a.href = 'https://www.bible.com/bible/111/' + S.code + '.' + S.ch + '.NIV'; a.target = '_blank'; a.rel = 'noopener'; a.title = 'Read this chapter in the NIV on YouVersion'; where.append(' · ', a); }
   // ribbon marks the page where your place is kept
   const rb = $('#ribbon');
   // lies in the spine (two pages) or the outer margin (one page), never over the text
@@ -2775,6 +2787,7 @@ body.reader .stage { padding-top: calc(.9rem + env(safe-area-inset-top, 0px)); }
 .controls button:disabled { opacity: .15; }
 .where { font-size: .74rem; opacity: .6; }
 .where b { font-weight: 400; }
+.niv-link { color: var(--gilt); text-decoration: none; font-weight: 500; }
 body.reader #side.open ~ #readerX { display: none; }
 @media (max-width: 760px) { #readBtn { display: inline-grid !important; } }
 </style>
