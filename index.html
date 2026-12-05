@@ -392,7 +392,14 @@ summary { cursor: pointer; font-weight: 500; }
   border: 1px solid var(--rule); border-radius: 14px; padding: .7rem .9rem .8rem; box-shadow: 0 16px 40px rgba(0, 0, 0, .45);
   font-family: var(--font-ui); font-size: .85rem;
 }
-.vbar-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: .5rem; }
+.vbar-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: .5rem; gap: .4rem; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.vbar-grip { width: 38px; height: 4px; border-radius: 2px; background: var(--rule); margin: -.25rem auto .45rem; cursor: grab; touch-action: none; }
+.vbar.dragging, .vbar.dragging .vbar-top { cursor: grabbing; }
+.vbar-min { background: none; border: 0; font-size: 1.25rem; line-height: 1; cursor: pointer; color: var(--ink-soft); padding: .1rem .35rem; margin-left: auto; }
+.vbar.mini { width: auto !important; max-width: calc(100% - 1rem); padding: .35rem .45rem .35rem .85rem; border-radius: 999px; }
+.vbar.mini .vbar-row, .vbar.mini #vlinks, .vbar.mini .vbar-msg, .vbar.mini .vbar-grip { display: none !important; }
+.vbar.mini .vbar-top { margin: 0; }
+.vbar.mini #vbarRef { font-size: .88rem; max-width: 58vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
 .vbar-top span { font-family: var(--font-text); font-size: 1.05rem; font-weight: 500; }
 .vbar-x { background: none; border: 0; font-size: 1.3rem; line-height: 1; cursor: pointer; color: var(--ink-soft); padding: .1rem .3rem; }
 .vbar-row { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
@@ -2476,7 +2483,19 @@ window.addEventListener('hashchange', route);
 .nb2-title{width:100%;box-sizing:border-box;font:500 1.35rem var(--font-text);color:var(--ink);background:none;border:0;padding:.2rem 0;outline:none}
 .nb2-date{font-size:.72rem;color:var(--ink-soft);margin:0 0 .6rem}
 .nb2-body{width:100%;box-sizing:border-box;min-height:16rem;resize:vertical;font:1.05rem/1.65 var(--font-text);color:var(--ink);background:none;border:0;border-top:1px solid var(--rule);padding:.7rem 0;outline:none}
-.nb2-refs{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;border-top:1px solid var(--rule);padding-top:.7rem}
+.nb2-refs{display:flex;flex-direction:column;gap:.7rem;border-top:1px solid var(--rule);padding-top:.7rem}
+.nb2-rhead{display:flex;align-items:center;justify-content:space-between}
+.nb2-edit{background:none;border:0;color:var(--gilt);font:500 .8rem var(--font-ui);cursor:pointer;padding:0}
+.nb2-grp{display:flex;flex-direction:column;gap:.35rem}
+.nb2-gt{display:flex;align-items:baseline;gap:.5rem}
+.nb2-gname{background:none;border:0;padding:0;cursor:pointer;color:var(--ink);font:500 1rem var(--font-text)}
+.nb2-gcount{font-size:.72rem;color:var(--ink-soft)}
+.nb2-gx{margin-left:auto;background:none;border:0;color:var(--ink-soft);font:500 .76rem var(--font-ui);cursor:pointer;padding:0}
+.nb2-nums{display:flex;flex-wrap:wrap;gap:.3rem}
+.nb2-n{min-width:2rem;height:1.7rem;padding:0 .45rem;border:1px solid var(--rule);border-radius:999px;background:none;color:var(--ink-soft);font:500 .78rem var(--font-ui);cursor:pointer}
+.nb2-n:hover{color:var(--gilt);border-color:var(--gilt)}
+.nb2-n.rm{color:var(--ink);border-style:dashed}
+.nb2-add{align-self:flex-start}
 .nb2-refs .lbl{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-right:.2rem}
 .nb2-chip{display:inline-flex;align-items:center;gap:.2rem;border:1px solid var(--rule);border-radius:999px;padding:.15rem .3rem .15rem .65rem;font-size:.82rem}
 .nb2-chip button{background:none;border:0;color:var(--ink-soft);cursor:pointer;font-size:.95rem;padding:0 .25rem}
@@ -2548,9 +2567,30 @@ function editEntry(id, addRefs) {
   const date = el('p', 'nb2-date', id ? nbWhen(e) : new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }));
   const ta = el('textarea', 'nb2-body'); ta.placeholder = 'Write freely…'; ta.value = e.body || ''; ta.setAttribute('aria-label', 'Journal entry');
   const refs = el('div', 'nb2-refs');
-  const drawRefs = () => { refs.replaceChildren(el('span', 'lbl', 'Verses'));
-    e.refs.forEach(r => { const c = el('span', 'nb2-chip'); c.appendChild(refLink(r)); const x = el('button', null, '×'); x.type = 'button'; x.setAttribute('aria-label', 'Remove ' + refText(r));
-      x.addEventListener('click', () => { e.refs = e.refs.filter(y => y !== r); drawRefs(); queue(); }); c.appendChild(x); refs.appendChild(c); });
+  let editing = false;
+  const drawRefs = () => {
+    const head = el('div', 'nb2-rhead'); head.append(el('span', 'lbl', 'Verses'));
+    if (e.refs.length) { const ed = el('button', 'nb2-edit', editing ? 'Done' : 'Edit'); ed.type = 'button'; ed.addEventListener('click', () => { editing = !editing; drawRefs(); }); head.append(ed); }
+    refs.replaceChildren(head);
+    // group by book and chapter, in Bible order
+    const bi = c => manifest.books.findIndex(b => b.code === c), groups = new Map();
+    e.refs.slice().sort((a, b) => { const [ca, ha, va] = a.split('.'), [cb, hb, vb] = b.split('.'); return bi(ca) - bi(cb) || ha - hb || parseInt(va, 10) - parseInt(vb, 10); })
+      .forEach(r => { const [c, ch] = r.split('.'); const k = c + '.' + ch; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
+    groups.forEach((rs, k) => {
+      const [c, ch] = k.split('.'), g = el('div', 'nb2-grp'), t = el('div', 'nb2-gt');
+      const name = el('button', 'nb2-gname', (bookOf(c) ? bookOf(c).name : c).replace(/^Psalms$/, 'Psalm') + ' ' + ch); name.type = 'button';
+      name.addEventListener('click', () => { closePanel(); closeSheets(); go(c, +ch, parseInt(rs[0].split('.')[2], 10)); });
+      t.append(name, el('span', 'nb2-gcount', rs.length + (rs.length === 1 ? ' verse' : ' verses')));
+      if (editing) { const all = el('button', 'nb2-gx', 'Remove all'); all.type = 'button'; all.addEventListener('click', () => { e.refs = e.refs.filter(y => !rs.includes(y)); drawRefs(); queue(); }); t.append(all); }
+      const nums = el('div', 'nb2-nums');
+      rs.forEach(r => {
+        const v = r.split('.')[2], n = el('button', 'nb2-n' + (editing ? ' rm' : ''), editing ? v + ' ×' : v); n.type = 'button';
+        n.setAttribute('aria-label', (editing ? 'Remove ' : 'Open ') + refText(r));
+        n.addEventListener('click', () => { if (editing) { e.refs = e.refs.filter(y => y !== r); drawRefs(); queue(); } else { closePanel(); closeSheets(); go(c, +ch, parseInt(v, 10)); } });
+        nums.append(n);
+      });
+      g.append(t, nums); refs.append(g);
+    });
     const a = el('button', 'nb2-add', '+ Add selected verses'); a.type = 'button';
     a.addEventListener('click', () => { const r = selRefs(); if (!r.length) { toast('Tap verses in the text first (up to ' + MAXSEL + '), then add them here.'); return; } e.refs = [...new Set([...e.refs, ...r])]; drawRefs(); queue(); });
     refs.appendChild(a); };
@@ -3149,6 +3189,42 @@ body.mapfull header.bar,body.mapfull #tabbar{visibility:hidden}
   addEventListener('keydown', e => { if (e.key === 'Escape' && !$q('#mapView').hidden) { if (document.body.classList.contains('mapfull')) exitFull(); else closeMapView(); } });
   // the Map in the menu opens this full map too
   openMap = openMapView;
+})();
+</script>
+<script>
+/* the verse menu: drag it out of the way, or shrink it to a small pill */
+(function () {
+  const bar = $('#vbar'), top = bar.querySelector('.vbar-top');
+  const grip = el('div', 'vbar-grip'); grip.title = 'Drag to move · double-tap to reset'; bar.prepend(grip);
+  const mb = el('button', 'vbar-min', '–'); mb.type = 'button'; mb.setAttribute('aria-label', 'Minimise'); top.insertBefore(mb, $('#vbarClose'));
+  const KEY = 'sog.vbar'; let st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  function place() {
+    if (st.x == null) { ['left', 'top', 'bottom', 'transform'].forEach(p => bar.style.removeProperty(p)); return; }
+    const r = bar.getBoundingClientRect();
+    const x = Math.min(Math.max(8, st.x * innerWidth), innerWidth - r.width - 8), y = Math.min(Math.max(8, st.y * innerHeight), innerHeight - r.height - 8);
+    bar.style.setProperty('left', x + 'px', 'important'); bar.style.setProperty('top', y + 'px', 'important');
+    bar.style.setProperty('bottom', 'auto', 'important'); bar.style.setProperty('transform', 'none', 'important');
+  }
+  function setMini(m) { st.mini = m; keep(); bar.classList.toggle('mini', m); mb.textContent = m ? '+' : '–'; mb.setAttribute('aria-label', m ? 'Expand' : 'Minimise'); requestAnimationFrame(place); }
+  mb.addEventListener('click', e => { e.stopPropagation(); setMini(!bar.classList.contains('mini')); });
+  let d = null, moved = false;
+  bar.addEventListener('pointerdown', e => {
+    if (!(e.target.closest('.vbar-top') || e.target.closest('.vbar-grip')) || e.target.closest('button')) return;
+    const r = bar.getBoundingClientRect(); d = { dx: e.clientX - r.left, dy: e.clientY - r.top, id: e.pointerId, x0: e.clientX, y0: e.clientY, onRef: !!e.target.closest('#vbarRef') }; moved = false;
+    try { bar.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  bar.addEventListener('pointermove', e => {
+    if (!d || e.pointerId !== d.id) return;
+    if (!moved && Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 5) return;
+    moved = true; bar.classList.add('dragging');
+    st.x = (e.clientX - d.dx) / innerWidth; st.y = (e.clientY - d.dy) / innerHeight; place(); e.preventDefault();
+  });
+  const end = e => { if (!d) return; const tap = !moved && d.onRef && e.type === 'pointerup'; d = null; bar.classList.remove('dragging'); if (moved) keep(); else if (tap && bar.classList.contains('mini')) setMini(false); };
+  bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
+  grip.addEventListener('dblclick', () => { delete st.x; delete st.y; keep(); place(); });
+  new MutationObserver(() => { if (!bar.hidden) { bar.classList.toggle('mini', !!st.mini); mb.textContent = st.mini ? '+' : '–'; requestAnimationFrame(place); } }).observe(bar, { attributes: true, attributeFilter: ['hidden'] });
+  addEventListener('resize', () => { if (!bar.hidden) place(); });
 })();
 </script>
 <div id="hello" hidden role="dialog" aria-modal="true" aria-labelledby="helloT">
