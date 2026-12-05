@@ -486,6 +486,10 @@ details.dict { margin-top: .7rem; } .dict-p { font-family: var(--font-text); fon
 .phr-en { font: 500 1.15rem var(--font-text); color: var(--ink); }
 .phr-or { font-size: 1.35rem; margin-top: .3rem; }
 .phr-w { border-top: 1px solid var(--rule); padding: .7rem 0; }
+.phr-sum { font: 400 1.02rem/1.7 var(--font-text); margin: 0; }
+.phr-sum b { font-weight: 600; color: var(--ink); }
+.phr-verse { font: 400 1.02rem/1.65 var(--font-text); margin: 0 0 .3rem; }
+.phr-verse mark { background: color-mix(in srgb, var(--gilt) 28%, transparent); color: var(--ink); border-radius: 3px; padding: 0 2px; }
 .phr-wt { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; }
 .phr-wt b { font: 600 .95rem var(--font-ui); }
 .phr-num { font-size: .75rem; color: var(--ink-soft); }
@@ -517,11 +521,11 @@ details.dict { margin-top: .7rem; } .dict-p { font-family: var(--font-text); fon
 
 /* ---------- sidebar, notebook, line art ---------- */
 .side { position: fixed; z-index: 15; display: none; flex-direction: column; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 12px; font-family: var(--font-ui); font-size: .9rem; line-height: 1.5; overflow: hidden;
-  top: calc(env(safe-area-inset-top, 0px) + 3.9rem); bottom: 1rem; right: max(16px, env(safe-area-inset-right, 0px)); width: 380px; }
+  top: calc(env(safe-area-inset-top, 0px) + 3.9rem); bottom: 1rem; right: max(16px, env(safe-area-inset-right, 0px)); width: var(--sidew, 380px); }
 .side.open { display: flex; }
 @media (max-width: 1099px) { .side { top: 0; bottom: 0; right: 0; width: min(420px, 92vw); border-radius: 0; z-index: 26; box-shadow: -14px 0 40px rgba(0,0,0,.5); padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); } }
-body.side-docked main { padding-right: 398px; }
-body.side-docked .vbar { left: calc(50% - 199px); }
+body.side-docked main { padding-right: calc(var(--sidew, 380px) + 18px); }
+body.side-docked .vbar { left: calc(50% - var(--sidew, 380px) / 2 - 9px); }
 .side-tabs { display: flex; gap: .2rem; padding: .5rem .6rem 0; border-bottom: 1px solid var(--rule); align-items: end; }
 .side-tabs button[data-tab] { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--ink-soft); padding: .45rem .55rem .55rem; cursor: pointer; font-size: .85rem; margin-bottom: -1px; }
 .side-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--gilt); font-weight: 500; }
@@ -1765,6 +1769,30 @@ async function openPhrase(ref, list) {
     const head = el('div', 'phr-head');
     head.append(el('div', 'phr-en', list.map(w => w.en).join(' · ')), el('div', heb ? 'orig heb phr-or' : 'orig phr-or', list.map(w => lex(w.n)[0]).join(' ')), el('div', 'translit', list.map(w => lex(w.n)[1]).join(' · ')));
     p.appendChild(head);
+    // in simple words: each word's core meaning, trimmed from its dictionary entry (nothing invented)
+    const simple = e => {
+      const def = (e[4] || '').trim();
+      if (/\bname of\b/i.test(def)) return /female|wom[ae]n/i.test(def) ? 'a woman’s name' : /place|city|town|region|river|mount/i.test(def) ? 'a place name' : 'a man’s name';
+      let t = def.includes('i.e.') ? def.split(/i\.\s?e\.,?/).pop() : def;
+      t = t.replace(/\([^)]*\)/g, '').replace(/["“”]/g, '').split(';')[0];
+      t = t.split(',').map(x => x.trim()).filter(Boolean).slice(0, 3).join(', ').replace(/\s+/g, ' ').replace(/[.,:\s]+$/, '');
+      if (!t || t.length > 70) t = (e[5] || '').split(',')[0].replace(/[.\s]+$/, '').trim();
+      return t;
+    };
+    const sw = section(p, 'In simple words');
+    const sum = el('p', 'phr-sum'); list.forEach((w, i) => { if (i) sum.append(' · '); sum.append(el('b', null, w.en), ' (' + simple(lex(w.n)) + ')'); }); sw.appendChild(sum);
+    // the phrase in its verse
+    try {
+      const [c, ch, v] = ref.split('.'), bk = await loadBook(c, 'kjv'), verse = bk.chapters[+ch - 1].verses.find(x => x.v === +v);
+      const want = new Set(list.map(w => w.n)), norm = st => st[0] + parseInt(st.slice(1), 10);
+      const vp = el('p', 'phr-verse');
+      verse.t.forEach(x => {
+        if (typeof x === 'string') { vp.append(x.replace(/¶\s*/g, '')); return; }
+        const txt = x[1] & 16 ? ' ' : x[0];
+        if (x[2] && x[2].some(st => want.has(norm(st)))) vp.append(el('mark', null, txt)); else vp.append(txt);
+      });
+      const sv = section(p, 'In this verse'); sv.append(vp, el('p', 'hint', refText(ref) + ' · KJV'));
+    } catch (err) {}
     const sec = section(p, 'Word by word');
     list.forEach(w => {
       const e = lex(w.n), card = el('div', 'phr-w');
@@ -3319,6 +3347,34 @@ body.mapfull header.bar,body.mapfull #tabbar{visibility:hidden}
   grip.addEventListener('dblclick', () => { delete st.x; delete st.y; keep(); place(); });
   new MutationObserver(() => { if (!bar.hidden) { bar.classList.toggle('mini', !!st.mini); mb.textContent = st.mini ? '+' : '–'; requestAnimationFrame(place); } }).observe(bar, { attributes: true, attributeFilter: ['hidden'] });
   addEventListener('resize', () => { if (!bar.hidden) place(); });
+})();
+</script>
+<style>
+.side-resize { display: none; position: absolute; left: 0; top: 0; bottom: 0; width: 12px; cursor: ew-resize; z-index: 5; touch-action: none; }
+.side-resize::after { content: ""; position: absolute; left: 4px; top: 50%; width: 4px; height: 44px; margin-top: -22px; border-radius: 2px; background: var(--rule); transition: background .2s, height .2s; }
+.side-resize:hover::after, .side-resize.on::after { background: var(--gilt); height: 64px; margin-top: -32px; }
+@media (min-width: 1100px) { .side-resize { display: block; } }
+body.side-resizing, body.side-resizing * { cursor: ew-resize !important; user-select: none !important; }
+</style>
+<script>
+/* the side panel: drag its left edge to make it wider or narrower; double-click to switch between normal and wide */
+(function () {
+  const side = $('#side'), h = el('div', 'side-resize'); h.title = 'Drag to resize · double-click for wide or normal'; h.setAttribute('role', 'separator'); h.setAttribute('aria-orientation', 'vertical'); h.setAttribute('aria-label', 'Resize panel'); h.tabIndex = 0;
+  side.appendChild(h);
+  const MIN = 300, max = () => Math.max(MIN, Math.min(900, innerWidth - 560));
+  let w = 380; try { w = +localStorage.getItem('sog.sidew') || 380; } catch (e) {}
+  const apply = (nw, lay) => { w = Math.round(Math.min(max(), Math.max(MIN, nw))); document.documentElement.style.setProperty('--sidew', w + 'px'); if (lay && S.code && !$('#stage').hidden && typeof relayout === 'function') relayout({ verse: anchorVerse() }); };
+  const keep = () => { try { localStorage.setItem('sog.sidew', w); } catch (e) {} };
+  sideW = function () { return docked() && S.sideOpen && !document.body.classList.contains('reader') ? w + 18 : 0; };
+  apply(w, false);
+  let drag = null;
+  h.addEventListener('pointerdown', e => { drag = { x: e.clientX, w }; h.classList.add('on'); document.body.classList.add('side-resizing'); try { h.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); });
+  h.addEventListener('pointermove', e => { if (!drag) return; apply(drag.w + (drag.x - e.clientX), false); });
+  const end = () => { if (!drag) return; drag = null; h.classList.remove('on'); document.body.classList.remove('side-resizing'); keep(); apply(w, true); };
+  h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
+  h.addEventListener('dblclick', () => { apply(w > 460 ? 380 : Math.min(max(), 620), true); keep(); });
+  h.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { apply(w + (e.key === 'ArrowLeft' ? 30 : -30), true); keep(); e.preventDefault(); } });
+  addEventListener('resize', () => apply(w, false));
 })();
 </script>
 <div id="hello" hidden role="dialog" aria-modal="true" aria-labelledby="helloT">
