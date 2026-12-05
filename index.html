@@ -2487,6 +2487,8 @@ window.addEventListener('hashchange', route);
 .nb2-rhead{display:flex;align-items:center;justify-content:space-between}
 .nb2-edit{background:none;border:0;color:var(--gilt);font:500 .8rem var(--font-ui);cursor:pointer;padding:0}
 .nb2-grp{display:flex;flex-direction:column;gap:.35rem}
+.nb2-batch{display:flex;flex-direction:column;gap:.7rem}
+.nb2-batch+.nb2-batch{margin-top:.6rem;padding-top:1rem;border-top:1px dashed var(--rule)}
 .nb2-gt{display:flex;align-items:baseline;gap:.5rem}
 .nb2-gname{background:none;border:0;padding:0;cursor:pointer;color:var(--ink);font:500 1rem var(--font-text)}
 .nb2-gcount{font-size:.72rem;color:var(--ink-soft)}
@@ -2560,7 +2562,18 @@ function renderNotebook(body) {
 function editEntry(id, addRefs) {
   const body = $('#sideBody'); body.replaceChildren(); NB.editing = id || 'new';
   const e = id ? Object.assign({}, M.journal.get(id)) : { title: '', body: '', refs: [], created: new Date().toISOString() };
-  e.refs = [...new Set([...(e.refs || []), ...(addRefs || [])])];
+  // verses are kept in batches: each time verses are added, they form a new batch
+  const bi = c => manifest.books.findIndex(b => b.code === c);
+  const order = (a, b) => { const [ca, ha, va] = a.split('.'), [cb, hb, vb] = b.split('.'); return bi(ca) - bi(cb) || ha - hb || parseInt(va, 10) - parseInt(vb, 10); };
+  if (Array.isArray(e.batches) && e.batches.length) e.batches = e.batches.map(b => b.slice()).filter(b => b.length);
+  else {   // older entries: split into runs of consecutive verses
+    e.batches = []; let cur = null, prev = null;
+    (e.refs || []).slice().sort(order).forEach(r => { const [c, ch, v] = r.split('.'); const pv = prev && prev.split('.');
+      if (cur && pv && pv[0] === c && pv[1] === ch && +pv[2] + 1 === +v) cur.push(r); else { cur = [r]; e.batches.push(cur); } prev = r; });
+  }
+  const flat = () => { e.refs = [...new Set(e.batches.flat())]; };
+  const addBatch = rs => { const have = new Set(e.batches.flat()), fresh = rs.filter(r => !have.has(r)).sort(order); if (fresh.length) e.batches.push(fresh); flat(); return fresh.length; };
+  flat(); if (addRefs && addRefs.length) addBatch(addRefs);
   const bar = el('div', 'nb2-bar'), back = el('button', 'back', '‹ Notebook'), st = el('span', 'nb2-st'), del = el('button', null, 'Delete');
   back.type = del.type = 'button'; del.hidden = !id; bar.append(back, el('span', 'sp'), st, del);
   const title = el('input', 'nb2-title'); title.placeholder = 'Title'; title.value = e.title || ''; title.setAttribute('aria-label', 'Entry title'); title.maxLength = 200;
@@ -2572,27 +2585,29 @@ function editEntry(id, addRefs) {
     const head = el('div', 'nb2-rhead'); head.append(el('span', 'lbl', 'Verses'));
     if (e.refs.length) { const ed = el('button', 'nb2-edit', editing ? 'Done' : 'Edit'); ed.type = 'button'; ed.addEventListener('click', () => { editing = !editing; drawRefs(); }); head.append(ed); }
     refs.replaceChildren(head);
-    // group by book and chapter, in Bible order
-    const bi = c => manifest.books.findIndex(b => b.code === c), groups = new Map();
-    e.refs.slice().sort((a, b) => { const [ca, ha, va] = a.split('.'), [cb, hb, vb] = b.split('.'); return bi(ca) - bi(cb) || ha - hb || parseInt(va, 10) - parseInt(vb, 10); })
-      .forEach(r => { const [c, ch] = r.split('.'); const k = c + '.' + ch; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
-    groups.forEach((rs, k) => {
-      const [c, ch] = k.split('.'), g = el('div', 'nb2-grp'), t = el('div', 'nb2-gt');
-      const name = el('button', 'nb2-gname', (bookOf(c) ? bookOf(c).name : c).replace(/^Psalms$/, 'Psalm') + ' ' + ch); name.type = 'button';
-      name.addEventListener('click', () => { closePanel(); closeSheets(); go(c, +ch, parseInt(rs[0].split('.')[2], 10)); });
-      t.append(name, el('span', 'nb2-gcount', rs.length + (rs.length === 1 ? ' verse' : ' verses')));
-      if (editing) { const all = el('button', 'nb2-gx', 'Remove all'); all.type = 'button'; all.addEventListener('click', () => { e.refs = e.refs.filter(y => !rs.includes(y)); drawRefs(); queue(); }); t.append(all); }
-      const nums = el('div', 'nb2-nums');
-      rs.forEach(r => {
-        const v = r.split('.')[2], n = el('button', 'nb2-n' + (editing ? ' rm' : ''), editing ? v + ' ×' : v); n.type = 'button';
-        n.setAttribute('aria-label', (editing ? 'Remove ' : 'Open ') + refText(r));
-        n.addEventListener('click', () => { if (editing) { e.refs = e.refs.filter(y => y !== r); drawRefs(); queue(); } else { closePanel(); closeSheets(); go(c, +ch, parseInt(v, 10)); } });
-        nums.append(n);
+    // each batch on its own, with a clear gap between batches; inside a batch, grouped by chapter
+    e.batches.forEach((batch, bn) => {
+      const bx = el('div', 'nb2-batch'), groups = new Map();
+      batch.slice().sort(order).forEach(r => { const [c, ch] = r.split('.'); const k = c + '.' + ch; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
+      groups.forEach((rs, k) => {
+        const [c, ch] = k.split('.'), g = el('div', 'nb2-grp'), t = el('div', 'nb2-gt');
+        const name = el('button', 'nb2-gname', (bookOf(c) ? bookOf(c).name : c).replace(/^Psalms$/, 'Psalm') + ' ' + ch); name.type = 'button';
+        name.addEventListener('click', () => { closePanel(); closeSheets(); go(c, +ch, parseInt(rs[0].split('.')[2], 10)); });
+        t.append(name, el('span', 'nb2-gcount', rs.length + (rs.length === 1 ? ' verse' : ' verses')));
+        if (editing) { const all = el('button', 'nb2-gx', 'Remove all'); all.type = 'button'; all.addEventListener('click', () => { e.batches[bn] = e.batches[bn].filter(y => !rs.includes(y)); e.batches = e.batches.filter(b => b.length); flat(); drawRefs(); queue(); }); t.append(all); }
+        const nums = el('div', 'nb2-nums');
+        rs.forEach(r => {
+          const v = r.split('.')[2], n = el('button', 'nb2-n' + (editing ? ' rm' : ''), editing ? v + ' ×' : v); n.type = 'button';
+          n.setAttribute('aria-label', (editing ? 'Remove ' : 'Open ') + refText(r));
+          n.addEventListener('click', () => { if (editing) { e.batches[bn] = e.batches[bn].filter(y => y !== r); e.batches = e.batches.filter(b => b.length); flat(); drawRefs(); queue(); } else { closePanel(); closeSheets(); go(c, +ch, parseInt(v, 10)); } });
+          nums.append(n);
+        });
+        g.append(t, nums); bx.append(g);
       });
-      g.append(t, nums); refs.append(g);
+      refs.append(bx);
     });
     const a = el('button', 'nb2-add', '+ Add selected verses'); a.type = 'button';
-    a.addEventListener('click', () => { const r = selRefs(); if (!r.length) { toast('Tap verses in the text first (up to ' + MAXSEL + '), then add them here.'); return; } e.refs = [...new Set([...e.refs, ...r])]; drawRefs(); queue(); });
+    a.addEventListener('click', () => { const r = selRefs(); if (!r.length) { toast('Tap verses in the text first (up to ' + MAXSEL + '), then add them here.'); return; } if (!addBatch(r)) { toast('Those verses are already in this entry.'); return; } drawRefs(); queue(); });
     refs.appendChild(a); };
   let timer = null, saving = Promise.resolve();
   async function saveNow() {
@@ -2600,7 +2615,7 @@ function editEntry(id, addRefs) {
     if (!id && !title.value.trim() && !ta.value.trim() && !e.refs.length) return;
     if (!M.col) { st.textContent = marksStatusText(); return; }
     const now = new Date().toISOString(), jid = id || 'j_' + Date.now();
-    const doc = { kind: 'journal', title: title.value.trim().slice(0, 200), body: ta.value.slice(0, 50000), refs: e.refs.slice(0, 100), created: e.created || now, updated: now };
+    const doc = { kind: 'journal', title: title.value.trim().slice(0, 200), body: ta.value.slice(0, 50000), refs: e.refs.slice(0, 100), batches: e.batches.slice(0, 100), created: e.created || now, updated: now };
     try { await M.col.doc(jid).set(doc); M.journal.set(jid, doc); id = jid; NB.editing = jid; del.hidden = false; st.textContent = 'Saved'; }
     catch (err) { st.textContent = err && err.code === 'quota_exceeded' ? 'Storage is full' : 'Not saved. Try again.'; }
   }
