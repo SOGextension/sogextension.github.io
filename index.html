@@ -488,6 +488,7 @@ details.dict { margin-top: .7rem; } .dict-p { font-family: var(--font-text); fon
 .phr-w { border-top: 1px solid var(--rule); padding: .7rem 0; }
 .phr-sum { font: 400 1.02rem/1.7 var(--font-text); margin: 0; }
 .phr-sum b { font-weight: 600; color: var(--ink); }
+.phr-easy { font: 400 1.08rem/1.65 var(--font-text); margin: 0 0 .3rem; color: var(--ink); }
 .phr-verse { font: 400 1.02rem/1.65 var(--font-text); margin: 0 0 .3rem; }
 .phr-verse mark { background: color-mix(in srgb, var(--gilt) 28%, transparent); color: var(--ink); border-radius: 3px; padding: 0 2px; }
 .phr-wt { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; }
@@ -1779,8 +1780,23 @@ async function openPhrase(ref, list) {
       if (!t || t.length > 70) t = (e[5] || '').split(',')[0].replace(/[.\s]+$/, '').trim();
       return t;
     };
+    // everyday words in place of old or hard ones (explanations only; Scripture is never changed)
+    const EASY = { betroth: 'promise to marry', betrothed: 'promised to marry', espouse: 'promise to marry', espoused: 'promised to marry', infamy: 'public shame', privily: 'secretly', privately: 'secretly',
+      dismiss: 'send away', relieve: 'set free', release: 'let go', beget: 'be the father of', begat: 'was the father of', behold: 'look', thee: 'you', thou: 'you', thy: 'your', thine: 'yours', ye: 'you',
+      hath: 'has', doth: 'does', unto: 'to', spake: 'spoke', smite: 'strike', tarry: 'stay', raiment: 'clothes', victuals: 'food', abide: 'stay', bewail: 'cry over', covet: 'wrongly want', transgress: 'break God’s law',
+      iniquity: 'wrongdoing', wrought: 'made', reckon: 'count', reverence: 'deep respect', vex: 'trouble', wroth: 'very angry', woe: 'great sorrow', perceive: 'see', procure: 'get', reproach: 'shame', rebuke: 'correct sharply',
+      exhort: 'encourage', admonish: 'warn', succour: 'help', sojourn: 'live as a stranger', sojourner: 'foreigner', kindred: 'family', countenance: 'face', bosom: 'chest', loins: 'waist', apparel: 'clothes', vesture: 'clothing',
+      tidings: 'news', toil: 'hard work', yea: 'yes', nay: 'no', verily: 'truly', lest: 'so that not', whence: 'from where', whither: 'to where', thence: 'from there', hither: 'here', anon: 'soon', ere: 'before',
+      trespass: 'wrong', propitious: 'kind', contrite: 'sorry', remit: 'forgive', remission: 'forgiveness', mammon: 'money', usury: 'interest on loans', alms: 'gifts to the poor', publican: 'tax collector', publicans: 'tax collectors',
+      scourge: 'whip', ignominy: 'disgrace', ignoble: 'low', exult: 'rejoice', sanctify: 'make holy', sanctified: 'made holy', expiate: 'make up for', avenge: 'pay back', impute: 'count', engagement: 'engagement', souvenir: 'gift' };
+    const easy = t => t.replace(/[A-Za-z]+/g, w => { const r = EASY[w.toLowerCase()]; return r ? (w[0] === w[0].toUpperCase() && w[0] !== w[0].toLowerCase() ? r[0].toUpperCase() + r.slice(1) : r) : w; });
     const sw = section(p, 'In simple words');
-    const sum = el('p', 'phr-sum'); list.forEach((w, i) => { if (i) sum.append(' · '); sum.append(el('b', null, w.en), ' (' + simple(lex(w.n)) + ')'); }); sw.appendChild(sum);
+    const sum = el('p', 'phr-sum'); list.forEach((w, i) => { if (i) sum.append(' · '); sum.append(el('b', null, w.en), ' (' + easy(simple(lex(w.n))) + ')'); }); sw.appendChild(sum);
+    // the same verse in a modern translation, in today's English
+    try {
+      const [c, ch, v] = ref.split('.'), mb = await loadBook(c, 'bsb'), mv = mb.chapters[+ch - 1].verses.find(x => x.v === +v);
+      if (mv) { const se = section(p, 'In easy English'); se.append(el('p', 'phr-easy', segPlain(mv.t).replace(/¶\s*/g, '')), el('p', 'hint', refText(ref) + ' · Berean Standard Bible, a modern translation')); }
+    } catch (err) {}
     // the phrase in its verse
     try {
       const [c, ch, v] = ref.split('.'), bk = await loadBook(c, 'kjv'), verse = bk.chapters[+ch - 1].verses.find(x => x.v === +v);
@@ -1791,7 +1807,7 @@ async function openPhrase(ref, list) {
         const txt = x[1] & 16 ? ' ' : x[0];
         if (x[2] && x[2].some(st => want.has(norm(st)))) vp.append(el('mark', null, txt)); else vp.append(txt);
       });
-      const sv = section(p, 'In this verse'); sv.append(vp, el('p', 'hint', refText(ref) + ' · KJV'));
+      const sv = section(p, 'In the KJV'); sv.append(vp, el('p', 'hint', refText(ref) + ' · KJV'));
     } catch (err) {}
     const sec = section(p, 'Word by word');
     list.forEach(w => {
