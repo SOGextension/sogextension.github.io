@@ -342,7 +342,7 @@ summary { cursor: pointer; font-weight: 500; }
 .src li b { display: block; } .src li span { color: var(--ink-soft); font-size: .84rem; }
 
 /* ---------- other translations: headings, poetry lines, omitted verses ---------- */
-.sec-head { font-family: var(--font-ui); font-size: .62em; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); margin: 1.1em 0 .45em; break-after: avoid; }
+.sec-head { font-family: var(--font-ui); font-size: .66em; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); margin: 1.2em 0 .5em; break-after: avoid; }
 .sec-head.ms { font-size: .7em; color: var(--gilt); }
 .sec-ref { font-family: var(--font-ui); font-size: .58em; color: var(--ink-soft); margin: -.3em 0 .6em; break-after: avoid; }
 .speaker { font-style: italic; color: var(--ink-soft); font-size: .85em; margin: .6em 0 .2em; break-after: avoid; }
@@ -647,11 +647,9 @@ body.side-docked .vbar { left: calc(50% - var(--sidew, 380px) / 2 - 9px); }
           <option value="web">World English Bible (WEB)</option>
           <option value="asv">American Standard Version (1901)</option>
           <option value="ylt">Young’s Literal Translation (1898)</option>
-          <option value="niv">New International Version (NIV) ↗ opens on YouVersion</option>
         </select>
         <p class="hint">A translation is added only after it passes the same word-for-word verification as the KJV.</p>
-        <p class="hint" id="nivHint" hidden>The NIV is copyrighted by Biblica, so SOG cannot show its text inside the app. Choosing it opens the chapter you are reading in the NIV on YouVersion, and adds an “NIV ↗” link under every page. SOG’s own pages keep a free translation; the BSB is the closest in style.</p>
-        <label class="opt" id="nivRow" hidden><input type="checkbox" id="optNiv"> Show the “NIV ↗” link under every page</label>
+
       </div>
       <div class="setting">
         <span class="label">Appearance</span>
@@ -667,6 +665,7 @@ body.side-docked .vbar { left: calc(50% - var(--sidew, 380px) / 2 - 9px); }
       </div>
       <div class="setting">
         <label class="toggle" for="optRed"><span>Words of Jesus in red<small>As in red-letter editions</small></span><input type="checkbox" id="optRed"></label>
+        <label class="toggle" for="optSec"><span>Section titles<small>Short headings above passages, from the Berean Standard Bible; not part of the Bible text</small></span><input type="checkbox" id="optSec"></label>
         <label class="toggle" for="optItal"><span>Translators’ italics<small>Words the translators added for sense</small></span><input type="checkbox" id="optItal"></label>
         <div class="toggle"><span>Illustrations<small>Paintings and line drawings</small></span></div>
         <div class="seg" id="illusSeg"><button type="button" data-illus="color">Colour</button><button type="button" data-illus="bw">Black &amp; white</button><button type="button" data-illus="none">Scripture only</button></div>
@@ -692,7 +691,6 @@ body.side-docked .vbar { left: calc(50% - var(--sidew, 380px) / 2 - 9px); }
       <button class="vbtn" id="vbarNote" type="button"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2C8 3 5 7 4 12"/><path d="M14 2c-1 4-4 7-8 8"/><path d="M4 12l-2 2"/></svg><span id="vbarNoteLabel">Note</span></button>
     </div>
   </div>
-  <div class="vlinks" id="vlinks"></div>
   <p class="vbar-msg" id="vbarMsg" hidden></p>
 </div>
 
@@ -822,7 +820,7 @@ const store = {
   set(k, v) { try { localStorage.setItem('dc.' + k, JSON.stringify(v)); } catch (e) {} }
 };
 const DEFAULTS = { tr: 'kjv', theme: 'dark', size: 1.2, red: true, italics: true, notes: false, plates: true, illus: 'color', art: true };
-const settings = Object.assign({}, DEFAULTS, store.get('settings', {}));
+const settings = Object.assign({}, DEFAULTS, store.get('settings', {})); delete settings.niv;
 if (settings.theme !== 'light') settings.theme = 'dark';   // Charcoal is the default look
 if (!settings.calm) { settings.notes = false; settings.calm = 1; }   // quieter page: margin-note letters off unless turned back on
 let manifest = null, fidelity = null, plates = [], fills = [], ART_TAGS = {};
@@ -844,7 +842,7 @@ function applySettings(relayoutToo) {
   document.body.classList.toggle('illus-none', settings.illus === 'none');
   document.querySelectorAll('[data-illus]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.illus === settings.illus)));
   document.querySelectorAll('[data-theme-choice]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeChoice === settings.theme)));
-  $('#sizeRange').value = settings.size; $('#transSel').value = settings.tr; if ($('#optNiv')) { $('#optNiv').checked = !!settings.niv; $('#nivRow').hidden = !settings.niv; } $('#optRed').checked = settings.red;
+  $('#sizeRange').value = settings.size; $('#transSel').value = settings.tr; $('#optRed').checked = settings.red; $('#optSec').checked = settings.sec !== false;
   $('#optItal').checked = settings.italics; $('#optNotes').checked = settings.notes;
   store.set('settings', settings);
   if (relayoutToo && S.code && !$('#stage').hidden) relayout({ verse: anchorVerse() });
@@ -852,17 +850,10 @@ function applySettings(relayoutToo) {
 document.querySelectorAll('[data-theme-choice]').forEach(b => b.addEventListener('click', () => { settings.theme = b.dataset.themeChoice; applySettings(); }));
 $('#sizeRange').addEventListener('input', e => { settings.size = +e.target.value; applySettings(true); });
 $('#optRed').addEventListener('change', e => { settings.red = e.target.checked; applySettings(); });
+$('#optSec').addEventListener('change', e => { settings.sec = e.target.checked; applySettings(); if (S.code) renderChapter(S.code, S.ch, { verse: anchorVerse() }); });
 $('#optItal').addEventListener('change', e => { settings.italics = e.target.checked; applySettings(true); });
 $('#optNotes').addEventListener('change', e => { settings.notes = e.target.checked; applySettings(true); });
-$('#optNiv').addEventListener('change', e => { settings.niv = e.target.checked; applySettings(); if (S.code) show(S.page || 0); });
-const nivURL = (code, ch) => 'https://www.bible.com/bible/111/' + code + '.' + ch + '.NIV';
 $('#transSel').addEventListener('change', e => {
-  if (e.target.value === 'niv') {   // copyrighted: open it on YouVersion and keep a free translation in SOG
-    e.target.value = settings.tr; settings.niv = true; applySettings();
-    $('#nivHint').hidden = false; $('#nivRow').hidden = false; $('#optNiv').checked = true;
-    if (S.code) { window.open(nivURL(S.code, S.ch), '_blank', 'noopener'); show(S.page || 0); }
-    return;
-  }
   settings.tr = e.target.value; applySettings();
   if (S.code) renderChapter(S.code, S.ch, { verse: anchorVerse() });
 });
@@ -946,12 +937,19 @@ function buildFlow(book, meta, ch) {
     else { const h = el('p', 'sec-head' + (kind.startsWith('ms') ? ' ms' : ''), text); h.title = 'Section heading added by the publisher; not part of the Bible text'; flow.appendChild(h); }
   });
   const first = chap.verses[0];
-  if (chap.title && first && first.heads) addHeads(first.heads);     // the publisher's heading comes before the psalm's title
+  if (chap.title && first && first.heads && settings.sec !== false) addHeads(first.heads);     // the publisher's heading comes before the psalm's title
+  const preBorrow = chap.title && S.borrowHeads && S.borrowHeads[1] && !chap.verses.some(v => v.heads);
+  if (preBorrow) S.borrowHeads[1].forEach(([kind, text]) => { const h = el('p', 'sec-head borrowed' + (kind.startsWith('ms') ? ' ms' : ''), text); h.title = 'Section title from the Berean Standard Bible; not part of the Bible text'; flow.appendChild(h); });
   if (chap.title) { const t = el('p', 'ps-title'); if (typeof chap.title === 'string') t.textContent = chap.title; else chap.title.forEach(s => t.appendChild(renderSeg(s))); flow.appendChild(t); }
   let para = null, noteIx = 0, prevV = 0;
+  const borrowed = S.borrowHeads || {};
+  const ownHeads = chap.verses.some(v => v.heads);
   chap.verses.forEach((v, i) => {
-    if (v.heads && !(i === 0 && chap.title)) {
+    if (settings.sec !== false && v.heads && !(i === 0 && chap.title)) {
       addHeads(v.heads); para = null;
+    } else if (!ownHeads && borrowed[v.v] && !(i === 0 && preBorrow)) {
+      borrowed[v.v].forEach(([kind, text]) => { const h = el('p', 'sec-head borrowed' + (kind.startsWith('ms') ? ' ms' : ''), text); h.title = 'Section title from the Berean Standard Bible; not part of the Bible text'; flow.appendChild(h); });
+      para = null;
     }
     if (false) {
       [].forEach(([kind, text]) => {
@@ -1036,6 +1034,12 @@ async function renderChapter(code, ch, opts = {}) {
   }
   Object.assign(S, { code, ch, meta });
   store.set('last', code + '-' + ch);
+  S.borrowHeads = null;
+  if (settings.sec !== false && !book.chapters[ch - 1].verses.some(v => v.heads)) {
+    try { const hb = await loadBook(code, 'bsb'), hc = hb.chapters[ch - 1], m = {};
+      if (hc) hc.verses.forEach(v => { const hs = (v.heads || []).filter(([k]) => /^(s\d|ms)/.test(k)); if (hs.length) m[v.v] = hs; });
+      S.borrowHeads = m; } catch (e) {}
+  }
   buildFlow(book, meta, ch);
   closeVerseBar();
   applyMarks(false);
@@ -1143,7 +1147,6 @@ function show(p, flashVerse) {
   if (!L.single) { $('#rhR').textContent = ref(p + 1); $('#folR').textContent = p + 1 < S.pages ? String(p + 2) : ''; }
   const shown = L.single ? 'page ' + (p + 1) : 'pages ' + (p + 1) + (p + 2 <= S.pages ? '–' + (p + 2) : '');
   const where = $('#where'); where.replaceChildren(el('b', null, name + ' ' + S.ch), ' · ' + shown + ' of ' + S.pages);
-  if (settings.niv) { const a = el('a', 'niv-link', 'NIV ↗'); a.href = 'https://www.bible.com/bible/111/' + S.code + '.' + S.ch + '.NIV'; a.target = '_blank'; a.rel = 'noopener'; a.title = 'Read this chapter in the NIV on YouVersion'; where.append(' · ', a); }
   // ribbon marks the page where your place is kept
   const rb = $('#ribbon');
   // lies in the spine (two pages) or the outer margin (one page), never over the text
@@ -1512,11 +1515,6 @@ function updateVerseBar() {
   if (!S.sel) return;
   const ref = refOf(S.code, S.ch, S.sel), m = M.map.get(ref) || {};
   $('#vbarRef').textContent = S.meta.name + ' ' + S.ch + ':' + S.sel;
-  const links = $('#vlinks'); links.replaceChildren(el('span', null, 'Read on YouVersion:'));
-  [['NIV', 111], ['NLT', 116]].forEach(([abbr, id]) => {
-    const a = el('a', null, abbr); a.href = 'https://www.bible.com/bible/' + id + '/' + S.code + '.' + S.ch + '.' + S.sel + '.' + abbr;
-    a.target = '_blank'; a.rel = 'noopener'; links.appendChild(a);
-  });
   document.querySelectorAll('#vbar [data-hl]').forEach(b => b.setAttribute('aria-pressed', String((m.hl || '') === b.dataset.hl)));
   $('#vbarBm').setAttribute('aria-pressed', String(!!m.bm));
   $('#vbarBmLabel').textContent = m.bm ? 'Bookmarked' : 'Bookmark';
@@ -2446,8 +2444,7 @@ function updateVerseBar() {
   $('#vbarBm').setAttribute('aria-pressed', String(allBm));
   $('#vbarBmLabel').textContent = allBm ? 'Bookmarked' : 'Bookmark';
   $('#vbarNoteLabel').textContent = refs.length > 1 ? 'Add to notebook' : (ms[0].note ? 'Edit note' : 'Note');
-  const first = Math.min(...S.selSet), links = $('#vlinks'); links.replaceChildren(el('span', null, 'Read on YouVersion:'));
-  [['NIV', 111], ['NLT', 116]].forEach(([abbr, id]) => { const a = el('a', null, abbr); a.href = 'https://www.bible.com/bible/' + id + '/' + S.code + '.' + S.ch + '.' + first + '.' + abbr; a.target = '_blank'; a.rel = 'noopener'; links.appendChild(a); });
+  const first = Math.min(...S.selSet);
   const off = !M.col; document.querySelectorAll('#vbar .sw, #vbarBm').forEach(b => b.disabled = off);
   const msg = $('#vbarMsg'); msg.hidden = !off; msg.textContent = off ? marksStatusText() : '';
 }
@@ -2787,7 +2784,6 @@ body.reader .stage { padding-top: calc(.9rem + env(safe-area-inset-top, 0px)); }
 .controls button:disabled { opacity: .15; }
 .where { font-size: .74rem; opacity: .6; }
 .where b { font-weight: 400; }
-.niv-link { color: var(--gilt); text-decoration: none; font-weight: 500; }
 body.reader #side.open ~ #readerX { display: none; }
 @media (max-width: 760px) { #readBtn { display: inline-grid !important; } }
 </style>
@@ -3537,7 +3533,7 @@ body.side-resizing, body.side-resizing * { cursor: ew-resize !important; user-se
   function greet(name) { const t = $('#hiToast'); t.textContent = 'Welcome back, ' + name; t.hidden = false; setTimeout(() => { t.style.opacity = 0; setTimeout(() => t.hidden = true, 600); }, 2600); }
   window.SOG_TOUR_PENDING = !ls.get(DONE);
   const AGREED = 'sog.agreed.v1';
-  const POLICY = "<h3>1. Purpose</h3><p>SOG is a reading and study aid. It helps you read Scripture; it does not replace your Bible, and it is not affiliated with any church, publisher or Bible society.</p>\n<h3>2. Scripture is never changed</h3><p>Bible text is shown exactly as each translation was published. SOG does not edit, reword or paraphrase any verse. How each text was checked is set out in the Fidelity report (☰ menu).</p>\n<h3>3. Study notes</h3><p>Word meanings, dictionary entries, topics and cross-references come from public reference works, many written in the 1800s. They reflect their authors' understanding, not the voice of Scripture itself. Read them with discernment.</p>\n<h3>4. Your privacy</h3><p>There are no accounts. Your name, notes, highlights, bookmarks, journal, prayer requests and streak are saved only in this browser on this device. SOG does not upload them, sell them or share them, and there are no ads or tracking.</p>\n<p>Like any website, the site host (GitHub Pages) and the font service (Google Fonts) receive your device's internet address when the page loads. The satellite map, when online, loads imagery from EOX (s2maps.eu), which also receives your device's internet address. NIV and NLT links open YouVersion, which has its own policies.</p>\n<h3>5. Keeping your notes</h3><p>Because your notes live on your device, clearing your browser data or changing phones will remove them. Use the backup buttons in Your marks to keep a copy.</p>\n<h3>6. Sources and credits</h3><p>Translations are in the public domain. Study data includes works under the CC BY-SA licence (Theographic, Open Scriptures). Paintings are public-domain Old Master works; each is credited in the Fidelity report.</p>\n<h3>7. Use</h3><p>SOG is free for personal use. It is provided as it is, without guarantees, and may change over time. Using SOG means you accept these points.</p>";
+  const POLICY = "<h3>1. Purpose</h3><p>SOG is a reading and study aid. It helps you read Scripture; it does not replace your Bible, and it is not affiliated with any church, publisher or Bible society.</p>\n<h3>2. Scripture is never changed</h3><p>Bible text is shown exactly as each translation was published. SOG does not edit, reword or paraphrase any verse. How each text was checked is set out in the Fidelity report (☰ menu).</p>\n<h3>3. Study notes</h3><p>Word meanings, dictionary entries, topics and cross-references come from public reference works, many written in the 1800s. They reflect their authors' understanding, not the voice of Scripture itself. Read them with discernment.</p>\n<h3>4. Your privacy</h3><p>There are no accounts. Your name, notes, highlights, bookmarks, journal, prayer requests and streak are saved only in this browser on this device. SOG does not upload them, sell them or share them, and there are no ads or tracking.</p>\n<p>Like any website, the site host (GitHub Pages) and the font service (Google Fonts) receive your device's internet address when the page loads. The satellite map, when online, loads imagery from EOX (s2maps.eu), which also receives your device's internet address.</p>\n<h3>5. Keeping your notes</h3><p>Because your notes live on your device, clearing your browser data or changing phones will remove them. Use the backup buttons in Your marks to keep a copy.</p>\n<h3>6. Sources and credits</h3><p>Translations are in the public domain. Study data includes works under the CC BY-SA licence (Theographic, Open Scriptures). Paintings are public-domain Old Master works; each is credited in the Fidelity report.</p>\n<h3>7. Use</h3><p>SOG is free for personal use. It is provided as it is, without guarantees, and may change over time. Using SOG means you accept these points.</p>";
   $('#policyText').innerHTML = POLICY; $('#policyText2').innerHTML = POLICY;
   const pages = ['intro', 'policy', 'name'];
   function page(n) { document.querySelectorAll('#helloCard section').forEach(x => x.hidden = x.dataset.p !== n);
