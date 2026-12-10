@@ -552,6 +552,15 @@ body.side-docked .vbar { left: calc(50% - var(--sidew, 380px) / 2 - 9px); }
 .endart { display: flex; align-items: center; justify-content: center; break-inside: avoid; }
 .endart .lineart { opacity: .55; }
 .leaf-art { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.book.np-on #leafR { z-index: 4; }
+.np { pointer-events: auto; position: absolute; inset: var(--mt, 48px) var(--mo, 40px) var(--mb, 48px) var(--mo, 40px); display: flex; flex-direction: column; gap: .5em; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink); font-family: var(--font-text); }
+.np-k { font: 600 .62em var(--font-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--gilt); }
+.np-t { font-variant: small-caps; letter-spacing: .14em; color: var(--gilt); font-size: .95em; }
+.np-x { flex: 1; overflow: hidden; line-height: 1.75; color: var(--ink); opacity: .82; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.np-x sup { font-size: .6em; color: var(--ink-soft); margin-right: .15em; }
+.np-go { align-self: center; font: 600 .7em var(--font-ui); color: #141210; background: var(--gilt); border-radius: 999px; padding: .55em 1.3em; }
+.np:hover .np-x { opacity: 1; }
+.np-end { font-family: var(--font-text); color: var(--ink-soft); letter-spacing: .1em; font-variant: small-caps; }
 .leaf-art .lineart { opacity: .45; }
 .illus-bw .lineart { stroke: var(--ink); opacity: .45; }
 .illus-bw .plate img, .illus-bw .viewer img { filter: grayscale(1); }
@@ -1141,9 +1150,15 @@ function show(p, flashVerse) {
   };
   $('#rhL').textContent = ref(p);
   $('#folL').textContent = p < S.pages ? String(p + 1) : '';
-  { const lr = $('#leafR'); let la = lr.querySelector('.leaf-art'); const blank = !L.single && p + 1 >= S.pages && settings.illus !== 'none';
+  { const lr = $('#leafR'); let la = lr.querySelector('.leaf-art'); const blank = !L.single && p + 1 >= S.pages;
     if (blank && !la) { la = el('div', 'leaf-art'); lr.appendChild(la); }
-    if (la) { la.hidden = !blank; if (blank) { const pl = pickArt(S.endText || '', S.artUsed || new Set()); if (pl) { const n = artFor(pl, '62%'); n.style.pointerEvents = 'auto'; la.replaceChildren(n); } else la.replaceChildren(); } } }
+    if (la) { la.hidden = !blank; if (blank) {
+      // a blank right-hand page: a painting for the chapter's ending if one fits, otherwise the start of the next chapter
+      const pl = settings.illus !== 'none' ? pickArt(S.endText || '', S.artUsed || new Set()) : null;
+      if (pl) { const n = artFor(pl, '62%'); n.style.pointerEvents = 'auto'; la.replaceChildren(n); delete la.dataset.k; }
+      else nextPreview(la);
+    }
+    $('#book').classList.toggle('np-on', blank); } }
   if (!L.single) { $('#rhR').textContent = ref(p + 1); $('#folR').textContent = p + 1 < S.pages ? String(p + 2) : ''; }
   const shown = L.single ? 'page ' + (p + 1) : 'pages ' + (p + 1) + (p + 2 <= S.pages ? '–' + (p + 2) : '');
   const where = $('#where'); where.replaceChildren(el('b', null, name + ' ' + S.ch), ' · ' + shown + ' of ' + S.pages);
@@ -1181,6 +1196,26 @@ function neighbour(code, ch, dir) {
   }
   if (ch > 1) return { code, ch: ch - 1 };
   const p = manifest.books[i - 1]; return p ? { code: p.code, ch: p.chapters.length } : null;
+}
+async function nextPreview(la) {
+  const i = manifest.books.findIndex(b => b.code === S.code), b = manifest.books[i];
+  let code = S.code, ch = S.ch + 1;
+  if (ch > b.chapters.length) { const nb = manifest.books[i + 1]; if (!nb) { la.replaceChildren(el('div', 'np-end', 'The end of the Bible')); delete la.dataset.k; return; } code = nb.code; ch = 1; }
+  const key = (settings.tr || 'kjv') + ':' + code + '.' + ch;
+  if (la.dataset.k === key && la.firstChild) return;
+  la.dataset.k = key; la.replaceChildren();
+  try {
+    const bk = await loadBook(code), chap = bk.chapters[ch - 1], meta = manifest.books.find(x => x.code === code);
+    if (la.dataset.k !== key) return;
+    const box = el('button', 'np'); box.type = 'button'; box.setAttribute('aria-label', 'Continue to ' + meta.name + ' ' + ch);
+    box.style.fontSize = getComputedStyle($('#flow')).fontSize;
+    box.append(el('span', 'np-k', 'Next'), el('span', 'np-t', (code !== S.code ? meta.name + ' · ' : '') + (code === 'PSA' ? 'Psalm ' : 'Chapter ') + ch));
+    const txt = el('span', 'np-x');
+    chap.verses.slice(0, 10).forEach(v => { txt.append(el('sup', null, String(v.v)), ' ' + segPlain(v.t).replace(/¶\s*/g, '') + ' '); });
+    box.append(txt, el('span', 'np-go', 'Continue ›'));
+    box.addEventListener('click', () => go(code, ch));
+    la.replaceChildren(box);
+  } catch (e) { delete la.dataset.k; }
 }
 function go(code, ch, v) {
   const h = '#' + code + '-' + ch + (v ? '-' + v : '');
