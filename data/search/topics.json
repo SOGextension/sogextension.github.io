@@ -188,7 +188,6 @@
 "enemy",
 "hate",
 "hurt",
-"love",
 "people",
 "revenge"
 ],
@@ -622,8 +621,6 @@
 },
 "trust": {
 "words": [
-"believe",
-"faith",
 "trust"
 ],
 "verses": [
