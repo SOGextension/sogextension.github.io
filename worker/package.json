@@ -1,0 +1,17 @@
+{
+  "name": "sog-ask",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --format=esm --platform=browser --conditions=worker,browser --target=es2022 --minify --outfile=dist/worker.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261216.1",
+    "esbuild": "^0.28.2",
+    "json-schema-to-ts": "^3.1.1",
+    "typescript": "^7.0.2"
+  }
+}

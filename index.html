@@ -476,6 +476,11 @@ details.dict { margin-top: .7rem; } .dict-p { font-family: var(--font-text); fon
 .sr-ch { display: flex; align-items: baseline; gap: .6rem; width: 100%; text-align: left; background: color-mix(in srgb, var(--gilt) 10%, transparent); border: 1px solid color-mix(in srgb, var(--gilt) 45%, var(--rule)); border-radius: 12px; padding: .6rem .8rem; margin: .4rem 0 .6rem; cursor: pointer; color: var(--ink); }
 .sr-ch b { font: 500 1rem var(--font-text); }
 .sr-chk { font: 600 .66rem var(--font-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--gilt); }
+.ask-box { border-left: 3px solid var(--gilt); padding: .5rem .8rem; margin: .5rem 0 .7rem; background: color-mix(in srgb, var(--gilt) 7%, transparent); border-radius: 0 10px 10px 0; }
+.ask-k { display: block; font: 600 .66rem var(--font-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--gilt); }
+.ask-a { display: block; font: 600 1.35rem var(--font-text); color: var(--ink); margin: .15rem 0; }
+.ask-n { display: block; font: 400 .72rem var(--font-ui); color: var(--ink-soft); }
+.ask-hint { font: 400 .74rem var(--font-ui); color: var(--ink-soft); margin: .35rem 0 0; }
 .sr-chg { margin-left: auto; font: 500 .8rem var(--font-ui); color: var(--gilt); }
 .feel-ask { font: 500 1.15rem var(--font-text); color: var(--ink); margin: .2rem 0 .6rem; }
 .feel-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0 .9rem; }
@@ -2171,7 +2176,7 @@ async function bibleSearch(q) {
     const vc = manifest.books.find(b => b.code === direct.c).chapters[direct.ch - 1] || 1, res = [];
     if (direct.v) { const end = direct.v2 || direct.v; res.push(direct.c + '.' + direct.ch + '.' + direct.v + (direct.v2 ? '-' + direct.v2 : '')); for (let v = end + 1; v <= Math.min(vc, end + 6); v++) res.push(direct.c + '.' + direct.ch + '.' + v); }
     else for (let v = 1; v <= vc; v++) res.push(direct.c + '.' + direct.ch + '.' + v);
-    res.chapter = direct.c + '.' + direct.ch; return res;
+    res.chapter = direct.c + '.' + direct.ch; res.direct = true; return res;
   }
   if (direct) phrRefs.push(direct.c + '.' + direct.ch + '.' + (direct.v ? direct.v + (direct.v2 ? '-' + direct.v2 : '') : '1-' + Math.min(5, manifest.books.find(b => b.code === direct.c).chapters[direct.ch - 1] || 5)));
   phr.forEach(e => e.r.forEach(r => { if (!phrRefs.includes(r)) phrRefs.push(r); }));
@@ -2194,17 +2199,55 @@ async function bibleSearch(q) {
   out.chapter = direct ? direct.c + '.' + direct.ch : longPhr ? longPhr.split('.').slice(0, 2).join('.') : (bestCh && bestCh[1] >= 4 && !chosen.length ? bestCh[0] : null);
   return out;
 }
+/* ---------- Short answers: SOG's small server asks Claude for a 1–5 word answer and verse references.
+   Only the question is sent. Verse text always comes from SOG's own files; unknown references are dropped. ---------- */
+const ASK_URL = '';   // the Cloudflare Worker address, e.g. https://sog-ask.NAME.workers.dev
+const ASKC = new Map();
+function validRef(r) {
+  const m = /^([1-3]?[A-Z]{2,3})\.(\d+)\.(\d+)(?:-(\d+))?$/.exec(r || ''); if (!m || !SR.refs) return false;
+  if (!SR.refSet) SR.refSet = new Set(SR.refs);
+  return SR.refSet.has(m[1] + '.' + m[2] + '.' + m[3]) && (!m[4] || SR.refSet.has(m[1] + '.' + m[2] + '.' + m[4]));
+}
+async function askShort(q) {
+  const k = q.toLowerCase().replace(/\s+/g, ' ').trim();
+  if (ASKC.has(k)) return ASKC.get(k);
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 9000);
+  try {
+    const r = await fetch(ASK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: q.slice(0, 300) }), signal: ctl.signal });
+    if (r.status === 429) return { limit: true };
+    if (!r.ok) return null;
+    const d = await r.json(); await searchLoad();
+    const res = { answer: String(d.answer || '').slice(0, 60), refs: (Array.isArray(d.refs) ? d.refs : []).filter(validRef).slice(0, 10) };
+    ASKC.set(k, res); return res;
+  } catch (e) { return null; } finally { clearTimeout(tm); }
+}
 function searchPane(pane) {
   const inp = el('input', 'marks-search'); inp.type = 'search'; inp.id = 'searchQ'; inp.placeholder = 'Ask or describe anything, e.g. I feel anxious about the future'; inp.setAttribute('aria-label', 'Search the Bible');
-  const out = el('div', 'sr-out'); pane.append(inp, out);
+  const out = el('div', 'sr-out'), hint = el('p', 'ask-hint', 'Press Enter (or Search on a phone) for a short answer.'); hint.hidden = true;
+  pane.append(inp, hint, out);
   let t, run = 0;
-  inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(go2, 300); });
-  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(t); go2(); } });
-  async function go2() {
-    const q = inp.value.trim(), me = ++run; out.replaceChildren(); if (q.length < 2) return;
+  const canAsk = () => !!ASK_URL && navigator.onLine !== false;
+  inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => go2(false), 300); });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(t); go2(true); } });
+  async function go2(ask) {
+    const q = inp.value.trim(), me = ++run; out.replaceChildren(); hint.hidden = true; if (q.length < 2) return;
     out.appendChild(el('p', 'hint', '…'));
     let refs; try { refs = await bibleSearch(q); } catch (e) { if (me === run) out.replaceChildren(el('p', 'marks-empty', 'Search could not load. Check your connection and try again.')); return; }
-    if (me !== run) return; out.replaceChildren();
+    if (me !== run) return;
+    let box = null;
+    if (ask && canAsk() && !refs.direct) {
+      const a = await askShort(q); if (me !== run) return;
+      if (a && a.limit) { box = el('p', 'ask-hint', 'Today’s short answers are used up. The verses below still work.'); }
+      else if (a && a.answer) {
+        box = el('div', 'ask-box'); box.append(el('span', 'ask-k', 'Short answer'), el('b', 'ask-a', a.answer), el('span', 'ask-n', 'Written by AI and may be wrong. The verses below are Scripture.'));
+        if (a.refs.length) {   // its verses first, then SOG's own matches, without repeats
+          const start = r => r.replace(/-\d+$/, ''), seen = new Set(a.refs.map(start)), merged = a.refs.slice();
+          refs.forEach(r => { if (!seen.has(start(r))) { seen.add(start(r)); merged.push(r); } });
+          merged.chapter = null; refs = merged;
+        }
+      }
+    } else if (!ask && canAsk() && !refs.direct && q.split(/\s+/).length >= 3) hint.hidden = false;
+    out.replaceChildren(); if (box) out.appendChild(box);
     if (!refs.length) { out.appendChild(el('p', 'marks-empty', 'No verses found.')); return; }
     if (refs.chapter) { const [c, ch] = refs.chapter.split('.'), b = bookOf(c), card = el('button', 'sr-ch'); card.type = 'button';
       card.append(el('span', 'sr-chk', 'Passage'), el('b', null, (b ? b.name : c).replace(/^Psalms$/, 'Psalm') + ' ' + ch), el('span', 'sr-chg', 'Read the chapter ›'));
@@ -3826,7 +3869,7 @@ body.side-resizing, body.side-resizing * { cursor: ew-resize !important; user-se
   function greet(name) { const t = $('#hiToast'); t.textContent = 'Welcome back, ' + name; t.hidden = false; setTimeout(() => { t.style.opacity = 0; setTimeout(() => t.hidden = true, 600); }, 2600); }
   window.SOG_TOUR_PENDING = !ls.get(DONE);
   const AGREED = 'sog.agreed.v1';
-  const POLICY = "<h3>1. Purpose</h3><p>SOG is a reading and study aid. It helps you read Scripture; it does not replace your Bible, and it is not affiliated with any church, publisher or Bible society.</p>\n<h3>2. Scripture is never changed</h3><p>Bible text is shown exactly as each translation was published. SOG does not edit, reword or paraphrase any verse. How each text was checked is set out in the Fidelity report (☰ menu).</p>\n<h3>3. Study notes</h3><p>Word meanings, dictionary entries, topics and cross-references come from public reference works, many written in the 1800s. They reflect their authors' understanding, not the voice of Scripture itself. Read them with discernment.</p>\n<h3>4. Your privacy</h3><p>There are no accounts. Your name, notes, highlights, bookmarks, journal, prayer requests and streak are saved only in this browser on this device. SOG does not upload them, sell them or share them, and there are no ads or tracking.</p>\n<p>Like any website, the site host (GitHub Pages) and the font service (Google Fonts) receive your device's internet address when the page loads. The satellite map, when online, loads imagery from EOX (s2maps.eu), which also receives your device's internet address.</p>\n<h3>5. Keeping your notes</h3><p>Because your notes live on your device, clearing your browser data or changing phones will remove them. Use the backup buttons in Your marks to keep a copy.</p>\n<h3>6. Sources and credits</h3><p>Translations are in the public domain. Study data includes works under the CC BY-SA licence (Theographic, Open Scriptures). Paintings are public-domain Old Master works; each is credited in the Fidelity report.</p>\n<h3>7. Use</h3><p>SOG is free for personal use. It is provided as it is, without guarantees, and may change over time. Using SOG means you accept these points.</p>";
+  const POLICY = "<h3>1. Purpose</h3><p>SOG is a reading and study aid. It helps you read Scripture; it does not replace your Bible, and it is not affiliated with any church, publisher or Bible society.</p>\n<h3>2. Scripture is never changed</h3><p>Bible text is shown exactly as each translation was published. SOG does not edit, reword or paraphrase any verse. How each text was checked is set out in the Fidelity report (☰ menu).</p>\n<h3>3. Study notes</h3><p>Word meanings, dictionary entries, topics and cross-references come from public reference works, many written in the 1800s. They reflect their authors' understanding, not the voice of Scripture itself. Read them with discernment.</p>\n<h3>4. Your privacy</h3><p>There are no accounts. Your name, notes, highlights, bookmarks, journal, prayer requests and streak are saved only in this browser on this device. SOG does not upload them, sell them or share them, and there are no ads or tracking.</p>\n<p>Like any website, the site host (GitHub Pages) and the font service (Google Fonts) receive your device's internet address when the page loads. The satellite map, when online, loads imagery from EOX (s2maps.eu), which also receives your device's internet address.</p><p>Short answers in Search: only when you press Enter while online, the words you typed are sent through SOG's small server to Anthropic, whose AI model (Claude) writes a 1–5 word answer and a list of verse references. Nothing else is sent: not your name, notes or prayers. The answer is written by AI and may be wrong; the verses shown are always the Bible text from SOG's own files, unchanged. To keep a daily limit, the server keeps a scrambled code made from your internet address for two days, never the address itself. Anthropic handles the question under its own privacy policy.</p>\n<h3>5. Keeping your notes</h3><p>Because your notes live on your device, clearing your browser data or changing phones will remove them. Use the backup buttons in Your marks to keep a copy.</p>\n<h3>6. Sources and credits</h3><p>Translations are in the public domain. Study data includes works under the CC BY-SA licence (Theographic, Open Scriptures). Paintings are public-domain Old Master works; each is credited in the Fidelity report.</p>\n<h3>7. Use</h3><p>SOG is free for personal use. It is provided as it is, without guarantees, and may change over time. Using SOG means you accept these points.</p>";
   $('#policyText').innerHTML = POLICY; $('#policyText2').innerHTML = POLICY;
   const pages = ['intro', 'policy', 'name'];
   function page(n) { document.querySelectorAll('#helloCard section').forEach(x => x.hidden = x.dataset.p !== n);
