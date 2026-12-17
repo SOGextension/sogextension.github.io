@@ -473,6 +473,10 @@ summary { cursor: pointer; font-weight: 500; }
 .ev { margin: .15rem 0; font-size: .88rem; }
 details.dict { margin-top: .7rem; } .dict-p { font-family: var(--font-text); font-size: 1rem; line-height: 1.5; margin: .4rem 0; }
 .map { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); display: block; margin: .4rem 0; }
+.sr-ch { display: flex; align-items: baseline; gap: .6rem; width: 100%; text-align: left; background: color-mix(in srgb, var(--gilt) 10%, transparent); border: 1px solid color-mix(in srgb, var(--gilt) 45%, var(--rule)); border-radius: 12px; padding: .6rem .8rem; margin: .4rem 0 .6rem; cursor: pointer; color: var(--ink); }
+.sr-ch b { font: 500 1rem var(--font-text); }
+.sr-chk { font: 600 .66rem var(--font-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--gilt); }
+.sr-chg { margin-left: auto; font: 500 .8rem var(--font-ui); color: var(--gilt); }
 .feel-ask { font: 500 1.15rem var(--font-text); color: var(--ink); margin: .2rem 0 .6rem; }
 .feel-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0 .9rem; }
 .feel-chip { background: none; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink-soft); font: 500 .8rem var(--font-ui); padding: .35rem .8rem; cursor: pointer; }
@@ -2049,7 +2053,8 @@ function openFind() {
 
 /* ---------- Search: any question or statement -> the verses that speak to it (verses only, no commentary) ---------- */
 const SR = { idx: null, refs: null, cache: new Map(), topics: null };
-const SSTOP = new Set('a an and are as at be by can do does did for from how i in is it its me my of on or should the to was what when where who why will with you your yourself we us our they them their he him his she her this that these those there here then than so but if not no nor all any some into unto upon also have has had hath shall would could may might must o oh ye thee thou thy thine shalt art which whom whose am being been were let make made say said saith come came go went one two out up down over again very much more most such even yet now about after before through every own same thing things bible verse verses scripture says say tell teach teaches about regarding'.split(' '));
+const SSTOP = new Set('a an and are as at be by can do does did for from how i in is it its me my of on or should the to was what when where who why will with you your yourself we us our they them their he him his she her this that these those there here then than so but if not no nor all any some into unto upon also have has had hath shall would could may might must o oh ye thee thou thy thine shalt art which whom whose am being been were let make made say said saith come came go went one two out up down over again very much more most such even yet now about after before through every own same thing things bible verse verses scripture says say tell teach teaches about regarding feel feeling feels im really so very like want need help please today tonight much just ive get got getting okay ok allowed deal dealing handle cope coping overcome manage way ways stop stopping keep'.split(' '));
+const SGENERIC = new Set('god gods jesus christ lord bible spiritual heaven holy'.split(' '));
 const SSUF = [['ies','y'],['ied','y'],['iest','y'],['ness',''],['ments','ment'],['fulness',''],['ful',''],['edst',''],['est',''],['eth',''],['ings',''],['ing',''],['edly',''],['ed',''],['ly',''],['es',''],['s','']];
 function sstem(w) {
   w = w.toLowerCase().replace(/[’']/g, ''); if (w.length <= 3) return w;
@@ -2088,11 +2093,13 @@ const SCONCEPT = {
   church: 'church assembly congregation brethren', baptism: 'baptize baptized', communion: 'bread cup supper body blood', holy: 'holy spirit sanctify', spirit: 'spirit ghost',
   jesus: 'jesus christ lord son', god: 'lord', lord: 'lord', devil: 'devil satan', satan: 'satan devil', angel: 'angel angels', angels: 'angel angels', demons: 'devils unclean spirits',
   parted: 'divided divide', part: 'divide divided', split: 'divided clave', killed: 'slew slain kill', kill: 'slay slew kill', walked: 'walked went', born: 'born birth', cross: 'cross crucified', crucifixion: 'crucified cross', rose: 'risen rose resurrection',
+  bad: 'evil affliction trouble suffer', tattoo: 'tattoo marks print cuttings flesh',
   end: 'end last days coming', world: 'world earth', judgment: 'judgment judge', resurrection: 'resurrection rise risen'
 };
 async function searchLoad() {
   if (!SR.idx) { const [ix, rf] = await Promise.all([getJSON('data/search/index.json'), getJSON('data/search/refs.json')]); SR.idx = ix; SR.refs = rf.refs; SR.n = rf.n; }
-  if (!SR.topics) { let a = {}, b = {}; try { a = await getJSON('data/daily/topics.json'); } catch (e) {} try { b = await getJSON('data/search/topics.json'); } catch (e) {} SR.topics = Object.values(b).concat(Object.values(a)); }   // the specific question topics win ties
+  if (!SR.phr) { try { SR.phr = await getJSON('data/search/phrases.json'); } catch (e) { SR.phr = []; } }
+  if (!SR.topics) { let a = {}, b = {}; try { a = await getJSON('data/daily/topics.json'); } catch (e) {} try { b = await getJSON('data/search/topics.json'); } catch (e) {} SR.topics = Object.values(b).concat(Object.values(a)); SR.topicByKey = Object.assign({}, a, b); }   // the specific question topics win ties
 }
 async function loadRank() {
   if (SR.rank) return SR.rank;
@@ -2114,7 +2121,7 @@ async function bibleSearch(q) {
   // one concept per word: the word itself, plus the words Scripture uses for it
   const concepts = [...new Set(words)].map(w => ({ main: sstem(w), alts: [...new Set((SCONCEPT[w] || SCONCEPT[sstem(w)] || '').split(' ').filter(Boolean).map(sstem))].filter(a => a !== sstem(w)) }));
   const N = SR.n, idf = l => Math.log(1 + N / (l || N));
-  const total = new Float32Array(N), hit = new Uint8Array(N), inText = new Uint8Array(N), inNave = new Uint8Array(N);
+  const total = new Float32Array(N), hit = new Uint8Array(N), inText = new Uint8Array(N), inNave = new Uint8Array(N), covW = new Float32Array(N); let sumW = 0;
   if (!SR.famous) { SR.famous = new Set(); try { (await getJSON('data/daily/verses.json')).forEach(r => SR.famous.add(r.split('-')[0])); } catch (e) {} (SR.topics || []).forEach(t => t.verses.forEach(r => SR.famous.add(r.split('-')[0]))); }
   concepts.forEach(c => {
     const bt = new Map(), bv = new Map();
@@ -2122,26 +2129,69 @@ async function bibleSearch(q) {
     add(bt, 't', c.main, 1); add(bv, 'v', c.main, 1);
     c.alts.forEach(a => { add(bt, 't', a, .6); add(bv, 'v', a, .6); });
     const ids = new Set([...bt.keys(), ...bv.keys()]);
-    ids.forEach(i => { total[i] += (bt.get(i) || 0) + .9 * (bv.get(i) || 0); hit[i]++; if (bt.has(i)) inText[i] = 1; if (bv.has(i)) inNave[i] = 1; });
+    const pt = postings('t', c.main), pv = postings('v', c.main), cw = idf(Math.min(pt ? pt.length : N, pv ? pv.length : N) || N); sumW += cw;
+    ids.forEach(i => { total[i] += (bt.get(i) || 0) + .9 * (bv.get(i) || 0); hit[i]++; covW[i] += cw; if (bt.has(i)) inText[i] = 1; if (bv.has(i)) inNave[i] = 1; });
   });
   const K = concepts.length;
   // hand-picked verses for the closest life topics (anxiety, money, death, enemies …) come first
-  const qst = new Set(words.map(sstem));
-  const tops = (SR.topics || []).map(t => { let sc = 0; new Set((t.words || []).filter(w => !SSTOP.has(w) && w.indexOf(' ') < 0).map(sstem)).forEach(w => { if (qst.has(w)) sc++; }); return [sc, t]; }).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]);
-  const chosen = tops.filter(x => x[0] >= tops[0]?.[0]).slice(0, 2).map(x => x[1]);
+  const qst = new Set(words.filter(w => !SGENERIC.has(w)).map(sstem));
+  const wIdf = w => { const pt = postings('t', w), pv = postings('v', w); return idf(Math.min(pt ? pt.length : N, pv ? pv.length : N) || N); };
+  const qW = [...qst].reduce((a, w) => a + wIdf(w), 0) || 1;
+  const tops = (SR.topics || []).map(t => { let sc = 0, sw = 0; new Set((t.words || []).filter(w => !SSTOP.has(w) && !SGENERIC.has(w) && w.indexOf(' ') < 0).map(sstem)).forEach(w => { if (qst.has(w)) { sc++; sw += wIdf(w); } }); return [sc, t, sw]; }).filter(x => x[0] > 0);
+  // people (my brother, my mom, my friend) are the setting; the struggle or question leads
+  const CTX = new Set(['family', 'marriage', 'friends', 'friendship', 'parents', 'children', 'others']);
+  const keyOf = t => Object.entries(SR.topicByKey || {}).find(([, v]) => v === t)?.[0];
+  tops.forEach(x => { x[3] = CTX.has(keyOf(x[1])) ? 1 : 0; });
+  if (tops.some(x => !x[3])) tops.forEach(x => { if (x[3]) x[2] *= .35; });
+  tops.sort((a, b) => a[3] - b[3] || b[0] - a[0]);
+  // a hand-picked list leads only when it fits most of the question, not just one of its words
+  const fit = x => x[2] / qW;
+  const chosen = tops.filter(x => x[0] >= tops[0][0] && fit(x) >= .5).slice(0, 2).map(x => x[1]);
+  const blend = tops.filter(x => fit(x) >= .34 && !chosen.includes(x[1])).slice(0, 1).map(x => x[1]);
   const scored = [];
   for (let i = 0; i < N; i++) if (hit[i]) {
     if (K === 1) { const r = SR.refs[i]; scored.push([rankOf(r) + (SR.famous.has(r) ? 40 : 0) + 12 * inText[i] + 6 * inNave[i], i]); continue; }   // one word: the best-known verses first
-    const cov = hit[i] / K; scored.push([total[i] * Math.pow(.3 + cov, 2) * (1 + .012 * rankOf(SR.refs[i])), i]);
+    const cov = sumW ? covW[i] / sumW : hit[i] / K; scored.push([total[i] * Math.pow(.3 + cov, 2) * (1 + .012 * rankOf(SR.refs[i])), i]);
   }
   scored.sort((a, b) => b[0] - a[0]);
   const hand = []; chosen.forEach(t => t.verses.forEach(r => { if (!hand.includes(r)) hand.push(r); }));
   const out = [], seen = new Set(), expand = r => { const [c, ch, vs] = r.split('.'); const [a] = vs.split('-'); return c + '.' + ch + '.' + a; };
   const push = r => { const k = expand(r); if (seen.has(k)) return; seen.add(k); out.push(r); };
   // hand-picked first (up to 8), then the strongest matches from the whole Bible
-  hand.slice(0, 8).forEach(push);
-  for (const [, i] of scored) { push(SR.refs[i]); if (out.length >= 120) break; }
-  hand.slice(8).forEach(push);
+  const qn = ' ' + q.toLowerCase().replace(/[’']/g, '').replace(/armour/g, 'armor').replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+  const phr = (SR.phr || []).filter(e => qn.includes(' ' + e.p.replace(/armour/g, 'armor') + ' ')).sort((a, b) => b.p.length - a.p.length);
+  const phrRefs = [];
+  let direct = null;
+  for (const b of manifest.books.slice().sort((x, y) => y.name.length - x.name.length)) {
+    const names = [b.name.toLowerCase(), b.name.toLowerCase().replace(/s$/, ''), b.code.toLowerCase()].map(n => n.replace(/[^a-z0-9 ]/g, ''));
+    for (const n of names) { const m = new RegExp(' ' + n + ' (\\d+)(?: (\\d+))?(?: (\\d+))? ').exec(qn); if (m && +m[1] <= b.chapters.length) { direct = { c: b.code, ch: +m[1], v: m[2] ? +m[2] : null, v2: m[3] ? +m[3] : null }; break; } }
+    if (direct) break;
+  }
+  if (direct) {
+    const vc = manifest.books.find(b => b.code === direct.c).chapters[direct.ch - 1] || 1, res = [];
+    if (direct.v) { const end = direct.v2 || direct.v; res.push(direct.c + '.' + direct.ch + '.' + direct.v + (direct.v2 ? '-' + direct.v2 : '')); for (let v = end + 1; v <= Math.min(vc, end + 6); v++) res.push(direct.c + '.' + direct.ch + '.' + v); }
+    else for (let v = 1; v <= vc; v++) res.push(direct.c + '.' + direct.ch + '.' + v);
+    res.chapter = direct.c + '.' + direct.ch; return res;
+  }
+  if (direct) phrRefs.push(direct.c + '.' + direct.ch + '.' + (direct.v ? direct.v + (direct.v2 ? '-' + direct.v2 : '') : '1-' + Math.min(5, manifest.books.find(b => b.code === direct.c).chapters[direct.ch - 1] || 5)));
+  phr.forEach(e => e.r.forEach(r => { if (!phrRefs.includes(r)) phrRefs.push(r); }));
+  // exact verses before whole passages
+  const span = r => { const v = r.split('.')[2].split('-').map(Number); return v[1] ? v[1] - v[0] + 1 : 1; };
+  phrRefs.sort((a, b) => (span(a) > 3) - (span(b) > 3));
+  const cover = new Set(); phrRefs.forEach(r => { const [c, ch, vs] = r.split('.'), [x, y] = vs.split('-').map(Number); for (let v = x; v <= (y || x); v++) cover.add(c + '.' + ch + '.' + v); });
+  phrRefs.forEach(r => { out.push(r); seen.add(expand(r)); });
+  const push2 = push; const pushC = r => { if (!cover.has(expand(r))) push2(r); };
+  (phrRefs.length ? [] : hand.slice(0, 8)).forEach(pushC);
+  // a partly fitting list joins the strongest matches instead of leading them
+  const mix = []; blend.forEach(t => t.verses.forEach(r => { if (!mix.includes(r)) mix.push(r); }));
+  let mi = 0;
+  for (const [, i] of scored) { pushC(SR.refs[i]); if (mix.length && out.length % 3 === 0 && mi < mix.length) pushC(mix[mi++]); if (out.length >= 120) break; }
+  hand.slice(phrRefs.length ? 0 : 8).forEach(pushC);
+  // the passage most of the best matches come from
+  const tally = {}; out.slice(0, 15).forEach(r => { const k = r.split('.').slice(0, 2).join('.'); tally[k] = (tally[k] || 0) + 1; });
+  const bestCh = Object.entries(tally).sort((a, b) => b[1] - a[1])[0];
+  const longPhr = phrRefs.find(r => { const vs = r.split('.')[2].split('-').map(Number); return vs[1] && vs[1] - vs[0] >= 2; });
+  out.chapter = direct ? direct.c + '.' + direct.ch : longPhr ? longPhr.split('.').slice(0, 2).join('.') : (bestCh && bestCh[1] >= 4 && !chosen.length ? bestCh[0] : null);
   return out;
 }
 function searchPane(pane) {
@@ -2156,9 +2206,14 @@ function searchPane(pane) {
     let refs; try { refs = await bibleSearch(q); } catch (e) { if (me === run) out.replaceChildren(el('p', 'marks-empty', 'Search could not load. Check your connection and try again.')); return; }
     if (me !== run) return; out.replaceChildren();
     if (!refs.length) { out.appendChild(el('p', 'marks-empty', 'No verses found.')); return; }
+    if (refs.chapter) { const [c, ch] = refs.chapter.split('.'), b = bookOf(c), card = el('button', 'sr-ch'); card.type = 'button';
+      card.append(el('span', 'sr-chk', 'Passage'), el('b', null, (b ? b.name : c).replace(/^Psalms$/, 'Psalm') + ' ' + ch), el('span', 'sr-chg', 'Read the chapter ›'));
+      card.addEventListener('click', () => { closePanel(); closeSheets(); go(c, +ch); }); out.appendChild(card); }
     const list = el('div', 'topic-verses'); out.appendChild(list);
     let shown = 0; const more = el('button', 'more', 'More'); more.type = 'button';
-    const page = () => { refs.slice(shown, shown + 15).forEach(r => { const row = el('div', 'tv'); row.appendChild(refLink(r)); const tx = el('span', 'tv-t', '…'); row.appendChild(tx); list.appendChild(row); verseText(r).then(v => { tx.textContent = v.replace(/¶\s*/g, ''); }).catch(() => { tx.textContent = ''; }); }); shown += 15; more.hidden = shown >= refs.length; };
+    const page = () => { refs.slice(shown, shown + 15).forEach(r => { const row = el('div', 'tv'); row.appendChild(refLink(r)); const tx = el('span', 'tv-t', '…'); row.appendChild(tx); list.appendChild(row);
+      const [c, ch, vs] = r.split('.'), [x, y] = vs.split('-').map(Number), long = y && y - x > 2;   // a long passage: its first verses, then the rest on tap
+      verseText(long ? c + '.' + ch + '.' + x + '-' + (x + 2) : r).then(v => { tx.textContent = v.replace(/¶\s*/g, '') + (long ? ' …' : ''); }).catch(() => { tx.textContent = ''; }); }); shown += 15; more.hidden = shown >= refs.length; };
     more.addEventListener('click', page); page(); out.appendChild(more);
   }
   setTimeout(() => inp.focus(), 60);

@@ -134,10 +134,14 @@
 "cheat",
 "cheating",
 "deceive",
+"deceived",
+"dishonest",
 "honest",
 "honesty",
 "liar",
+"liars",
 "lie",
+"lied",
 "lies",
 "lying",
 "truth"
@@ -408,6 +412,10 @@
 "suffering": {
 "words": [
 "allow",
+"bad",
+"evil",
+"happen",
+"happens",
 "hard",
 "hardship",
 "pain",
@@ -415,7 +423,9 @@
 "suffer",
 "suffering",
 "times",
-"trials"
+"tragedy",
+"trials",
+"unfair"
 ],
 "verses": [
 "ROM.8.28",
