@@ -2301,17 +2301,20 @@ function searchPane(pane) {
     let refs; try { refs = await bibleSearch(q); } catch (e) { if (me === run) out.replaceChildren(el('p', 'marks-empty', 'Search could not load. Check your connection and try again.')); return; }
     if (me !== run) return;
     let box = null;
-    if (ask && canAsk() && !refs.direct) {
+    // the answer's own verses first, then SOG's matches, skipping any verse already shown
+    const lead = (ans, note, aRefs) => {
+      box = el('div', 'ask-box'); box.append(el('span', 'ask-k', 'Short answer'), el('b', 'ask-a', ans), el('span', 'ask-n', note));
+      if (!aRefs.length) return;
+      const has = new Set(); aRefs.forEach(r => { const [c, ch, vs] = r.split('.'), [x, y] = vs.split('-').map(Number); for (let v = x; v <= (y || x); v++) has.add(c + '.' + ch + '.' + v); });
+      const merged = aRefs.slice(); refs.forEach(r => { const k = r.replace(/-\d+$/, ''); if (!has.has(k)) { has.add(k); merged.push(r); } });
+      merged.chapter = null; refs = merged;
+    };
+    const known = refs.direct ? null : (await saLoad(), saMatch(q)); if (me !== run) return;
+    if (known) lead(known.a, 'From SOG’s checked answers. The verses below are Scripture.', known.r);
+    else if (ask && canAsk() && !refs.direct) {
       const a = await askShort(q); if (me !== run) return;
       if (a && a.limit) { box = el('p', 'ask-hint', 'Today’s short answers are used up. The verses below still work.'); }
-      else if (a && a.answer) {
-        box = el('div', 'ask-box'); box.append(el('span', 'ask-k', 'Short answer'), el('b', 'ask-a', a.answer), el('span', 'ask-n', 'Written by AI and may be wrong. The verses below are Scripture.'));
-        if (a.refs.length) {   // its verses first, then SOG's own matches, without repeats
-          const start = r => r.replace(/-\d+$/, ''), seen = new Set(a.refs.map(start)), merged = a.refs.slice();
-          refs.forEach(r => { if (!seen.has(start(r))) { seen.add(start(r)); merged.push(r); } });
-          merged.chapter = null; refs = merged;
-        }
-      }
+      else if (a && a.answer) lead(a.answer, 'Written by AI and may be wrong. The verses below are Scripture.', a.refs);
     } else if (!ask && canAsk() && !refs.direct && q.split(/\s+/).length >= 3) hint.hidden = false;
     out.replaceChildren(); if (box) out.appendChild(box);
     if (!refs.length) { out.appendChild(el('p', 'marks-empty', 'No verses found.')); return; }

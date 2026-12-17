@@ -17,3 +17,12 @@ The Bible text is reproduced exactly from published sources and checked word for
 - **Paintings**: Old Master works in the public domain, via Wikimedia Commons; each painting's source is listed in the Fidelity Report.
 
 Study data derived from CC BY-SA sources remains available under CC BY-SA 4.0.
+
+## Short answers in Search
+
+Common Bible questions ("Where was Jesus born?") get a 1–5 word answer above the
+verses. The answers come from a checked list in `data/answers/`, never from
+guessing: `check_answers.py` confirms that every cited verse exists and contains
+the answer, and `test_match.js` confirms that the matcher answers only when a
+question clearly fits. Everything works offline. When `answers.json` changes,
+bump `DATA` in `sw.js` so phones fetch the new list.
