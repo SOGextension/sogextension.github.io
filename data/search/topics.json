@@ -1,0 +1,665 @@
+{
+"afterlife": {
+"words": [
+"afterlife",
+"dead",
+"death",
+"die",
+"died",
+"dying",
+"eternal",
+"grave",
+"heaven",
+"life",
+"paradise",
+"resurrection"
+],
+"verses": [
+"JHN.11.25-26",
+"JHN.14.2-3",
+"2CO.5.8",
+"PHP.1.21",
+"1TH.4.16-17",
+"REV.21.4",
+"LUK.23.43",
+"1CO.15.54-55",
+"JHN.3.16",
+"ROM.6.23"
+]
+},
+"saved": {
+"words": [
+"accept",
+"again",
+"born",
+"eternal",
+"heaven",
+"life",
+"salvation",
+"saved"
+],
+"verses": [
+"ROM.10.9",
+"EPH.2.8-9",
+"JHN.3.16",
+"ACT.4.12",
+"ACT.16.31",
+"JHN.14.6",
+"ROM.6.23",
+"JHN.3.3",
+"1JN.5.13",
+"TIT.3.5"
+]
+},
+"money": {
+"words": [
+"bills",
+"debt",
+"finances",
+"greed",
+"money",
+"poor",
+"rich",
+"riches",
+"salary",
+"save",
+"wealth",
+"wealthy"
+],
+"verses": [
+"MAT.6.24",
+"1TI.6.10",
+"HEB.13.5",
+"PRO.22.7",
+"MAT.6.19-21",
+"PRO.3.9",
+"LUK.12.15",
+"PHP.4.19",
+"PRO.13.11",
+"ECC.5.10"
+]
+},
+"anger": {
+"words": [
+"anger",
+"angry",
+"annoyed",
+"furious",
+"irritated",
+"mad",
+"rage",
+"temper",
+"wrath"
+],
+"verses": [
+"EPH.4.26",
+"JAS.1.19-20",
+"PRO.15.1",
+"PRO.29.11",
+"EPH.4.31-32",
+"PRO.14.29",
+"COL.3.8",
+"PSA.37.8",
+"PRO.16.32",
+"ECC.7.9"
+]
+},
+"parents": {
+"words": [
+"dad",
+"father",
+"honor",
+"honour",
+"mom",
+"mother",
+"mum",
+"obey",
+"parent",
+"parents",
+"treat"
+],
+"verses": [
+"EXO.20.12",
+"EPH.6.1-3",
+"COL.3.20",
+"PRO.1.8",
+"PRO.23.22",
+"PRO.6.20",
+"1TI.5.4",
+"PRO.23.25"
+]
+},
+"honesty": {
+"words": [
+"cheat",
+"cheating",
+"deceive",
+"honest",
+"honesty",
+"liar",
+"lie",
+"lies",
+"lying",
+"truth"
+],
+"verses": [
+"PRO.12.22",
+"EPH.4.25",
+"COL.3.9",
+"EXO.20.16",
+"PRO.19.5",
+"PSA.34.13",
+"ZEC.8.16",
+"PRO.10.9",
+"JHN.8.32"
+]
+},
+"temptation": {
+"words": [
+"addicted",
+"addiction",
+"habit",
+"lust",
+"resist",
+"sin",
+"sinning",
+"stop",
+"struggle",
+"tempt",
+"temptation",
+"tempted"
+],
+"verses": [
+"1CO.10.13",
+"JAS.4.7",
+"JAS.1.13-14",
+"MAT.26.41",
+"HEB.4.15-16",
+"GAL.5.16",
+"PSA.119.11",
+"1PE.5.8-9",
+"ROM.6.12"
+]
+},
+"enemies": {
+"words": [
+"bully",
+"enemies",
+"enemy",
+"hate",
+"hurt",
+"love",
+"people",
+"revenge"
+],
+"verses": [
+"MAT.5.44",
+"LUK.6.27-28",
+"ROM.12.20",
+"ROM.12.17",
+"ROM.12.19",
+"PRO.25.21",
+"1PE.3.9",
+"PRO.24.17",
+"LUK.6.35"
+]
+},
+"creation": {
+"words": [
+"beginning",
+"created",
+"creation",
+"creator",
+"earth",
+"universe",
+"world"
+],
+"verses": [
+"GEN.1.1",
+"JHN.1.3",
+"COL.1.16",
+"HEB.11.3",
+"PSA.19.1",
+"PSA.24.1",
+"ISA.40.28",
+"NEH.9.6",
+"REV.4.11",
+"PSA.33.6"
+]
+},
+"prayer": {
+"words": [
+"pray",
+"prayer",
+"praying",
+"talk"
+],
+"verses": [
+"MAT.6.9-13",
+"PHP.4.6",
+"1TH.5.17",
+"MAT.6.6",
+"JAS.5.16",
+"MRK.11.24",
+"1JN.5.14",
+"JER.29.12",
+"LUK.18.1",
+"ROM.8.26"
+]
+},
+"forgiveothers": {
+"words": [
+"forgive",
+"forgiving",
+"grudge",
+"hurt",
+"others",
+"resentment",
+"someone"
+],
+"verses": [
+"MAT.6.14-15",
+"COL.3.13",
+"EPH.4.32",
+"MAT.18.21-22",
+"LUK.6.37",
+"MRK.11.25",
+"LUK.17.3-4"
+]
+},
+"marriage": {
+"words": [
+"husband",
+"marriage",
+"married",
+"marry",
+"spouse",
+"wedding",
+"wife"
+],
+"verses": [
+"GEN.2.24",
+"EPH.5.25",
+"EPH.5.33",
+"HEB.13.4",
+"MRK.10.9",
+"1CO.13.4-7",
+"PRO.18.22",
+"ECC.4.9",
+"COL.3.18-19",
+"1PE.3.7"
+]
+},
+"purity": {
+"words": [
+"dating",
+"fornication",
+"lust",
+"porn",
+"pornography",
+"purity",
+"sex",
+"sexual",
+"virgin"
+],
+"verses": [
+"1CO.6.18-20",
+"1TH.4.3-5",
+"HEB.13.4",
+"MAT.5.28",
+"PSA.119.9",
+"2TI.2.22",
+"1CO.7.2",
+"GAL.5.19"
+]
+},
+"work": {
+"words": [
+"boss",
+"business",
+"career",
+"employment",
+"hard",
+"job",
+"laziness",
+"lazy",
+"work"
+],
+"verses": [
+"COL.3.23",
+"PRO.12.11",
+"PRO.14.23",
+"2TH.3.10",
+"PRO.6.6",
+"PRO.13.4",
+"ECC.9.10",
+"PRO.22.29",
+"EPH.6.7"
+]
+},
+"pride": {
+"words": [
+"arrogant",
+"boast",
+"ego",
+"humble",
+"humility",
+"pride",
+"proud"
+],
+"verses": [
+"PRO.16.18",
+"JAS.4.6",
+"PHP.2.3",
+"1PE.5.6",
+"PRO.11.2",
+"MIC.6.8",
+"ROM.12.3",
+"PRO.29.23",
+"LUK.14.11"
+]
+},
+"words": {
+"words": [
+"cursing",
+"gossip",
+"language",
+"speech",
+"swearing",
+"tongue",
+"words"
+],
+"verses": [
+"EPH.4.29",
+"PRO.18.21",
+"JAS.3.5-6",
+"PRO.16.24",
+"MAT.12.36",
+"PRO.21.23",
+"COL.4.6",
+"PSA.141.3",
+"PRO.11.13"
+]
+},
+"giving": {
+"words": [
+"charity",
+"donate",
+"generosity",
+"generous",
+"give",
+"giving",
+"help",
+"poor",
+"tithe",
+"tithing"
+],
+"verses": [
+"2CO.9.7",
+"ACT.20.35",
+"LUK.6.38",
+"PRO.11.25",
+"MAL.3.10",
+"PRO.19.17",
+"MAT.6.3-4",
+"1JN.3.17",
+"HEB.13.16"
+]
+},
+"suffering": {
+"words": [
+"allow",
+"hard",
+"hardship",
+"pain",
+"struggling",
+"suffer",
+"suffering",
+"times",
+"trials"
+],
+"verses": [
+"ROM.8.28",
+"ROM.8.18",
+"JAS.1.2-4",
+"2CO.4.17",
+"1PE.5.10",
+"ROM.5.3-4",
+"PSA.34.19",
+"2CO.12.9",
+"JHN.16.33",
+"ISA.43.2"
+]
+},
+"godslove": {
+"words": [
+"love",
+"loved"
+],
+"verses": [
+"JHN.3.16",
+"ROM.5.8",
+"1JN.4.9-10",
+"ROM.8.38-39",
+"JER.31.3",
+"EPH.2.4-5",
+"1JN.3.1",
+"ZEP.3.17",
+"PSA.136.26"
+]
+},
+"spirit": {
+"words": [
+"comforter",
+"ghost",
+"spirit"
+],
+"verses": [
+"JHN.14.26",
+"ACT.1.8",
+"GAL.5.22-23",
+"ROM.8.26",
+"JHN.16.13",
+"ACT.2.38",
+"1CO.6.19",
+"EPH.1.13"
+]
+},
+"children": {
+"words": [
+"children",
+"daughter",
+"kids",
+"parenting",
+"raising",
+"son"
+],
+"verses": [
+"PRO.22.6",
+"PSA.127.3",
+"EPH.6.4",
+"DEU.6.6-7",
+"MAT.19.14",
+"PRO.29.17",
+"COL.3.21",
+"3JN.1.4"
+]
+},
+"friendship": {
+"words": [
+"bad",
+"best",
+"friend",
+"friends",
+"friendship"
+],
+"verses": [
+"PRO.17.17",
+"PRO.18.24",
+"PRO.27.17",
+"PRO.13.20",
+"1CO.15.33",
+"JHN.15.13",
+"ECC.4.9-10",
+"PRO.27.6"
+]
+},
+"alcohol": {
+"words": [
+"alcohol",
+"beer",
+"drinking",
+"drunk",
+"drunkenness",
+"wine"
+],
+"verses": [
+"EPH.5.18",
+"PRO.20.1",
+"PRO.23.29-32",
+"ROM.13.13",
+"GAL.5.21",
+"1CO.6.10",
+"ISA.5.11"
+]
+},
+"envy": {
+"words": [
+"comparing",
+"comparison",
+"covet",
+"envy",
+"jealous",
+"jealousy"
+],
+"verses": [
+"PRO.14.30",
+"JAS.3.16",
+"EXO.20.17",
+"GAL.5.26",
+"1CO.13.4",
+"PSA.37.1",
+"PRO.23.17"
+]
+},
+"justice": {
+"words": [
+"fair",
+"injustice",
+"justice",
+"oppressed",
+"oppression",
+"poor",
+"unfair"
+],
+"verses": [
+"MIC.6.8",
+"ISA.1.17",
+"PRO.31.8-9",
+"AMO.5.24",
+"PSA.82.3",
+"ZEC.7.9-10",
+"JAS.1.27",
+"PRO.21.15"
+]
+},
+"government": {
+"words": [
+"authority",
+"government",
+"law",
+"leaders",
+"obey",
+"president",
+"rulers",
+"taxes"
+],
+"verses": [
+"ROM.13.1",
+"1TI.2.1-2",
+"TIT.3.1",
+"1PE.2.13-14",
+"MAT.22.21",
+"ACT.5.29",
+"PRO.21.1"
+]
+},
+"fearofdeath": {
+"words": [
+"afraid",
+"death",
+"dying",
+"fear",
+"scared"
+],
+"verses": [
+"PSA.23.4",
+"HEB.2.14-15",
+"JHN.11.25",
+"1CO.15.55",
+"ROM.8.38-39",
+"PHP.1.21",
+"REV.1.17-18"
+]
+},
+"purpose": {
+"words": [
+"calling",
+"life",
+"meaning",
+"purpose"
+],
+"verses": [
+"JER.29.11",
+"EPH.2.10",
+"ECC.12.13",
+"MIC.6.8",
+"ROM.8.28",
+"PRO.19.21",
+"COL.3.23",
+"MAT.22.37-39"
+]
+},
+"trust": {
+"words": [
+"believe",
+"faith",
+"trust"
+],
+"verses": [
+"PRO.3.5-6",
+"PSA.56.3",
+"ISA.26.3",
+"HEB.11.6",
+"PSA.37.5",
+"JER.17.7",
+"ROM.15.13",
+"PSA.9.10"
+]
+},
+"comfort": {
+"words": [
+"broken",
+"crying",
+"depressed",
+"depression",
+"down",
+"heart",
+"heartbroken",
+"hopeless",
+"sad",
+"sadness"
+],
+"verses": [
+"PSA.34.18",
+"PSA.147.3",
+"MAT.5.4",
+"PSA.42.11",
+"2CO.1.3-4",
+"REV.21.4",
+"PSA.30.5",
+"ISA.41.10",
+"MAT.11.28"
+]
+}
+}

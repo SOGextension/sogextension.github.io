@@ -2029,17 +2029,124 @@ function sheetPage(title, build) {
 }
 
 /* Topic Finder, word search, Ask Claude */
-let findTab = 'topics';
+let findTab = 'search';
 function openFind() {
   sheetPage('Find', body => {
     const tabs = el('div', 'marks-tabs');
-    [['topics', 'Topics'], ['words', 'Words']].concat(window.SOG_STANDALONE ? [] : [['ask', 'Ask']]).forEach(([k, l]) => {
+    [['search', 'Search'], ['topics', 'Topics'], ['words', 'Words']].concat(window.SOG_STANDALONE ? [] : [['ask', 'Ask']]).forEach(([k, l]) => {
       const b = el('button', null, l); b.type = 'button'; b.setAttribute('aria-selected', String(findTab === k));
       b.addEventListener('click', () => { findTab = k; openFind(); }); tabs.appendChild(b);
     });
     const pane = el('div'); body.append(tabs, pane);
-    if (findTab === 'topics') topicPane(pane); else if (findTab === 'words') wordPane(pane); else askPane(pane);
+    if (findTab === 'search') searchPane(pane); else if (findTab === 'topics') topicPane(pane); else if (findTab === 'words') wordPane(pane); else askPane(pane);
   });
+}
+
+/* ---------- Search: any question or statement -> the verses that speak to it (verses only, no commentary) ---------- */
+const SR = { idx: null, refs: null, cache: new Map(), topics: null };
+const SSTOP = new Set('a an and are as at be by can do does did for from how i in is it its me my of on or should the to was what when where who why will with you your yourself we us our they them their he him his she her this that these those there here then than so but if not no nor all any some into unto upon also have has had hath shall would could may might must o oh ye thee thou thy thine shalt art which whom whose am being been were let make made say said saith come came go went one two out up down over again very much more most such even yet now about after before through every own same thing things bible verse verses scripture says say tell teach teaches about regarding'.split(' '));
+const SSUF = [['ies','y'],['ied','y'],['iest','y'],['ness',''],['ments','ment'],['fulness',''],['ful',''],['edst',''],['est',''],['eth',''],['ings',''],['ing',''],['edly',''],['ed',''],['ly',''],['es',''],['s','']];
+function sstem(w) {
+  w = w.toLowerCase().replace(/[’']/g, ''); if (w.length <= 3) return w;
+  for (const [s, r] of SSUF) { if (w.endsWith(s) && w.length - s.length + r.length >= 3) { if (s === 's' && w.endsWith('ss')) break; w = w.slice(0, w.length - s.length) + r; break; } }
+  if (w.length > 3 && w.endsWith('e')) w = w.slice(0, -1);
+  return w;
+}
+// everyday words -> the words Scripture uses (both directions help the KJV and the BSB)
+const SCONCEPT = {
+  anxious: 'anxiety anxious care careful worry fear afraid troubled peace', anxiety: 'anxious care careful worry fear troubled peace', worry: 'anxious care careful thought troubled fear morrow', worried: 'anxious care careful troubled fear',
+  stress: 'anxious care troubled burden weary heavy rest', stressed: 'anxious care troubled burden weary heavy rest', overwhelmed: 'overwhelmed troubled burden heavy weary', panic: 'fear afraid troubled',
+  scared: 'fear afraid', afraid: 'fear afraid', fear: 'fear afraid', nervous: 'fear afraid trembling', depressed: 'sorrow heavy mourn cast down despair comfort broken', depression: 'sorrow heavy mourn cast down despair comfort',
+  sad: 'sorrow weep mourn grief heavy comfort', sadness: 'sorrow weep mourn grief comfort', crying: 'weep tears mourn', grief: 'grief sorrow mourn weep comfort', grieving: 'grief sorrow mourn comfort', hopeless: 'hope despair', lonely: 'alone forsake desolate solitary', loneliness: 'alone forsake desolate solitary',
+  angry: 'anger angry wrath fury', anger: 'anger angry wrath', mad: 'anger wrath', rage: 'wrath fury anger', revenge: 'vengeance avenge recompense', hate: 'hate hatred', bitter: 'bitter bitterness',
+  money: 'money riches rich silver gold mammon treasure wealth', rich: 'rich riches wealth', wealth: 'riches rich wealth treasure', poor: 'poor needy poverty', poverty: 'poor needy poverty', debt: 'debt owe borrow lender', job: 'work labour labor toil', work: 'work labour labor diligent', career: 'work labour', lazy: 'slothful sluggard idle', laziness: 'slothful sluggard idle',
+  marriage: 'marriage marry wife husband', married: 'marry wife husband', wife: 'wife', husband: 'husband', divorce: 'divorce put away', sex: 'fornication adultery marriage bed', lust: 'lust desire flesh', porn: 'lust eyes adultery heart', cheating: 'adultery unfaithful',
+  kids: 'children child', children: 'children child', parents: 'father mother honour', parent: 'father mother', mom: 'mother', mum: 'mother', dad: 'father', family: 'family house household children father mother', brother: 'brother brethren', sister: 'sister',
+  friend: 'friend friends', friends: 'friend friends', enemy: 'enemy enemies adversary', enemies: 'enemy enemies adversary', bully: 'enemies persecute oppress', bullied: 'persecute oppress enemies',
+  forgive: 'forgive forgiveness forgave trespass', forgiveness: 'forgive forgiven forgiveness remission', sorry: 'repent repentance confess', guilt: 'guilt guilty sin confess', shame: 'shame ashamed', regret: 'repent sorrow',
+  sin: 'sin sins iniquity transgression', temptation: 'tempt temptation tempted', addiction: 'lust flesh tempt bondage free', addicted: 'lust flesh bondage', drinking: 'wine drunk drunkenness strong drink', alcohol: 'wine drunk drunkenness strong drink', drunk: 'drunk drunkenness wine',
+  lie: 'lie lying liar false', lying: 'lie lying liar deceit false', honesty: 'truth honest upright', steal: 'steal thief', gossip: 'talebearer whisperer slander tongue', words: 'tongue words mouth speech', tongue: 'tongue mouth words',
+  pride: 'pride proud haughty', proud: 'proud pride haughty', humble: 'humble humility lowly meek', jealous: 'envy jealous covet', envy: 'envy covet jealous', greed: 'covet covetousness greed',
+  patience: 'patience patient wait longsuffering', patient: 'patience patient wait', wait: 'wait patience', trust: 'trust faith believe', faith: 'faith believe trust', believe: 'believe faith', doubt: 'doubt unbelief',
+  hope: 'hope', joy: 'joy rejoice glad', happy: 'joy rejoice glad blessed', happiness: 'joy glad blessed', peace: 'peace rest', rest: 'rest sleep', sleep: 'sleep rest lie down', tired: 'weary faint rest strength', exhausted: 'weary faint rest strength',
+  strength: 'strength strong power', strong: 'strength strong', weak: 'weak weakness strength faint', courage: 'courage strong afraid', brave: 'courage strong',
+  sick: 'sick sickness disease heal', sickness: 'sick sickness disease heal', healing: 'heal healed health', health: 'health heal', pain: 'pain affliction suffering', suffering: 'suffer affliction tribulation', trials: 'trial tribulation temptation patience',
+  death: 'death die dead', die: 'death die dead resurrection life', dying: 'death die dead', died: 'death die dead', heaven: 'heaven kingdom paradise', hell: 'hell fire destruction', afterlife: 'resurrection eternal life heaven', eternal: 'eternal everlasting life',
+  prayer: 'pray prayer supplication', pray: 'pray prayer supplication ask', praying: 'pray prayer', fasting: 'fast fasting', worship: 'worship praise', praise: 'praise worship sing', thankful: 'thanks thanksgiving thankful praise', grateful: 'thanks thanksgiving thankful',
+  giving: 'give giving tithe offering', tithe: 'tithe tithes offering', generous: 'give liberal bountiful', saved: 'save saved salvation', salvation: 'salvation save', grace: 'grace mercy favour', mercy: 'mercy compassion',
+  wisdom: 'wisdom wise understanding counsel', advice: 'counsel counsellor wisdom', decision: 'wisdom counsel way path direct', decisions: 'wisdom counsel way direct', future: 'future hope plans thoughts way', plans: 'plans thoughts purpose devise', purpose: 'purpose calling work',
+  identity: 'created made workmanship', worth: 'precious value created', beautiful: 'beauty beautiful fair', body: 'body temple flesh',
+  love: 'love charity', loved: 'love beloved', kindness: 'kind kindness lovingkindness', serve: 'serve servant minister', leader: 'ruler king leader', leaders: 'rulers kings authority', government: 'rulers powers authority king', tax: 'tribute custom taxes',
+  justice: 'justice judgment righteous', injustice: 'oppress wicked unrighteous judgment', racism: 'nations every nation respect persons', war: 'war battle sword', violence: 'violence blood', murder: 'kill murder blood',
+  animals: 'beasts cattle fowl creature', creation: 'create created heaven earth', nature: 'heavens earth creation', science: 'heavens earth wisdom knowledge',
+  youth: 'young youth', young: 'young youth', old: 'old age gray hairs', aging: 'old age gray hairs', baby: 'child babe womb', pregnant: 'conceive womb child', abortion: 'womb formed knew',
+  church: 'church assembly congregation brethren', baptism: 'baptize baptized', communion: 'bread cup supper body blood', holy: 'holy spirit sanctify', spirit: 'spirit ghost',
+  jesus: 'jesus christ lord son', god: 'lord', lord: 'lord', devil: 'devil satan', satan: 'satan devil', angel: 'angel angels', angels: 'angel angels', demons: 'devils unclean spirits',
+  parted: 'divided divide', part: 'divide divided', split: 'divided clave', killed: 'slew slain kill', kill: 'slay slew kill', walked: 'walked went', born: 'born birth', cross: 'cross crucified', crucifixion: 'crucified cross', rose: 'risen rose resurrection',
+  end: 'end last days coming', world: 'world earth', judgment: 'judgment judge', resurrection: 'resurrection rise risen'
+};
+async function searchLoad() {
+  if (!SR.idx) { const [ix, rf] = await Promise.all([getJSON('data/search/index.json'), getJSON('data/search/refs.json')]); SR.idx = ix; SR.refs = rf.refs; SR.n = rf.n; }
+  if (!SR.topics) { let a = {}, b = {}; try { a = await getJSON('data/daily/topics.json'); } catch (e) {} try { b = await getJSON('data/search/topics.json'); } catch (e) {} SR.topics = Object.values(b).concat(Object.values(a)); }   // the specific question topics win ties
+}
+function postings(field, st) {
+  const key = field + ':' + st; if (SR.cache.has(key)) return SR.cache.get(key);
+  const d = SR.idx[field][st]; let out = null;
+  if (d) { out = new Array(d.length); let x = 0; for (let i = 0; i < d.length; i++) { x += d[i]; out[i] = x; } }
+  SR.cache.set(key, out); return out;
+}
+async function bibleSearch(q) {
+  await searchLoad();
+  const raw = q.toLowerCase().replace(/[’']/g, '').match(/[a-z]+/g) || [];
+  const words = raw.filter(w => !SSTOP.has(w) && w.length > 1);
+  if (!words.length) return [];
+  // one concept per word: the word itself, plus the words Scripture uses for it
+  const concepts = [...new Set(words)].map(w => ({ main: sstem(w), alts: [...new Set((SCONCEPT[w] || SCONCEPT[sstem(w)] || '').split(' ').filter(Boolean).map(sstem))].filter(a => a !== sstem(w)) }));
+  const N = SR.n, idf = l => Math.log(1 + N / (l || N));
+  const total = new Float32Array(N), hit = new Uint8Array(N);
+  concepts.forEach(c => {
+    const bt = new Map(), bv = new Map();
+    const add = (m, field, st, w) => { const p = postings(field, st); if (!p) return; const sc = w * idf(p.length); for (const i of p) { const o = m.get(i) || 0; if (sc > o) m.set(i, sc); } };
+    add(bt, 't', c.main, 1); add(bv, 'v', c.main, 1);
+    c.alts.forEach(a => { add(bt, 't', a, .6); add(bv, 'v', a, .6); });
+    const ids = new Set([...bt.keys(), ...bv.keys()]);
+    ids.forEach(i => { total[i] += (bt.get(i) || 0) + .9 * (bv.get(i) || 0); hit[i]++; });
+  });
+  const K = concepts.length;
+  // hand-picked verses for the closest life topics (anxiety, money, death, enemies …) come first
+  const qst = new Set(words.map(sstem));
+  const tops = (SR.topics || []).map(t => { let sc = 0; new Set((t.words || []).filter(w => !SSTOP.has(w) && w.indexOf(' ') < 0).map(sstem)).forEach(w => { if (qst.has(w)) sc++; }); return [sc, t]; }).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]);
+  const chosen = tops.filter(x => x[0] >= tops[0]?.[0]).slice(0, 2).map(x => x[1]);
+  const scored = [];
+  for (let i = 0; i < N; i++) if (hit[i]) { const cov = hit[i] / K; scored.push([total[i] * Math.pow(.3 + cov, 2), i]); }
+  scored.sort((a, b) => b[0] - a[0]);
+  const hand = []; chosen.forEach(t => t.verses.forEach(r => { if (!hand.includes(r)) hand.push(r); }));
+  const out = [], seen = new Set(), expand = r => { const [c, ch, vs] = r.split('.'); const [a] = vs.split('-'); return c + '.' + ch + '.' + a; };
+  const push = r => { const k = expand(r); if (seen.has(k)) return; seen.add(k); out.push(r); };
+  // hand-picked first (up to 8), then the strongest matches from the whole Bible
+  hand.slice(0, 8).forEach(push);
+  for (const [, i] of scored) { push(SR.refs[i]); if (out.length >= 120) break; }
+  hand.slice(8).forEach(push);
+  return out;
+}
+function searchPane(pane) {
+  const inp = el('input', 'marks-search'); inp.type = 'search'; inp.id = 'searchQ'; inp.placeholder = 'Ask or describe anything, e.g. I feel anxious about the future'; inp.setAttribute('aria-label', 'Search the Bible');
+  const out = el('div', 'sr-out'); pane.append(inp, out);
+  let t, run = 0;
+  inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(go2, 300); });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(t); go2(); } });
+  async function go2() {
+    const q = inp.value.trim(), me = ++run; out.replaceChildren(); if (q.length < 2) return;
+    out.appendChild(el('p', 'hint', '…'));
+    let refs; try { refs = await bibleSearch(q); } catch (e) { if (me === run) out.replaceChildren(el('p', 'marks-empty', 'Search could not load. Check your connection and try again.')); return; }
+    if (me !== run) return; out.replaceChildren();
+    if (!refs.length) { out.appendChild(el('p', 'marks-empty', 'No verses found.')); return; }
+    const list = el('div', 'topic-verses'); out.appendChild(list);
+    let shown = 0; const more = el('button', 'more', 'More'); more.type = 'button';
+    const page = () => { refs.slice(shown, shown + 15).forEach(r => { const row = el('div', 'tv'); row.appendChild(refLink(r)); const tx = el('span', 'tv-t', '…'); row.appendChild(tx); list.appendChild(row); verseText(r).then(v => { tx.textContent = v.replace(/¶\s*/g, ''); }).catch(() => { tx.textContent = ''; }); }); shown += 15; more.hidden = shown >= refs.length; };
+    more.addEventListener('click', page); page(); out.appendChild(more);
+  }
+  setTimeout(() => inp.focus(), 60);
 }
 const STOP = new Set('a an and are as at be by can do does for from god how i in is it me my of on or should the to was what when where who why will with you your yourself'.split(' '));
 function topicPane(pane) {
