@@ -658,5 +658,66 @@
 "ISA.41.10",
 "MAT.11.28"
 ]
+},
+"joy": {
+"words": [
+"joy",
+"joyful",
+"happy",
+"glad",
+"excited",
+"rejoice",
+"cheerful"
+],
+"verses": [
+"PSA.16.11",
+"NEH.8.10",
+"PHP.4.4",
+"PSA.118.24",
+"JHN.15.11",
+"PSA.126.3",
+"1TH.5.16",
+"ROM.15.13",
+"PSA.30.11"
+]
+},
+"confused": {
+"words": [
+"confused",
+"lost",
+"unsure",
+"uncertain",
+"directionless"
+],
+"verses": [
+"PRO.3.5-6",
+"JAS.1.5",
+"PSA.32.8",
+"ISA.30.21",
+"1CO.14.33",
+"PSA.119.105",
+"PRO.16.9",
+"ISA.55.8-9"
+]
+},
+"hurt": {
+"words": [
+"hurt",
+"betrayed",
+"rejected",
+"wounded",
+"abandoned",
+"used"
+],
+"verses": [
+"PSA.34.18",
+"PSA.147.3",
+"PSA.27.10",
+"ISA.53.3",
+"PSA.55.12-14",
+"HEB.13.5",
+"1PE.5.7",
+"ROM.12.19"
+]
 }
 }

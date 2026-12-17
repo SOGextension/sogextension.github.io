@@ -473,6 +473,11 @@ summary { cursor: pointer; font-weight: 500; }
 .ev { margin: .15rem 0; font-size: .88rem; }
 details.dict { margin-top: .7rem; } .dict-p { font-family: var(--font-text); font-size: 1rem; line-height: 1.5; margin: .4rem 0; }
 .map { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); display: block; margin: .4rem 0; }
+.feel-ask { font: 500 1.15rem var(--font-text); color: var(--ink); margin: .2rem 0 .6rem; }
+.feel-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0 .9rem; }
+.feel-chip { background: none; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink-soft); font: 500 .8rem var(--font-ui); padding: .35rem .8rem; cursor: pointer; }
+.feel-chip:hover { color: var(--ink); }
+.feel-chip.on { background: var(--gilt); border-color: var(--gilt); color: #141210; }
 .phr-tog { background: none; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink-soft); font: 500 .78rem var(--font-ui); padding: .3rem .8rem; cursor: pointer; margin: 0 0 .5rem; }
 .phr-tog.on { border-color: var(--gilt); color: var(--gilt); }
 .chip.pick { border-color: var(--gilt) !important; box-shadow: 0 0 0 1px var(--gilt) inset; background: color-mix(in srgb, var(--gilt) 12%, transparent); }
@@ -2033,12 +2038,12 @@ let findTab = 'search';
 function openFind() {
   sheetPage('Find', body => {
     const tabs = el('div', 'marks-tabs');
-    [['search', 'Search'], ['topics', 'Topics'], ['words', 'Words']].concat(window.SOG_STANDALONE ? [] : [['ask', 'Ask']]).forEach(([k, l]) => {
+    [['search', 'Search'], ['feel', 'Feeling'], ['topics', 'Topics'], ['words', 'Words']].concat(window.SOG_STANDALONE ? [] : [['ask', 'Ask']]).forEach(([k, l]) => {
       const b = el('button', null, l); b.type = 'button'; b.setAttribute('aria-selected', String(findTab === k));
       b.addEventListener('click', () => { findTab = k; openFind(); }); tabs.appendChild(b);
     });
     const pane = el('div'); body.append(tabs, pane);
-    if (findTab === 'search') searchPane(pane); else if (findTab === 'topics') topicPane(pane); else if (findTab === 'words') wordPane(pane); else askPane(pane);
+    if (findTab === 'search') searchPane(pane); else if (findTab === 'feel') feelPane(pane); else if (findTab === 'topics') topicPane(pane); else if (findTab === 'words') wordPane(pane); else askPane(pane);
   });
 }
 
@@ -2156,6 +2161,75 @@ function searchPane(pane) {
     const page = () => { refs.slice(shown, shown + 15).forEach(r => { const row = el('div', 'tv'); row.appendChild(refLink(r)); const tx = el('span', 'tv-t', '…'); row.appendChild(tx); list.appendChild(row); verseText(r).then(v => { tx.textContent = v.replace(/¶\s*/g, ''); }).catch(() => { tx.textContent = ''; }); }); shown += 15; more.hidden = shown >= refs.length; };
     more.addEventListener('click', page); page(); out.appendChild(more);
   }
+  setTimeout(() => inp.focus(), 60);
+}
+
+/* ---------- Feeling: type how you feel, see only the verses for that feeling ---------- */
+const FEELINGS = {
+  anxious: ['Anxious', 'anxiety', 'anxious anxiety worried worry worrying nervous uneasy panic panicking restless'],
+  stressed: ['Stressed', 'anxiety rest', 'stressed stress overwhelmed pressure busy burnout'],
+  afraid: ['Afraid', 'courage protect', 'afraid scared fear fearful frightened terrified unsafe'],
+  sad: ['Sad', 'comfort hope', 'sad unhappy down depressed depression crying cry tears miserable low gloomy heartbroken empty'],
+  lonely: ['Lonely', 'lonely', 'lonely alone isolated left_out forgotten unloved nobody'],
+  grieving: ['Grieving', 'grief', 'grieving grief loss mourning died death passed_away miss_them'],
+  hurt: ['Hurt', 'hurt', 'hurt betrayed rejected wounded abandoned used'],
+  angry: ['Angry', 'anger', 'angry anger mad furious frustrated annoyed irritated rage bitter resentful'],
+  guilty: ['Guilty', 'forgiven', 'guilty guilt ashamed shame regret sinful dirty unworthy'],
+  tired: ['Tired', 'rest strength', 'tired exhausted weary drained worn sleepy fatigued'],
+  discouraged: ['Discouraged', 'strength hope', 'discouraged hopeless defeated failure failed giving_up quit weak'],
+  confused: ['Confused', 'confused guidance', 'confused lost unsure uncertain directionless indecisive'],
+  doubting: ['Doubting', 'faith', 'doubt doubting doubtful unbelief questioning'],
+  jealous: ['Jealous', 'envy', 'jealous jealousy envious envy comparing'],
+  insecure: ['Insecure', 'worth', 'insecure ugly worthless useless not_enough inadequate'],
+  tempted: ['Tempted', 'temptation', 'tempted temptation addicted urges'],
+  impatient: ['Impatient', 'patience', 'impatient waiting'],
+  unwell: ['Unwell', 'health', 'sick ill unwell pain injured'],
+  thankful: ['Thankful', 'thanks', 'thankful grateful blessed thanks'],
+  joyful: ['Joyful', 'joy', 'joyful happy glad excited cheerful'],
+  loved: ['Loved', 'love', 'loved'],
+  peaceful: ['At peace', 'peace', 'peaceful calm content']
+};
+let FT = null;
+async function feelTopics() {
+  if (FT) return FT; let a = {}, b = {};
+  try { a = await getJSON('data/daily/topics.json'); } catch (e) {} try { b = await getJSON('data/search/topics.json'); } catch (e) {}
+  FT = Object.assign({}, a, b); return FT;
+}
+function detectFeelings(text) {
+  let t = ' ' + text.toLowerCase().replace(/[’']/g, '').replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ') + ' ';
+  t = t.replace(/ (giving|give) up /g, ' giving_up ').replace(/ left out /g, ' left_out ').replace(/ not (good )?enough /g, ' not_enough ').replace(/ passed away /g, ' passed_away ').replace(/ miss (them|him|her) /g, ' miss_them ');
+  t = t.replace(/ (idk|i dont know|dont know|do not know|not sure|no idea|what to do|which way|cant decide) /g, ' unsure ');
+  t = t.replace(/ (not|dont|dont feel|never|isnt|arent|cant|cannot|no longer) (feel |be |feeling )?(happy|good|okay|ok|fine|great|well|alright|joyful) /g, ' unhappy ');
+  const words = new Set(t.trim().split(' ')), out = [];
+  Object.entries(FEELINGS).forEach(([k, [, , ws]]) => { let sc = 0; ws.split(' ').forEach(w => { if (words.has(w) || (w.length > 4 && words.has(w + 's'))) sc++; }); if (sc) out.push([sc, k]); });
+  return out.sort((x, y) => y[0] - x[0]).map(x => x[1]);
+}
+async function feelingVerses(keys) {
+  const T = await feelTopics(), lists = [];
+  keys.slice(0, 2).forEach(k => FEELINGS[k][1].split(' ').forEach(tk => T[tk] && lists.push(T[tk].verses)));
+  const out = [], seen = new Set(), max = Math.max(0, ...lists.map(l => l.length));
+  const verses = r => { const [c, ch, vs] = r.split('.'), [x, y] = vs.split('-').map(Number), o = []; for (let v = x; v <= (y || x); v++) o.push(c + '.' + ch + '.' + v); return o; };
+  for (let i = 0; i < max; i++) lists.forEach(l => { const r = l[i]; if (!r) return; const vs = verses(r); if (vs.every(v => seen.has(v))) return; vs.forEach(v => seen.add(v)); out.push(r); });
+  return out.slice(0, 16);
+}
+function feelPane(pane) {
+  const ask = el('p', 'feel-ask', 'How are you feeling?');
+  const inp = el('input', 'marks-search'); inp.type = 'search'; inp.id = 'feelQ'; inp.placeholder = 'Type it in your own words…'; inp.setAttribute('aria-label', 'How are you feeling');
+  const chips = el('div', 'feel-chips'), out = el('div', 'sr-out');
+  pane.append(ask, inp, chips, out);
+  Object.entries(FEELINGS).forEach(([k, [label]]) => { const c = el('button', 'feel-chip', label); c.type = 'button'; c.dataset.k = k; c.addEventListener('click', () => { inp.value = ''; show([k]); }); chips.append(c); });
+  let t, run = 0;
+  async function show(keys, q) {
+    const me = ++run; chips.querySelectorAll('.feel-chip').forEach(c => c.classList.toggle('on', keys.includes(c.dataset.k)));
+    out.replaceChildren();
+    let refs = keys.length ? await feelingVerses(keys) : [];
+    if (!refs.length && q) { try { refs = (await bibleSearch(q)).slice(0, 12); } catch (e) {} }
+    if (me !== run) return;
+    if (!refs.length) { if (q) out.append(el('p', 'marks-empty', 'No verses found. Try another word, or tap a feeling above.')); return; }
+    const list = el('div', 'topic-verses'); out.append(list);
+    refs.forEach(r => { const row = el('div', 'tv'); row.appendChild(refLink(r)); const tx = el('span', 'tv-t', '…'); row.appendChild(tx); list.appendChild(row); verseText(r).then(v => { tx.textContent = v.replace(/¶\s*/g, ''); }).catch(() => { tx.textContent = ''; }); });
+  }
+  inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { const q = inp.value.trim(); if (q.length < 2) { out.replaceChildren(); chips.querySelectorAll('.on').forEach(c => c.classList.remove('on')); return; } show(detectFeelings(q), q); }, 300); });
   setTimeout(() => inp.focus(), 60);
 }
 const STOP = new Set('a an and are as at be by can do does for from god how i in is it me my of on or should the to was what when where who why will with you your yourself'.split(' '));
