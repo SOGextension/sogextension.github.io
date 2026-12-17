@@ -33,7 +33,7 @@ for n,line in enumerate(open(D+'data/answers/answers_src.txt'),1):
     # the answer's own key words must be in the verses too (names, places, things)
     aw=[w for w in norm(re.sub(r'\(.*?\)','',a)).split() if w not in STOP and not w.isdigit()]
     nums=set('one two three five seven ten twelve twenty thirty forty fifty seventy hundred thousand six eight ninety fourteen'.split())
-    miss=[w for w in aw if w not in nums and not any(w in tx or w.rstrip('s') in tx for tx in texts.values())]
+    miss=[w for w in aw if w not in nums and not any(w in tx or w.rstrip('s') in tx or w.replace('man','men') in tx for tx in texts.values())]
     if miss: problems.append('answer word not in verses: '+' '.join(miss))
     if problems: fails+=1; print(f'{n}: {q} -> {a} :: '+'; '.join(problems))
     e={'q':q,'a':a,'r':R}

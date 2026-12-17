@@ -2252,6 +2252,7 @@ function saMatch(q) {
     if (!(QOK[type] || []).includes(e.type)) return;
     if (type === 'stmt' && e.type !== 'yesno' && e.type !== 'stmt' && U.size < 2) return;   // a bare word or two is a topic, not a question
     if ([...e.words].some(w => /^\d+$/.test(w) && !U.has(w))) return;   // "Psalm 23" needs the 23
+    if (['jesus', 'god'].map(sstem).some(w => e.words.has(w) && !U.has(w))) return;   // "who was the mother" is not "who was Jesus's mother"
     const both = [...U].filter(w => e.words.has(w)); if (!both.length) return;
     const wb = sum(both), covE = wb / sum(e.words);
     const covU = (wb + (type === 'stmt' ? sum([...U].filter(w => !e.words.has(w) && e.ans.has(w))) : 0)) / wU;   // "Jesus was born in Bethlehem": the answer itself may be in the question
