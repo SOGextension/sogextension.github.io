@@ -20,7 +20,7 @@ out=[]; fails=0
 for n,line in enumerate(open(D+'data/answers/answers_src.txt'),1):
     line=line.strip()
     if not line or line.startswith('#'): continue
-    q,a,refs,must=[x.strip() for x in line.split('|')]
+    parts=[x.strip() for x in line.split('|')]; q,a,refs,must=parts[:4]; alt=[x.strip() for x in parts[4].split(';')] if len(parts)>4 and parts[4] else []
     R=refs.split(','); problems=[]
     for r in R:
         for k in keys(r):
@@ -36,7 +36,9 @@ for n,line in enumerate(open(D+'data/answers/answers_src.txt'),1):
     miss=[w for w in aw if w not in nums and not any(w in tx or w.rstrip('s') in tx for tx in texts.values())]
     if miss: problems.append('answer word not in verses: '+' '.join(miss))
     if problems: fails+=1; print(f'{n}: {q} -> {a} :: '+'; '.join(problems))
-    out.append({'q':q,'a':a,'r':R})
+    e={'q':q,'a':a,'r':R}
+    if alt: e['alt']=alt
+    out.append(e)
 print('entries',len(out),'with problems',fails)
 if fails==0 and '--write' in sys.argv:
     json.dump(out,open(D+'data/answers/answers.json','w'),ensure_ascii=False,separators=(',',':')); print('written')

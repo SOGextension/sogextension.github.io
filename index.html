@@ -2199,6 +2199,72 @@ async function bibleSearch(q) {
   out.chapter = direct ? direct.c + '.' + direct.ch : longPhr ? longPhr.split('.').slice(0, 2).join('.') : (bestCh && bestCh[1] >= 4 && !chosen.length ? bestCh[0] : null);
   return out;
 }
+/* ---------- Short answers: match a question to SOG's checked answer list (offline) ---------- */
+const QSTOP = new Set('a an the and or of in on at to for by with into unto upon is are was were be been being am do does did done has have had will would shall should can could may might must it its this that these those there here he him his she her they them their we us our you your i me my mine thy thee thou ye who whom whose what which where when why how many much long old about as so than then also ever just really please tell me know want bible say says said said verse verses story stories happen happened happens name named called call one again during day days year years time times big great huge large giant there'.split(' '));
+const QSYN = { baptised: 'baptized', baptise: 'baptize', baptism: 'baptize', baptizing: 'baptize', mom: 'mother', mum: 'mother', mommy: 'mother', mama: 'mother', dad: 'father', daddy: 'father', papa: 'father', slay: 'kill', slew: 'kill', slain: 'kill', killed: 'kill', murder: 'kill', murdered: 'kill', rose: 'rise', risen: 'rise', resurrection: 'rise', resurrected: 'rise', birth: 'born', birthplace: 'born', crucify: 'crucified', crucifixion: 'crucified', donkey: 'donkey', colt: 'donkey', ass: 'donkey', jesuss: 'jesus', christ: 'jesus', messiah: 'messiah', saviour: 'jesus', savior: 'jesus', kids: 'children', bro: 'brother', bros: 'brothers', siblings: 'brothers', sibling: 'brothers', wed: 'marry', married: 'marry', wives: 'wife', husband: 'husband', boat: 'ark', tall: 'tall', height: 'tall', age: 'old', aged: 'old', colour: 'color', colours: 'color', colors: 'color', disciple: 'disciples', apostles: 'disciples', apostle: 'disciples', whale: 'fish', weep: 'cry', wept: 'cry', cried: 'cry', crying: 'cry', tears: 'cry', give: 'bring', gave: 'bring', given: 'bring', brought: 'bring', present: 'gift', presents: 'gift', commandment: 'commandments', thank: 'thank', thanked: 'thank', thanks: 'thank', wrote: 'write', written: 'write', writer: 'write', author: 'write', authored: 'write' };
+function qNorm(q) {
+  let t = ' ' + q.toLowerCase().replace(/[’`]/g, "'").replace(/'s\b/g, '').replace(/s'\B/g, 's').replace(/'/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+  // "where in the Bible does it say …", "does the Bible say …", "is it true that …" ask whether something is so
+  t = t.replace(/^ (where|what part|which part|which verse|what verse) (in|of) (the )?(bible|scripture|scriptures) (does|did|do|is|was)? ?(it )?(say|says|said|tell|tells|mention|mentions|show|shows|talk about|state|states) (that )?/, ' ')
+       .replace(/^ (where|what verse|which verse|what part) (does|did|do) (the )?(bible|scripture|scriptures|it) (say|says|tell|teach|mention|state|show) (that )?/, ' ')
+       .replace(/^ (which|what) (verse|verses|scripture|passage|part of the bible) (says|say|talks about|mentions|shows|tells) (that |us )?/, ' ')
+       .replace(/^ (does|did|do) (the )?(bible|scripture|scriptures|god) (say|says|tell|teach|mention|state) (that )?/, ' ')
+       .replace(/^ (is it true|true or false|is it right) (that )?/, ' ')
+       .replace(/^ (in the bible|according to the bible|biblically) /, ' ')
+       .replace(/ (in|according to) (the )?(bible|scripture|scriptures) $/, ' ');
+  return t.trim();
+}
+function qType(t) {
+  t = t.replace(/^(on|in|at|for|from|to|by|with|after|before) (?=(what|which|whom|who|where|when|how)\b)/, '');
+  const w = t.split(' ');
+  if (/^(how many|how much)\b/.test(t)) return 'howmany';
+  if (/^how long\b/.test(t)) return 'howlong';
+  if (/^how old\b/.test(t)) return 'howold';
+  if (/^how\b/.test(t)) return 'how';
+  const m = { who: 'who', whom: 'who', whose: 'who', where: 'where', when: 'when', what: 'what', which: 'what', why: 'why' }[w[0]];
+  if (m) return m;
+  if (/^(is|are|was|were|did|does|do|has|have|had|can|could|will|would|should)\b/.test(t)) return 'yesno';
+  return 'stmt';
+}
+const QOK = { who: ['who', 'what'], what: ['what', 'who', 'when', 'where'], where: ['where', 'what'], when: ['when', 'what'], yesno: ['yesno', 'stmt'], stmt: ['yesno', 'stmt', 'who', 'what', 'where', 'when', 'how', 'howmany', 'howlong', 'howold'], howmany: ['howmany', 'howlong'], howlong: ['howlong', 'howmany'], howold: ['howold'], how: ['how', 'what'], why: ['why'] };
+function qWords(t) {
+  const out = new Set();
+  t.split(' ').forEach(w => { if (!w || QSTOP.has(w)) return; w = QSYN[w] || w; if (QSTOP.has(w)) return; out.add(/^\d+$/.test(w) ? w : sstem(w)); });
+  return out;
+}
+let SA = null;
+function saBuild(list) {
+  const entries = [];
+  list.forEach((e, i) => [e.q].concat(e.alt || []).forEach(q => { const t = qNorm(q); entries.push({ i, type: qType(t), words: qWords(t), ans: qWords(qNorm(e.a)) }); }));
+  const df = new Map(); list.forEach((e, i) => { const seen = new Set(); entries.filter(x => x.i === i).forEach(x => x.words.forEach(w => seen.add(w))); seen.forEach(w => df.set(w, (df.get(w) || 0) + 1)); });
+  const N = list.length, wt = w => Math.log(1 + N / (df.get(w) || 0.5));
+  SA = { list, entries, wt }; return SA;
+}
+// best entry, only when it clearly fits; otherwise null (the verses still show)
+function saMatch(q) {
+  if (!SA) return null;
+  const t = qNorm(q), type = qType(t), U = qWords(t); if (!U.size) return null;
+  // a plain topic ("love", "golden calf") is a search, not a question: only questions and claims get an answer
+  if (type === 'stmt' && !/\b(bible|scripture|verse|true)\b/.test(q.toLowerCase()) && !/ (is|was|are|were|did|does|has|had) /.test(' ' + t + ' ')) return null;
+  const sum = s => [...s].reduce((a, w) => a + SA.wt(w), 0), wU = sum(U);
+  const scored = [];
+  SA.entries.forEach(e => {
+    if (!(QOK[type] || []).includes(e.type)) return;
+    if (type === 'stmt' && e.type !== 'yesno' && e.type !== 'stmt' && U.size < 2) return;   // a bare word or two is a topic, not a question
+    if ([...e.words].some(w => /^\d+$/.test(w) && !U.has(w))) return;   // "Psalm 23" needs the 23
+    const both = [...U].filter(w => e.words.has(w)); if (!both.length) return;
+    const wb = sum(both), covE = wb / sum(e.words);
+    const covU = (wb + (type === 'stmt' ? sum([...U].filter(w => !e.words.has(w) && e.ans.has(w))) : 0)) / wU;   // "Jesus was born in Bethlehem": the answer itself may be in the question
+    if (covU >= .8 && covE >= .6) scored.push([Math.min(covU, covE) + .001 * covE + (e.type === type || (type === 'stmt' && e.type === 'yesno') ? .002 : 0), e.i]);
+  });
+  scored.sort((a, b) => b[0] - a[0]);
+  if (!scored.length) return null;
+  const best = scored[0], bw = qWords(qNorm(SA.list[best[1]].a)), rival = scored.find(s => ![...qWords(qNorm(SA.list[s[1]].a))].some(w => bw.has(w)));
+  if (rival && best[0] - rival[0] < .12) return null;   // two different answers fit about as well: say nothing
+  return SA.list[best[1]];
+}
+async function saLoad() { if (!SA) { try { saBuild(await getJSON('data/answers/answers.json')); } catch (e) { SA = { list: [], entries: [], wt: () => 1 }; } } return SA; }
+
 /* ---------- Short answers: SOG's small server asks Claude for a 1–5 word answer and verse references.
    Only the question is sent. Verse text always comes from SOG's own files; unknown references are dropped. ---------- */
 const ASK_URL = '';   // the Cloudflare Worker address, e.g. https://sog-ask.NAME.workers.dev
