@@ -1,0 +1,278 @@
+# question | short answer | references | words the cited verses must contain (KJV or BSB; a/b = either)
+Where was Jesus born?|Bethlehem|MAT.2.1,LUK.2.4-7|bethlehem,born
+Who was Jesus's mother?|Mary|MAT.1.18,LUK.1.30-31|mary
+Who was Jesus's earthly father?|Joseph|LUK.3.23,MAT.1.16|joseph
+Where did Jesus grow up?|Nazareth|LUK.2.39-40,LUK.4.16|nazareth,brought up
+Is Jesus from Nazareth?|Yes, Nazareth|MAT.2.23,JHN.1.45|nazareth,jesus
+Where was Jesus laid after he was born?|A manger|LUK.2.7|manger
+Who told Mary she would have Jesus?|The angel Gabriel|LUK.1.26-31|gabriel,mary
+What does Immanuel mean?|God with us|MAT.1.23|god with us
+Who visited baby Jesus?|Shepherds and wise men|LUK.2.15-16,MAT.2.1,MAT.2.11|shepherds,young child/child
+What gifts did the wise men bring?|Gold, frankincense, myrrh|MAT.2.11|gold,frankincense,myrrh
+Who tried to kill baby Jesus?|Herod|MAT.2.13-16|herod,destroy/kill
+Where did Joseph take Jesus to escape Herod?|Egypt|MAT.2.13-14|egypt
+How old was Jesus in the temple with the teachers?|Twelve|LUK.2.42-46|twelve,temple
+How old was Jesus when he began his ministry?|About thirty|LUK.3.23|thirty
+Who baptized Jesus?|John the Baptist|MAT.3.13-16,MAT.3.1|john,baptized
+Where was Jesus baptized?|The Jordan|MRK.1.9|jordan
+How long did Jesus fast in the wilderness?|Forty days|MAT.4.2|forty days,fasted
+Who tempted Jesus?|The devil|MAT.4.1|devil,tempted
+What was Jesus's first miracle?|Water into wine|JHN.2.7-11|wine,beginning/first
+Where did Jesus turn water into wine?|Cana of Galilee|JHN.2.1,JHN.2.11|cana
+How many disciples did Jesus choose?|Twelve|LUK.6.13,MAT.10.1|twelve
+Which disciple was a tax collector?|Matthew|MAT.9.9,MAT.10.3|matthew,publican/tax
+Which disciple doubted that Jesus rose?|Thomas|JHN.20.24-25|thomas,believe
+Who walked on water with Jesus?|Peter|MAT.14.28-29|peter,water
+Who climbed a tree to see Jesus?|Zacchaeus|LUK.19.2-4|zacchaeus,tree
+Who came to Jesus by night?|Nicodemus|JHN.3.1-2|nicodemus,night
+How many people did Jesus feed with five loaves?|Five thousand men|MAT.14.21|five thousand
+What did Jesus use to feed the five thousand?|Five loaves, two fish|MAT.14.17-19|five loaves,two fish
+Whom did Jesus raise after four days in the tomb?|Lazarus|JHN.11.17,JHN.11.43-44|lazarus,four days
+Did Jesus cry?|Yes|JHN.11.35|wept
+How many lepers did Jesus heal at once?|Ten|LUK.17.12-14|ten,lepers/leprosy
+How many lepers came back to thank him?|One|LUK.17.15-17|one,thanks
+Who poured perfume on Jesus's feet?|Mary of Bethany|JHN.12.1-3|mary,feet,bethany
+What did Jesus ride into Jerusalem?|A donkey|MAT.21.5-7,JHN.12.14|ass/donkey
+What did the crowd wave for Jesus?|Palm branches|JHN.12.13|palm
+What is the greatest commandment?|Love God|MAT.22.37-38|love the lord,great
+What is the second greatest commandment?|Love your neighbour|MAT.22.39|neighbour/neighbor
+How many times should we forgive?|Seventy times seven|MAT.18.21-22|seventy,forgive
+Who betrayed Jesus?|Judas Iscariot|MAT.26.14-16,MAT.26.47-49|judas,betray
+How much was Judas paid?|Thirty pieces of silver|MAT.26.15|thirty pieces of silver
+Where did Jesus pray before his arrest?|Gethsemane|MAT.26.36|gethsemane,pray
+Who denied Jesus?|Peter|MAT.26.69-75|peter,deny/denied
+How many times did Peter deny Jesus?|Three|MAT.26.34,MAT.26.75|thrice/three times
+Who sentenced Jesus to death?|Pontius Pilate|MAT.27.24-26,MAT.27.2|pilate,crucified
+Who was released instead of Jesus?|Barabbas|MAT.27.26|barabbas,released
+What was put on Jesus's head?|A crown of thorns|MAT.27.29|crown of thorns
+Who carried Jesus's cross?|Simon of Cyrene|LUK.23.26|simon,cyrene/cyrenian,cross
+Where was Jesus crucified?|Golgotha (Calvary)|JHN.19.17,LUK.23.33|golgotha,calvary/skull
+What was written above Jesus on the cross?|King of the Jews|JHN.19.19|king of the jews
+Did Jesus die on a cross?|Yes|JHN.19.18,JHN.19.30|crucified,gave up
+Who buried Jesus?|Joseph of Arimathaea|MAT.27.57-60|joseph,arimathaea/arimathea,tomb
+Did Jesus rise from the dead?|Yes|MAT.28.5-6,LUK.24.6|risen
+On which day did Jesus rise?|The third day|LUK.24.7,LUK.24.46,1CO.15.4|third day
+Who rolled the stone away?|An angel|MAT.28.2|angel,stone
+Who saw Jesus first after he rose?|Mary Magdalene|MRK.16.9|mary magdalene,first
+How long was Jesus seen after he rose?|Forty days|ACT.1.3|forty days
+Where did Jesus go up to heaven?|Near Bethany|LUK.24.50-51|bethany,heaven
+Is Jesus coming back?|Yes|ACT.1.11|come
+Did Jesus have brothers?|Yes|MAT.13.55|brethren/brothers,james
+Who was Mary's relative who had John?|Elisabeth|LUK.1.36|elisabeth/elizabeth
+Who was John the Baptist's father?|Zacharias|LUK.1.13|zacharias/zechariah,john
+What did John the Baptist eat?|Locusts and wild honey|MAT.3.4|locusts,wild honey
+Who had John the Baptist beheaded?|Herod|MAT.14.10,MAT.14.6|beheaded,herod
+Where did Micah say the Messiah would be born?|Bethlehem|MIC.5.2|bethlehem
+How many days did God take to create?|Six days|EXO.20.11,GEN.1.31|six days
+On which day did God rest?|The seventh day|GEN.2.2|seventh day,rested
+What did God create first?|Light|GEN.1.3-5|light,first day
+Who was the first man?|Adam|GEN.2.19-20,1CO.15.45|adam,first
+Who was the first woman?|Eve|GEN.3.20|eve
+What was Eve made from?|Adam's rib|GEN.2.21-22|rib
+What was the first garden called?|Eden|GEN.2.8|eden,garden
+Which tree were Adam and Eve told not to eat from?|Knowledge of good and evil|GEN.2.17|knowledge of good and evil
+Who tempted Eve?|The serpent|GEN.3.1-4|serpent
+Who was Adam and Eve's first son?|Cain|GEN.4.1|cain
+Who killed Abel?|Cain|GEN.4.8|cain,abel,slew/killed
+Who was Adam's third son?|Seth|GEN.4.25|seth
+Who lived the longest?|Methuselah|GEN.5.27|methuselah,nine hundred sixty and nine/969
+How old was Methuselah?|969 years|GEN.5.27|methuselah,nine hundred sixty and nine/969
+Who walked with God and was taken?|Enoch|GEN.5.24|enoch,walked with god,took
+Who built the ark?|Noah|GEN.6.13-14|noah,ark
+How long was the ark?|300 cubits|GEN.6.15|three hundred cubits/300 cubits
+How long did it rain in the flood?|Forty days and nights|GEN.7.12|forty days,forty nights
+How many people were on the ark?|Eight|1PE.3.20|eight
+Who were Noah's sons?|Shem, Ham, Japheth|GEN.6.10|shem,ham,japheth
+Where did the ark come to rest?|Mountains of Ararat|GEN.8.4|ararat
+Which bird brought back an olive leaf?|A dove|GEN.8.11|dove,olive
+What was the sign of God's promise to Noah?|A rainbow|GEN.9.13|bow/rainbow,covenant
+Where did God confuse the languages?|Babel|GEN.11.9|babel,confound/confused
+Who was a mighty hunter?|Nimrod|GEN.10.9|nimrod,mighty hunter
+Who is called the father of many nations?|Abraham|GEN.17.5|abraham,many nations
+What was Abraham's first name?|Abram|GEN.17.5|abram
+Who was Abraham's wife?|Sarah|GEN.17.15|sarah
+How old was Abraham when Isaac was born?|100|GEN.21.5|hundred years,isaac
+How old was Sarah when Isaac was born?|Ninety|GEN.17.17|ninety,sarah
+Who laughed at God's promise of a son?|Sarah|GEN.18.12|sarah,laughed
+Who was Abraham's first son?|Ishmael|GEN.16.15|ishmael
+Who was Ishmael's mother?|Hagar|GEN.16.15|hagar,ishmael
+Which son did God ask Abraham to offer?|Isaac|GEN.22.2|isaac,offering
+Where was Abraham told to offer Isaac?|Moriah|GEN.22.2|moriah
+Who was Lot to Abraham?|His nephew|GEN.12.5|lot,brothers son/brother's son/nephew
+What happened to Lot's wife?|Pillar of salt|GEN.19.26|pillar of salt
+Which cities did God destroy with fire?|Sodom and Gomorrah|GEN.19.24|sodom,gomorrah,fire
+Who was Isaac's wife?|Rebekah|GEN.24.67|rebekah,wife
+Who were Isaac's twin sons?|Esau and Jacob|GEN.25.24-26|twins,esau,jacob
+Who sold his birthright?|Esau|GEN.25.33|birthright,sold
+What did Esau sell his birthright for?|Bread and lentil stew|GEN.25.34|bread,lentil/lentiles
+What did Jacob see in his dream?|A ladder to heaven|GEN.28.12|ladder/stairway,heaven
+Who wrestled with God?|Jacob|GEN.32.24-30|wrestled,jacob
+What was Jacob's new name?|Israel|GEN.32.28|israel
+Who were Jacob's wives?|Leah and Rachel|GEN.29.23-28|leah,rachel
+How long did Jacob work for his wives?|Fourteen years|GEN.31.41|fourteen years
+How many sons did Jacob have?|Twelve|GEN.35.22|twelve
+Who had a coat of many colours?|Joseph|GEN.37.3|joseph,coat/robe
+Who sold Joseph?|His brothers|GEN.37.27-28|sold,brethren/brothers
+How much was Joseph sold for?|Twenty pieces of silver|GEN.37.28|twenty
+Where was Joseph taken?|Egypt|GEN.37.28|egypt
+Whom did Joseph serve in Egypt?|Potiphar|GEN.39.1|potiphar
+How many years of famine did Joseph foretell?|Seven|GEN.41.29-30|seven years,famine
+Who was Joseph's mother?|Rachel|GEN.30.22-24|rachel,joseph
+Who was Joseph's youngest brother?|Benjamin|GEN.43.29,GEN.42.4|benjamin,youngest/younger
+Who led Israel out of Egypt?|Moses|EXO.3.10-11|bring forth/bring,egypt
+Who found baby Moses?|Pharaoh's daughter|EXO.2.5-6|daughter of pharaoh/pharaohs daughter,child/baby
+Who was Moses's brother?|Aaron|EXO.4.14|aaron,brother
+Who was Moses's sister?|Miriam|EXO.15.20|miriam,sister
+How did God speak to Moses at Horeb?|From a burning bush|EXO.3.1-4|bush,burned/burning,horeb
+What name did God give Moses?|I AM THAT I AM|EXO.3.14|i am
+What was the last plague on Egypt?|Every firstborn struck down|EXO.12.29|firstborn
+Which feast remembers leaving Egypt?|Passover|EXO.12.11-14|passover
+Which sea did God part?|The Red Sea|EXO.15.4,HEB.11.29|red sea
+What food fell from heaven?|Manna|EXO.16.31|manna
+How long was Israel in the wilderness?|Forty years|NUM.14.33,DEU.8.2|forty years,wilderness
+Where were the Ten Commandments given?|Mount Sinai|EXO.19.20,EXO.31.18|sinai
+How many commandments did God give?|Ten|EXO.34.28|ten commandments
+What is the first commandment?|No other gods|EXO.20.3|no other gods
+What idol did Israel make?|A calf of gold|EXO.32.4,EXO.32.24|calf,gold
+Who made the golden calf?|Aaron|EXO.32.4,EXO.32.35|aaron,calf
+How many spies did Moses send?|Twelve|DEU.1.23|twelve
+Which spies gave a good report?|Joshua and Caleb|NUM.14.6-8|joshua,caleb
+What did Moses lift up to heal snake bites?|A bronze serpent|NUM.21.9|serpent,brass/bronze
+Whose donkey spoke?|Balaam's|NUM.22.28|balaam,ass/donkey
+Did Moses enter the promised land?|No|DEU.34.4|not go over/not cross
+Where did Moses die?|Mount Nebo, Moab|DEU.34.1,DEU.34.5|nebo,moab,died
+How old was Moses when he died?|120|DEU.34.7|hundred and twenty/120
+Who led Israel after Moses?|Joshua|JOS.1.1-2|joshua,moses
+Who was Moses's father-in-law?|Jethro|EXO.3.1|jethro,father in law/father-in-law
+Which city's walls fell down?|Jericho|JOS.6.20,HEB.11.30|jericho,wall
+How many times did they march round Jericho on the seventh day?|Seven|JOS.6.15|seven times
+Who hid the spies in Jericho?|Rahab|JOS.2.1-4|rahab,hid
+Who asked the sun to stand still?|Joshua|JOS.10.12-13|joshua,sun,still
+Who was a woman judge of Israel?|Deborah|JDG.4.4|deborah,judged
+Who tested God with a fleece?|Gideon|JDG.6.36-40|gideon,fleece
+How many men did Gideon fight with?|Three hundred|JDG.7.7|three hundred
+Who lost his strength when his hair was cut?|Samson|JDG.16.17,JDG.16.19|strength,samson
+Where did Samson's strength come from?|His hair, never cut|JDG.16.17|razor,strength
+Who betrayed Samson?|Delilah|JDG.16.18-19|delilah
+What did Samson use to kill a thousand men?|A donkey's jawbone|JDG.15.15|jawbone,thousand
+Where was Ruth from?|Moab|RUT.1.4|moab,ruth
+Who was Ruth's mother-in-law?|Naomi|RUT.1.22,RUT.1.14|naomi,mother in law/mother-in-law
+Whom did Ruth marry?|Boaz|RUT.4.13|boaz,ruth,wife
+Which king came from Ruth's family?|David|RUT.4.17|david
+Who said "whither thou goest, I will go"?|Ruth|RUT.1.16|ruth,whither thou goest/where you go
+Who was Samuel's mother?|Hannah|1SA.1.20|hannah,samuel
+Who heard God call him at night?|Samuel|1SA.3.4-10|samuel,called
+Who was Israel's first king?|Saul|1SA.10.1,1SA.10.24|anointed,king
+Who anointed Saul?|Samuel|1SA.10.1|samuel,anointed
+Who anointed David?|Samuel|1SA.16.13|samuel,anointed,david
+Who was David's father?|Jesse|1SA.16.18-19|jesse,david
+What instrument did David play?|The harp|1SA.16.23|harp/lyre
+Who killed Goliath?|David|1SA.17.50|david,philistine
+How did David kill Goliath?|A sling and a stone|1SA.17.49-50|sling,stone
+How many stones did David take?|Five|1SA.17.40|five smooth stones
+How tall was Goliath?|Six cubits and a span|1SA.17.4|six cubits
+Who was David's closest friend?|Jonathan|1SA.18.1|jonathan,loved
+How long did David reign?|Forty years|1KI.2.11|forty years
+Where did David reign?|Hebron, then Jerusalem|1KI.2.11|hebron,jerusalem
+Who did David sin with?|Bathsheba|2SA.11.2-4|bathsheba
+Who was Bathsheba's husband?|Uriah|2SA.11.3|uriah,bathsheba
+Which prophet rebuked David?|Nathan|2SA.12.1-7|nathan,thou art the man/you are the man
+Which son rebelled against David?|Absalom|2SA.15.10-14|absalom
+Who wrote Psalm 23?|David|PSA.23.1,2SA.23.1|david,psalm/psalmist
+Who built the first temple?|Solomon|1KI.6.1,1KI.6.14|solomon,built
+What did Solomon ask God for?|An understanding heart|1KI.3.9|understanding heart/understanding mind/understanding
+Who visited Solomon to test his wisdom?|The queen of Sheba|1KI.10.1|queen of sheba
+How many wives did Solomon have?|Seven hundred|1KI.11.3|seven hundred wives
+How long did Solomon reign?|Forty years|1KI.11.42|forty years,solomon
+Who wrote Proverbs?|Solomon (mostly)|PRO.1.1|proverbs,solomon
+Who was king after Solomon?|Rehoboam|1KI.11.43|rehoboam
+Who was the first king of the northern kingdom?|Jeroboam|1KI.12.20|jeroboam,king over all israel/king over all of israel
+Who was Saul's son?|Jonathan|1SA.14.1|jonathan,saul
+Where did Saul die?|Mount Gilboa|1SA.31.1-4|gilboa,saul
+Who was David's wife who was Saul's daughter?|Michal|1SA.18.27|michal,daughter
+Who was taken up in a whirlwind?|Elijah|2KI.2.11|elijah,whirlwind
+Who fed Elijah by the brook?|Ravens|1KI.17.6|ravens
+Where did Elijah face the prophets of Baal?|Mount Carmel|1KI.18.19-20|carmel,baal
+Who was Ahab's wife?|Jezebel|1KI.16.30-31|jezebel,ahab
+Who took Elijah's mantle?|Elisha|2KI.2.13|mantle/cloak,elijah
+Who was healed of leprosy in the Jordan?|Naaman|2KI.5.14|jordan,clean
+How many times did Naaman wash?|Seven|2KI.5.14|seven times
+Who was swallowed by a great fish?|Jonah|JON.1.17|jonah,fish
+How long was Jonah inside the fish?|Three days and nights|JON.1.17|three days,three nights
+Where did God send Jonah?|Nineveh|JON.1.2|nineveh
+Who was thrown into the lions' den?|Daniel|DAN.6.16|daniel,lions
+Who survived the fiery furnace?|Shadrach, Meshach, Abednego|DAN.3.23-26|shadrach,meshach,abednego,furnace
+Which king set up a golden image?|Nebuchadnezzar|DAN.3.1|nebuchadnezzar,gold
+Which king saw the writing on the wall?|Belshazzar|DAN.5.1,DAN.5.5|belshazzar,wrote/writing,wall
+Who destroyed Jerusalem and the temple?|Nebuchadnezzar of Babylon|2KI.25.8-9|nebuchadnezzar,burnt/burned
+How long was the exile in Babylon?|Seventy years|JER.29.10|seventy years,babylon
+Which king let the Jews go home?|Cyrus of Persia|EZR.1.1-3|cyrus,persia
+Who rebuilt Jerusalem's walls?|Nehemiah|NEH.2.17-18,NEH.1.1|wall,build
+How long did the wall take to build?|Fifty-two days|NEH.6.15|fifty and two days/fifty-two days
+Who became queen and saved the Jews?|Esther|EST.2.17,EST.8.3-6|esther,queen
+Who raised Esther?|Mordecai|EST.2.7|mordecai,esther
+Who plotted to destroy the Jews?|Haman|EST.3.6|haman,destroy
+Who saw the valley of dry bones?|Ezekiel|EZK.37.1-4,EZK.1.3|bones,valley
+Who lost everything but kept his faith?|Job|JOB.1.20-22|job,sinned
+Which prophet said a virgin would conceive?|Isaiah|ISA.7.14,ISA.7.3|virgin,conceive
+Which prophet was called as a youth?|Jeremiah|JER.1.6-7,JER.1.1|child/youth
+Who saw the Lord on a high throne?|Isaiah|ISA.6.1,JHN.12.41|throne,lord
+Which prophet married Gomer?|Hosea|HOS.1.3|gomer
+Who interpreted Nebuchadnezzar's dream?|Daniel|DAN.2.19,DAN.2.45|daniel,dream
+Who rebuilt the temple altar after the exile?|Jeshua and Zerubbabel|EZR.3.2|jeshua,zerubbabel,altar
+Who replaced Judas as an apostle?|Matthias|ACT.1.26|matthias
+When did the Holy Spirit come?|Pentecost|ACT.2.1-4|pentecost,holy
+Who preached at Pentecost?|Peter|ACT.2.14|peter
+How many were saved at Pentecost?|About three thousand|ACT.2.41|three thousand
+Who lied about money and died?|Ananias and Sapphira|ACT.5.1-10|ananias,sapphira,lie/lied
+Which martyr was stoned while Saul watched?|Stephen|ACT.7.59-60,ACT.22.20|stephen,martyr/witness
+What was Paul's name before?|Saul|ACT.13.9|saul,paul
+Where was Paul going when Jesus met him?|Damascus|ACT.9.3|damascus
+Who healed Saul's blindness?|Ananias|ACT.9.17-18|ananias,sight
+Where were believers first called Christians?|Antioch|ACT.11.26|christians,antioch
+Who went with Paul on his first journey?|Barnabas|ACT.13.2|barnabas,saul
+Who sang in prison with Paul?|Silas|ACT.16.25|silas,sang/singing
+What was Paul's trade?|Tentmaker|ACT.18.3|tentmakers
+Who was Paul's young helper?|Timothy|ACT.16.1-3|timotheus/timothy
+Which woman sold purple cloth?|Lydia|ACT.16.14|lydia,purple
+Whom did Peter raise from the dead?|Tabitha (Dorcas)|ACT.9.36-40|tabitha,dorcas,arise/get up
+Which centurion did Peter baptize?|Cornelius|ACT.10.1,ACT.10.47-48|cornelius,baptized
+Who baptized the Ethiopian official?|Philip|ACT.8.38|philip,baptized
+Who fell from a window during Paul's sermon?|Eutychus|ACT.20.9|eutychus,window
+Where was Paul shipwrecked?|Malta (Melita)|ACT.28.1|melita/malta
+Who wrote Romans?|Paul|ROM.1.1|paul
+Who wrote Revelation?|John|REV.1.1,REV.1.9|john
+Where was John when he saw Revelation?|Patmos|REV.1.9|patmos
+Who was Mary and Martha's brother?|Lazarus|JHN.11.1-2|lazarus,martha,brother
+Who was the high priest at Jesus's trial?|Caiaphas|MAT.26.57|caiaphas,high priest
+Who wrote the letter of James?|James|JAS.1.1|james
+Who wrote 1 and 2 Peter?|Peter|1PE.1.1,2PE.1.1|peter
+Where did Paul preach about the unknown god?|Athens|ACT.17.22-23|athens,unknown god
+Where was Paul taken as a prisoner at last?|Rome|ACT.28.16|rome
+Who was Paul's teacher?|Gamaliel|ACT.22.3|gamaliel
+How many tribes did Israel have?|Twelve|GEN.49.28|twelve tribes
+What are the wages of sin?|Death|ROM.6.23|wages of sin is death
+What is the gift of God?|Eternal life|ROM.6.23|gift of god,eternal life
+What is the root of all evil?|The love of money|1TI.6.10|love of money,root
+What is the beginning of wisdom?|The fear of the LORD|PRO.9.10|fear of the lord,beginning of wisdom
+What is the greatest of faith, hope and love?|Love|1CO.13.13|greatest,charity/love
+What is God?|Love|1JN.4.8|god is love
+What is the fruit of the Spirit?|Love, joy, peace…|GAL.5.22-23|fruit of the spirit,love,joy,peace
+How long is a day to the Lord?|A thousand years|2PE.3.8|thousand years
+What is the number of the beast?|666|REV.13.18|six hundred threescore and six/666
+What are heaven's streets made of?|Pure gold|REV.21.21|street,pure gold
+How many gates has the New Jerusalem?|Twelve|REV.21.12|twelve gates
+What is the Sabbath day?|The seventh day|EXO.20.10|seventh day,sabbath
+Who is the light of the world?|Jesus|JHN.8.12|light of the world,jesus
+Who is the good shepherd?|Jesus|JHN.10.11,JHN.10.7|good shepherd
+What is the sword of the Spirit?|The word of God|EPH.6.17|sword of the spirit,word of god
+Is all Scripture from God?|Yes|2TI.3.16|all scripture,inspiration of god/god-breathed
+Where does faith come from?|Hearing the word|ROM.10.17|faith cometh by hearing/faith comes from hearing
+Is Jesus God?|Yes|JHN.1.1,JHN.1.14,JHN.20.28|word was god,my god
+Is Jesus the Son of God?|Yes|MAT.16.16-17,MRK.1.1|son of the living god,son of god
+How are we saved?|By grace through faith|EPH.2.8-9|by grace,through faith
+Is Jesus the only way to God?|Yes|JHN.14.6,ACT.4.12|the way,no man/no one,none other/no other
+Did Jesus die for our sins?|Yes|1CO.15.3|died for our sins
+Has everyone sinned?|Yes|ROM.3.23|all have sinned
+Does God love everyone?|Yes|JHN.3.16|god so loved the world
+Is the Holy Spirit God?|Yes|ACT.5.3-4|holy ghost/holy spirit,unto god/to god
